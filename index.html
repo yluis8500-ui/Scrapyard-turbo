@@ -35,7 +35,7 @@
 
     .app {
       width: 100%;
-      max-width: 484px;
+      max-width: 486px;
       display: flex;
       flex-direction: column;
       gap: 9px;
@@ -62,7 +62,6 @@
       cursor: pointer;
       touch-action: manipulation;
     }
-
     button:active { transform: scale(0.96); }
     button:disabled { opacity: 0.42; cursor: not-allowed; }
 
@@ -83,17 +82,14 @@
     }
 
     .money {
-      font-size: 35px;
+      font-size: 34px;
       font-weight: 950;
       color: var(--green-2);
       line-height: 1;
       text-shadow: 0 2px 16px rgba(34, 197, 94, 0.25);
     }
 
-    .money.is-pop { animation: pop 160ms ease-out; }
-    @keyframes pop { 50% { transform: scale(1.08); } }
-
-    .income-mini { text-align: right; font-size: 12px; color: var(--muted); font-weight: 800; }
+    .income-mini { text-align: right; font-size: 11.5px; color: var(--muted); font-weight: 800; line-height: 1.35; }
 
     .debt-box {
       margin-top: 9px;
@@ -119,20 +115,18 @@
       overflow: hidden;
       margin-bottom: 8px;
     }
-
     .debt-fill {
       height: 100%;
       width: 0%;
       background: linear-gradient(90deg, var(--danger), var(--accent), var(--green-2));
       transition: width 220ms ease;
     }
-
     .debt-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .btn-pay { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0b0e14; padding: 9px; }
 
     .repair-strip {
       background: #111622;
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.38);
       border-radius: 13px;
       padding: 8px 11px;
     }
@@ -144,18 +138,18 @@
       color: #bae6fd;
       margin-bottom: 5px;
     }
-    .repair-bar { height: 10px; background: #090d14; border-radius: 999px; overflow: hidden; }
+    .repair-bar { height: 11px; background: #090d14; border-radius: 999px; overflow: hidden; }
     .repair-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #38bdf8, #4ade80); transition: width 120ms ease; }
 
     .workshop-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 12.4;
+      aspect-ratio: 16 / 12.6;
       border-radius: 18px;
       overflow: hidden;
       border: 2px solid rgba(255, 255, 255, 0.14);
       background: #0f141d;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       cursor: pointer;
@@ -164,40 +158,48 @@
     .workshop-svg { width: 100%; height: 100%; display: block; }
     .workshop-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
-    .stage-badge, .cars-badge {
+    .stage-badge, .cars-badge, .streak-badge {
       position: absolute;
       top: 10px;
       z-index: 3;
       background: rgba(10, 14, 22, 0.9);
       padding: 5px 10px;
       border-radius: 999px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 950;
     }
     .stage-badge { left: 10px; border: 1px solid rgba(255, 209, 102, 0.5); color: var(--accent-2); }
+    .streak-badge { left: 50%; transform: translateX(-50%); border: 1px solid rgba(255, 159, 28, 0.5); color: #fed7aa; }
     .cars-badge { right: 10px; border: 1px solid rgba(74, 222, 128, 0.5); color: var(--green-2); }
 
-    .car-swap { animation: carSwap 680ms ease-in-out; }
-    @keyframes carSwap {
-      0% { transform: translateX(0); opacity: 1; }
-      45% { transform: translateX(260px); opacity: 0; }
-      55% { transform: translateX(-260px); opacity: 0; }
-      100% { transform: translateX(0); opacity: 1; }
+    .job-swap { animation: jobSwap 780ms cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes jobSwap {
+      0% { transform: translateX(0) scale(1); opacity: 1; }
+      38% { transform: translateX(280px) scale(0.95); opacity: 0; }
+      42% { transform: translateX(-280px) scale(0.95); opacity: 0; }
+      100% { transform: translateX(0) scale(1); opacity: 1; }
     }
 
-    .engine-idle { transform-origin: 200px 185px; animation: idle 1.2s ease-in-out infinite; }
-    @keyframes idle { 50% { transform: translateY(-2px); } }
-    .engine-hit { transform-origin: 200px 185px; transition: transform 100ms ease-out; }
-    .workshop-stage.is-hit .engine-hit { transform: scale(0.93, 1.06); }
+    .engine-idle { transform-origin: 200px 185px; animation: idle 1.1s ease-in-out infinite; }
+    @keyframes idle { 50% { transform: translateY(-2.2px); } }
+    .engine-hit { transform-origin: 200px 185px; transition: transform 95ms ease-out; }
+    .workshop-stage.is-hit .engine-hit { transform: scale(0.92, 1.07); }
 
     .tool-strike { transform-origin: 292px 105px; transition: transform 105ms ease-out; }
-    .workshop-stage.is-hit .tool-strike { transform: translate(-38px, 28px) rotate(-35deg); }
+    .workshop-stage.is-hit .tool-strike { transform: translate(-40px, 30px) rotate(-36deg); }
 
-    .helper-anim { transform-box: fill-box; transform-origin: bottom center; animation: helperSwing 0.65s ease-in-out infinite alternate; }
-    @keyframes helperSwing { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+    .fan-spin { transform-box: fill-box; transform-origin: center; animation: spinFan 1.4s linear infinite; }
+    .workshop-stage.is-turbo .fan-spin { animation-duration: 0.32s; }
+    @keyframes spinFan { to { transform: rotate(360deg); } }
 
-    .robot-anim { transform-box: fill-box; transform-origin: bottom left; animation: robotSwing 1s ease-in-out infinite alternate; }
-    @keyframes robotSwing { from { transform: rotate(-6deg); } to { transform: rotate(7deg); } }
+    .helper-anim { transform-box: fill-box; transform-origin: bottom center; animation: helperSwing 0.6s ease-in-out infinite alternate; }
+    @keyframes helperSwing { from { transform: rotate(-6deg); } to { transform: rotate(7deg); } }
+
+    .robot-anim { transform-box: fill-box; transform-origin: bottom left; animation: robotSwing 0.9s ease-in-out infinite alternate; }
+    @keyframes robotSwing { from { transform: rotate(-7deg); } to { transform: rotate(8deg); } }
+
+    .lamp-blink { animation: lampPulse 2.4s ease-in-out infinite alternate; }
+    @keyframes lampPulse { from { opacity: 0.25; } to { opacity: 0.85; } }
 
     .bill-float {
       position: absolute;
@@ -211,30 +213,29 @@
       border-radius: 9px;
       padding: 2px 7px;
       transform: translate(-50%, 0);
-      animation: billFly 820ms ease-out forwards;
+      animation: billFly 860ms ease-out forwards;
     }
     .bill-float.bad {
       background: linear-gradient(135deg, #dc2626, #991b1b);
       border-color: #fca5a5;
       color: #fff;
     }
+    .bill-float.work {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: #38bdf8;
+      color: #bae6fd;
+      font-size: 12.5px;
+    }
     @keyframes billFly {
       0% { opacity: 1; transform: translate(-50%, 0) rotate(-5deg) scale(0.92); }
-      100% { opacity: 0; transform: translate(-50%, -68px) rotate(8deg) scale(1.15); }
+      100% { opacity: 0; transform: translate(-50%, -70px) rotate(8deg) scale(1.16); }
     }
 
     .event-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 9;
+      position: absolute; inset: 0; z-index: 9;
       background: rgba(8, 11, 17, 0.93);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 16px;
-      text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 9px; padding: 16px; text-align: center;
     }
     .dial-btn {
       width: 112px; height: 112px; border-radius: 50%;
@@ -262,9 +263,9 @@
     }
     .item-card.active-shop { border-color: var(--green-2); box-shadow: inset 0 0 0 1px rgba(74,222,128,0.45); }
     .item-title { font-weight: 900; font-size: 14px; }
-    .item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .buy-btn { background: var(--accent-2); color: #0b0e14; min-width: 96px; padding: 11px 10px; font-size: 13px; }
-    .use-btn { background: #16a34a; color: #fff; min-width: 96px; padding: 11px 10px; font-size: 13px; }
+    .item-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .buy-btn { background: var(--accent-2); color: #0b0e14; min-width: 98px; padding: 11px 10px; font-size: 13px; }
+    .use-btn { background: #16a34a; color: #fff; min-width: 98px; padding: 11px 10px; font-size: 13px; }
 
     .modal-bg {
       position: fixed; inset: 0; z-index: 50;
@@ -314,14 +315,14 @@
       <div class="money-row">
         <div id="moneyEl" class="money">$0</div>
         <div class="income-mini">
-          <div id="tapEl">+$1 / toque</div>
-          <div id="dpsEl">+$0 / seg</div>
+          <div id="payoutEl">Pago motor: $120</div>
+          <div id="helperEl">Chalán: 0%/seg</div>
         </div>
       </div>
 
       <div class="debt-box">
         <div class="debt-head">
-          <span id="debtLabel">DEUDA COCHERA: $1,800</span>
+          <span id="debtLabel">DEUDA COCHERA: $12,000</span>
           <span id="debtPct">0%</span>
         </div>
         <div class="debt-bar"><div id="debtFill" class="debt-fill"></div></div>
@@ -334,7 +335,7 @@
 
     <div class="repair-strip">
       <div class="repair-head">
-        <span id="repairLabel">🔧 Reparando coche #1</span>
+        <span id="repairLabel">🔧 Motor #1 · Termina para cobrar</span>
         <span id="repairPct">0%</span>
       </div>
       <div class="repair-bar"><div id="repairFill" class="repair-fill"></div></div>
@@ -342,28 +343,51 @@
 
     <div id="workshopStage" class="workshop-stage" role="button" tabindex="0">
       <div id="stageBadge" class="stage-badge">🏠 Cochera</div>
+      <div id="streakBadge" class="streak-badge">🔥 Racha 0</div>
       <div id="carsBadge" class="cars-badge">🚗 1 coche</div>
 
       <svg class="workshop-svg" viewBox="0 0 400 300" aria-hidden="true">
         <rect id="wallBg" x="0" y="0" width="400" height="225" fill="#1e293b" />
-        
-        <rect x="0" y="42" width="400" height="12" fill="#0f172a" opacity="0.55" />
-        <rect x="18" y="24" width="68" height="22" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
-        <rect x="314" y="24" width="68" height="22" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
+        <rect x="0" y="42" width="400" height="12" fill="#0f172a" opacity="0.6" />
+        <circle cx="96" cy="34" r="5" fill="#4ade80" class="lamp-blink" />
+        <circle cx="304" cy="34" r="5" fill="#ffd166" class="lamp-blink" />
         <polygon points="0,225 400,225 390,300 10,300" fill="#334155" />
         <line x1="0" y1="255" x2="400" y2="255" stroke="#1e293b" stroke-width="2" />
         <rect x="0" y="218" width="400" height="10" fill="#64748b" />
 
-        
-        <g id="carVisual" class="car-swap-target">
-          <polygon points="14,198 26,170 84,170 98,198" fill="#38bdf8" stroke="#0b0e14" stroke-width="2.2" />
-          <polygon points="36,174 74,174 80,186 30,186" fill="#bae6fd" />
-          <circle cx="34" cy="205" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
-          <circle cx="78" cy="205" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
-          <g id="extraCars" opacity="0">
-            <polygon points="304,198 318,168 370,168 386,198" fill="#f97316" stroke="#0b0e14" stroke-width="2.2" />
-            <circle cx="322" cy="205" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
-            <circle cx="368" cy="205" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
+        <g id="jobGroup">
+          
+          <g id="carVisual">
+            <polygon id="carBody" points="14,198 26,170 84,170 98,198" fill="#38bdf8" stroke="#0b0e14" stroke-width="2.2" />
+            <polygon points="36,174 74,174 80,186 30,186" fill="#bae6fd" />
+            <circle cx="34" cy="205" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
+            <circle cx="78" cy="205" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
+            <g id="extraCars" opacity="0">
+              <polygon points="304,198 318,168 370,168 386,198" fill="#f97316" stroke="#0b0e14" stroke-width="2.2" />
+              <circle cx="322" cy="205" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
+              <circle cx="368" cy="205" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
+            </g>
+          </g>
+
+          
+          <g class="engine-idle">
+            <g id="engineHit" class="engine-hit">
+              <polygon points="140,124 200,110 260,124 254,204 146,204" fill="#c26d3b" stroke="#0b0e14" stroke-width="3" />
+              <polygon points="200,110 260,124 254,204 200,204" fill="#7c4121" />
+              <line x1="152" y1="142" x2="194" y2="142" stroke="#451a03" stroke-width="3" />
+              <line x1="152" y1="156" x2="194" y2="156" stroke="#451a03" stroke-width="3" />
+              <line x1="152" y1="170" x2="194" y2="170" stroke="#451a03" stroke-width="3" />
+              <rect x="146" y="94" width="108" height="30" rx="6" fill="#94a3b8" stroke="#0b0e14" stroke-width="2.5" />
+              <rect x="182" y="100" width="36" height="18" rx="4" fill="#ffd166" stroke="#0b0e14" stroke-width="2" />
+              <circle cx="156" cy="109" r="3.5" fill="#334155" />
+              <circle cx="244" cy="109" r="3.5" fill="#334155" />
+              <g class="fan-spin">
+                <circle cx="172" cy="166" r="23" fill="#334155" stroke="#e2e8f0" stroke-width="3" />
+                <rect x="169" y="146" width="6" height="40" fill="#94a3b8" />
+                <rect x="152" y="163" width="40" height="6" fill="#94a3b8" />
+              </g>
+              <circle cx="172" cy="166" r="8" fill="#ffd166" />
+            </g>
           </g>
         </g>
 
@@ -373,8 +397,6 @@
           <rect x="18" y="160" width="8" height="48" rx="3" fill="#f87171" opacity="0.65" />
           <rect x="21" y="142" width="16" height="12" rx="3" fill="#ffd166" stroke="#0b0e14" stroke-width="1.5" />
         </g>
-
-        
         <g id="visHelper" opacity="0" class="helper-anim">
           <rect x="52" y="166" width="34" height="50" rx="7" fill="#1d4ed8" stroke="#0b0e14" stroke-width="2.2" />
           <rect x="61" y="176" width="16" height="24" rx="3" fill="#3b82f6" />
@@ -385,22 +407,16 @@
           <path d="M65 158 Q69 161 73 158" fill="none" stroke="#0f172a" stroke-width="1.6" />
           <rect x="80" y="176" width="26" height="9" rx="4" fill="#e2e8f0" stroke="#0b0e14" stroke-width="1.6" />
         </g>
-
-        
         <g id="visGun" opacity="0">
           <path d="M54 208 Q86 228 116 208" fill="none" stroke="#38bdf8" stroke-width="4.5" />
           <rect x="106" y="192" width="34" height="14" rx="4" fill="#0284c7" stroke="#0b0e14" stroke-width="2" />
           <rect x="112" y="205" width="11" height="14" rx="3" fill="#0f172a" />
         </g>
-
-        
         <g id="visScreen" opacity="0">
           <rect x="322" y="138" width="64" height="50" rx="7" fill="#090d14" stroke="#38bdf8" stroke-width="3" />
           <polyline points="328,174 342,158 356,168 378,148" fill="none" stroke="#4ade80" stroke-width="3.2" />
           <rect x="346" y="188" width="15" height="30" fill="#64748b" />
         </g>
-
-        
         <g id="visRobot" opacity="0" class="robot-anim">
           <rect x="284" y="198" width="36" height="20" rx="4" fill="#d97706" stroke="#0b0e14" stroke-width="2" />
           <rect x="294" y="138" width="15" height="62" rx="4" fill="#fbbf24" stroke="#0b0e14" stroke-width="2" />
@@ -408,27 +424,6 @@
           <circle cx="254" cy="133" r="9" fill="#38bdf8" stroke="#0b0e14" stroke-width="2" />
         </g>
 
-        
-        <g class="engine-idle">
-          <g id="engineHit" class="engine-hit">
-            <polygon points="140,124 200,110 260,124 254,204 146,204" fill="#c26d3b" stroke="#0b0e14" stroke-width="3" />
-            <polygon points="200,110 260,124 254,204 200,204" fill="#7c4121" />
-            
-            <line x1="152" y1="142" x2="194" y2="142" stroke="#451a03" stroke-width="3" />
-            <line x1="152" y1="156" x2="194" y2="156" stroke="#451a03" stroke-width="3" />
-            <line x1="152" y1="170" x2="194" y2="170" stroke="#451a03" stroke-width="3" />
-            
-            <rect x="146" y="94" width="108" height="30" rx="6" fill="#94a3b8" stroke="#0b0e14" stroke-width="2.5" />
-            <rect x="182" y="100" width="36" height="18" rx="4" fill="#ffd166" stroke="#0b0e14" stroke-width="2" />
-            <circle cx="156" cy="109" r="3.5" fill="#334155" />
-            <circle cx="244" cy="109" r="3.5" fill="#334155" />
-            
-            <circle cx="172" cy="166" r="23" fill="#334155" stroke="#e2e8f0" stroke-width="3" />
-            <circle cx="172" cy="166" r="9" fill="#ffd166" />
-          </g>
-        </g>
-
-        
         <g class="tool-strike">
           <g id="toolHammer">
             <rect x="276" y="88" width="68" height="14" rx="4" fill="#b45309" stroke="#0b0e14" stroke-width="2" />
@@ -446,7 +441,7 @@
 
       <div id="eventOverlay" class="event-overlay hidden">
         <div id="evTitle" style="font-size:17px;font-weight:950;color:#ffd166;">¡EMERGENCIA EN EL MOTOR!</div>
-        <div id="evSub" style="font-size:12.5px;color:#f8fafc;">Si no lo cumples te restan dinero</div>
+        <div id="evSub" style="font-size:12.5px;color:#f8fafc;">Si fallas pierdes dinero y tu racha</div>
         <div id="evDial" class="dial-btn">0%</div>
         <div class="ev-bar"><div id="evFill" class="ev-fill"></div></div>
         <button id="evFailBtn" type="button">Rendirse (penalización)</button>
@@ -470,18 +465,15 @@
     <section id="questsPanel" class="card list-stack hidden"></section>
   </main>
 
-  
   <div id="slotModal" class="modal-bg hidden">
     <div class="modal-card">
       <div style="font-size:18px;font-weight:950;color:var(--accent-2);">🎰 TRAGAPERRAS DEL TALLER</div>
       <div style="font-size:12px;color:var(--muted);margin-top:3px;">Elige tu apuesta y <strong>jala la palanca hacia abajo</strong></div>
-
       <div class="bet-row">
         <button class="bet-btn active" type="button" data-bet="100">Apostar $100</button>
         <button class="bet-btn" type="button" data-bet="1000">Apostar $1,000</button>
         <button class="bet-btn" type="button" data-bet="100000">Apostar $100k</button>
       </div>
-
       <div class="slot-machine-wrap">
         <div class="reels">
           <div id="reel1" class="reel">🔧</div>
@@ -493,7 +485,6 @@
           <div id="leverKnob" class="lever-knob"></div>
         </div>
       </div>
-
       <div id="slotResult" style="min-height:26px;font-weight:950;color:var(--accent-2);margin-bottom:10px;">Jala la palanca ⬇️</div>
       <button id="closeSlotBtn" style="width:100%;" type="button">Cerrar</button>
     </div>
@@ -501,43 +492,45 @@
 
   <script>
     (() => {
-      const SAVE_KEY = "scrapyard_turbo_save_v2";
+      const SAVE_KEY = "scrapyard_turbo_save_v3";
 
       const UPGRADES = [
-        { id: "wrench", title: "Llave Grande", sub: "Cambia el martillo · +toque", base: 35, mult: 1.55, tap: 3, dps: 0 },
-        { id: "helper", title: "Chalán del Taller", sub: "Mecánico con casco · +auto/seg", base: 65, mult: 1.52, tap: 0, dps: 3 },
-        { id: "gun", title: "Pistola de Aire", sub: "Herramienta azul · +toque", base: 420, mult: 1.60, tap: 18, dps: 0 },
-        { id: "tank", title: "Tanque Rojo", sub: "Compresor extra · +auto/seg", base: 850, mult: 1.58, tap: 0, dps: 24 },
-        { id: "screen", title: "Pantalla Turbo", sub: "Monitor · +toque", base: 3600, mult: 1.65, tap: 85, dps: 0 },
-        { id: "robot", title: "Brazo Robot", sub: "Ayuda en el motor · +auto/seg", base: 7200, mult: 1.62, tap: 0, dps: 130 }
+        { id: "wrench", title: "Llave Grande", sub: "Cambia el martillo · +avance/toque y +pago", base: 140, mult: 1.72, work: 4.5, pay: 28 },
+        { id: "helper", title: "Chalán del Taller", sub: "ÚNICO que avanza la barra solo (%/seg)", base: 260, mult: 1.70, work: 0, pay: 15, auto: 2.2 },
+        { id: "gun", title: "Pistola de Aire", sub: "Herramienta azul · +avance/toque y +pago", base: 1600, mult: 1.78, work: 8, pay: 145 },
+        { id: "tank", title: "Tanque Rojo", sub: "Presión extra · +pago y +racha", base: 3400, mult: 1.75, work: 2, pay: 320 },
+        { id: "screen", title: "Pantalla Turbo", sub: "Diagnóstico · +avance/toque y +pago", base: 14500, mult: 1.82, work: 12, pay: 950 },
+        { id: "robot", title: "Brazo Robot", sub: "Apoyo mecánico · +pago y +auto chalán", base: 32000, mult: 1.80, work: 3, pay: 2100, auto: 1.4 }
       ];
 
       const SHOPS = [
-        { id: "cochera", name: "🏠 Cochera", cars: "1 coche", cost: 0, debt: 1800, dps: 2, wall: "#1e293b" },
-        { id: "barrio", name: "🏪 Taller de Barrio", cars: "3 coches", cost: 1200, debt: 8500, dps: 18, wall: "#1d3557" },
-        { id: "turbo", name: "🏎️ Garaje Turbo", cars: "6 coches", cost: 6500, debt: 36000, dps: 85, wall: "#3b1d5e" },
-        { id: "mega", name: "👑 Mega Taller", cars: "10 coches", cost: 22000, debt: 140000, dps: 260, wall: "#134e4a" }
+        { id: "cochera", name: "🏠 Cochera", cars: "1 coche", cost: 0, debt: 14000, basePay: 140, wall: "#1e293b", carColor: "#38bdf8" },
+        { id: "barrio", name: "🏪 Taller de Barrio", cars: "3 coches", cost: 9500, debt: 78000, basePay: 760, wall: "#1d3557", carColor: "#4ade80" },
+        { id: "turbo", name: "🏎️ Garaje Turbo", cars: "6 coches", cost: 52000, debt: 360000, basePay: 3400, wall: "#3b1d5e", carColor: "#facc15" },
+        { id: "mega", name: "👑 Mega Taller", cars: "10 coches", cost: 240000, debt: 1650000, basePay: 15500, wall: "#134e4a", carColor: "#fb7185" }
       ];
 
       const QUESTS = [
-        { id: "q1", title: "Repara 2 coches completos", metric: "carsRepaired", target: 2, reward: 350 },
-        { id: "q2", title: "Pasa 2 emergencias sin fallar", metric: "eventsOk", target: 2, reward: 500 },
-        { id: "q3", title: "Gira la tragaperras 3 veces", metric: "spins", target: 3, reward: 700 },
-        { id: "q4", title: "Abre el Taller de Barrio", metric: "shopsCount", target: 2, reward: 1500 },
-        { id: "q5", title: "Repara 6 coches completos", metric: "carsRepaired", target: 6, reward: 3200 },
-        { id: "q6", title: "Gira la tragaperras 10 veces", metric: "spins", target: 10, reward: 6500 },
-        { id: "q7", title: "Abre el Garaje Turbo", metric: "shopsCount", target: 3, reward: 12000 },
-        { id: "q8", title: "Abre el Mega Taller", metric: "shopsCount", target: 4, reward: 45000 }
+        { id: "q1", title: "Entrega 5 motores completos", metric: "carsRepaired", target: 5, reward: 650 },
+        { id: "q2", title: "Consigue racha de 4 entregas", metric: "bestStreak", target: 4, reward: 1200 },
+        { id: "q3", title: "Pasa 3 emergencias sin fallar", metric: "eventsOk", target: 3, reward: 1800 },
+        { id: "q4", title: "Abre el Taller de Barrio", metric: "shopsCount", target: 2, reward: 6500 },
+        { id: "q5", title: "Entrega 20 motores completos", metric: "carsRepaired", target: 20, reward: 22000 },
+        { id: "q6", title: "Abre el Garaje Turbo", metric: "shopsCount", target: 3, reward: 42000 },
+        { id: "q7", title: "Gira la tragaperras 12 veces", metric: "spins", target: 12, reward: 75000 },
+        { id: "q8", title: "Abre el Mega Taller", metric: "shopsCount", target: 4, reward: 180000 }
       ];
 
       const state = {
-        money: 250,
+        money: 120,
         shopDebtPaid: { cochera: 0, barrio: 0, turbo: 0, mega: 0 },
         activeShop: "cochera",
         ownedShops: ["cochera"],
         levels: { wrench: 0, helper: 0, gun: 0, tank: 0, screen: 0, robot: 0 },
         repairProgress: 0,
         carsRepaired: 0,
+        streak: 0,
+        bestStreak: 0,
         eventsOk: 0,
         spins: 0,
         claimedQuests: [],
@@ -588,22 +581,29 @@
       }
 
       const isTurbo = () => state.turboUntil > now();
-      const mult = () => (isTurbo() ? 2 : 1);
 
-      function tapGain() {
-        let base = 1;
-        for (const u of UPGRADES) base += (state.levels[u.id] || 0) * u.tap;
-        return Math.max(1, Math.round(base * mult()));
+      function tapWork() {
+        let w = 8;
+        for (const u of UPGRADES) w += (state.levels[u.id] || 0) * (u.work || 0);
+        return w * (isTurbo() ? 1.5 : 1);
       }
-      function dpsGain() {
-        let base = 0;
-        for (const id of state.ownedShops) {
-          const s = SHOPS.find(x => x.id === id);
-          if (s) base += s.dps * (id === state.activeShop ? 1.35 : 1);
-        }
-        for (const u of UPGRADES) base += (state.levels[u.id] || 0) * u.dps;
-        return +(base * mult()).toFixed(1);
+
+      function autoWorkPerSec() {
+        let a = 0;
+        for (const u of UPGRADES) a += (state.levels[u.id] || 0) * (u.auto || 0);
+        return +(a * (isTurbo() ? 1.4 : 1)).toFixed(1);
       }
+
+      function jobPayout() {
+        const s = currentShop();
+        let p = s.basePay;
+        for (const u of UPGRADES) p += (state.levels[u.id] || 0) * u.pay;
+        // Suma un pequeño % por otros talleres ya comprados
+        const extraShops = state.ownedShops.filter(id => id !== s.id).length;
+        const streakBonus = 1 + Math.min(1.0, state.streak * 0.1);
+        return Math.round(p * (1 + extraShops * 0.18) * streakBonus * (isTurbo() ? 1.4 : 1));
+      }
+
       function costOf(u) { return Math.round(u.base * Math.pow(u.mult, state.levels[u.id] || 0)); }
 
       const stage = document.getElementById("workshopStage");
@@ -617,44 +617,52 @@
         canvas.height = Math.max(1, Math.floor(r.height));
       }
 
-      function spawnBill(text, bad = false, cx, cy) {
+      function spawnBill(text, mode = "ok", cx, cy) {
         const r = stage.getBoundingClientRect();
         const el = document.createElement("div");
-        el.className = "bill-float" + (bad ? " bad" : "");
+        el.className = "bill-float" + (mode === "bad" ? " bad" : mode === "work" ? " work" : "");
         el.textContent = text;
         const x = (cx ?? r.left + r.width * (0.25 + Math.random() * 0.5)) - r.left;
         const y = (cy ?? r.top + r.height * (0.3 + Math.random() * 0.35)) - r.top;
         el.style.left = `${x}px`; el.style.top = `${y}px`;
         stage.appendChild(el);
-        for (let i = 0; i < 8; i++) {
+        for (let i = 0; i < (mode === "ok" ? 14 : 6); i++) {
           const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 3.5;
-          sparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.5, life: 1, color: bad ? "#ef4444" : "#4ade80" });
+          sparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.5, life: 1, color: mode === "bad" ? "#ef4444" : mode === "work" ? "#38bdf8" : "#4ade80" });
         }
-        setTimeout(() => el.remove(), 830);
+        setTimeout(() => el.remove(), 860);
       }
 
-      function advanceRepair(amount) {
+      function triggerJobSwapAnim() {
+        const grp = document.getElementById("jobGroup");
+        grp.classList.remove("job-swap");
+        void grp.offsetWidth;
+        grp.classList.add("job-swap");
+      }
+
+      function advanceRepair(amount, clientX, clientY) {
         state.repairProgress += amount;
         if (state.repairProgress >= 100) {
           state.repairProgress = 0;
           state.carsRepaired += 1;
-          const bonus = Math.max(90, Math.round(tapGain() * 6 + dpsGain() * 8));
-          state.money += bonus;
-          spawnBill(`🚗 +$${bonus}`, false);
-          const carEl = document.getElementById("carVisual");
-          carEl.classList.remove("car-swap"); void carEl.offsetWidth; carEl.classList.add("car-swap");
-          beep(680, 0.035, 0.22);
+          state.streak += 1;
+          state.bestStreak = Math.max(state.bestStreak, state.streak);
+          const pay = jobPayout();
+          state.money += pay;
+          spawnBill(`💵 ENTREGADO +$${pay}`, "ok", clientX, clientY);
+          triggerJobSwapAnim();
+          beep(700, 0.038, 0.22);
         }
       }
 
-      // Minijuego con penalización real
+      // Emergencias con penalización real
       let evActive = null, evProg = 0, evDeadline = 0, lastAngle = null;
       function startEvent(type) {
         if (evActive) return;
         evActive = type; evProg = 0; lastAngle = null;
         evDeadline = now() + 5500;
         document.getElementById("evTitle").textContent = type === "bolt" ? "⚠️ ¡APRIETA EL TORNILLO!" : "⚠️ ¡CIERRA LA FUGA!";
-        document.getElementById("evSub").textContent = "Si no lo cumples te restan dinero por mal trabajo";
+        document.getElementById("evSub").textContent = "Si fallas pierdes dinero y tu racha";
         document.getElementById("evDial").textContent = "0%";
         document.getElementById("eventOverlay").classList.remove("hidden");
         beep(440, 0.03, 0.14);
@@ -664,15 +672,16 @@
         document.getElementById("eventOverlay").classList.add("hidden");
         if (ok) {
           state.eventsOk += 1;
-          const reward = Math.max(150, Math.round(tapGain() * 9 + dpsGain() * 10));
+          const reward = Math.round(jobPayout() * 0.65);
           state.money += reward;
-          spawnBill(`✅ +$${reward}`, false);
-          beep(740, 0.035, 0.2);
+          spawnBill(`✅ +$${reward}`, "ok");
+          beep(760, 0.035, 0.2);
         } else {
-          const fine = Math.min(state.money, Math.max(120, Math.round(state.money * 0.22)));
+          state.streak = 0;
+          const fine = Math.min(state.money, Math.max(150, Math.round(state.money * 0.25)));
           state.money = Math.max(0, state.money - fine);
-          spawnBill(`❌ -$${fine}`, true);
-          beep(160, 0.045, 0.26);
+          spawnBill(`❌ -$${fine}`, "bad");
+          beep(155, 0.045, 0.26);
         }
         render(); save();
       }
@@ -696,18 +705,17 @@
 
       stage.addEventListener("pointerdown", (e) => {
         if (evActive) return;
-        const g = tapGain();
-        state.money += g;
-        advanceRepair(9);
-        spawnBill(`💵 +$${g}`, false, e.clientX, e.clientY);
+        const w = tapWork();
+        const before = state.carsRepaired;
+        advanceRepair(w, e.clientX, e.clientY);
+        if (state.carsRepaired === before) spawnBill(`🔧 +${w.toFixed(0)}%`, "work", e.clientX, e.clientY);
         beep(260, 0.018, 0.06);
         stage.classList.remove("is-hit"); void stage.offsetWidth; stage.classList.add("is-hit");
         setTimeout(() => stage.classList.remove("is-hit"), 140);
-        const m = document.getElementById("moneyEl"); m.classList.remove("is-pop"); void m.offsetWidth; m.classList.add("is-pop");
         render(); save();
       });
 
-      // Abonar deuda manual
+      // Abono manual de deuda
       function payDebt(amount) {
         const s = currentShop();
         const rem = shopDebtRemaining(s);
@@ -721,7 +729,7 @@
       document.getElementById("payPartBtn").addEventListener("click", () => payDebt(Math.ceil(currentShop().debt * 0.25)));
       document.getElementById("payAllBtn").addEventListener("click", () => payDebt(shopDebtRemaining(currentShop())));
 
-      // Tragaperras con palanca hacia abajo y apuestas
+      // Tragaperras con palanca
       let selectedBet = 100, spinning = false, dragStartY = null;
       const slotModal = document.getElementById("slotModal");
       const leverKnob = document.getElementById("leverKnob");
@@ -759,9 +767,9 @@
             clearInterval(iv);
             const roll = Math.random();
             let r1, r2, r3, multWin = 0, msg = "";
-            if (roll < 0.14) {
+            if (roll < 0.12) {
               r1 = r2 = r3 = "777"; multWin = 6; msg = `🎉 ¡777 PREMIO MAYOR! +$${(selectedBet * 6).toLocaleString()}`;
-            } else if (roll < 0.44) {
+            } else if (roll < 0.40) {
               const sym = SYMBOLS[Math.floor(Math.random() * 3)];
               r1 = r2 = r3 = sym; multWin = 2.2; msg = `✅ ¡Triple ${sym}! +$${Math.round(selectedBet * 2.2).toLocaleString()}`;
             } else {
@@ -773,10 +781,10 @@
             if (multWin > 0) {
               const win = Math.round(selectedBet * multWin);
               state.money += win;
-              spawnBill(`🎰 +$${win}`, true);
+              spawnBill(`🎰 +$${win}`, "ok");
               beep(780, 0.04, 0.22);
             } else {
-              spawnBill(`🎰 -$${selectedBet}`, true);
+              spawnBill(`🎰 -$${selectedBet}`, "bad");
               beep(150, 0.04, 0.22);
             }
             document.getElementById("slotResult").textContent = msg;
@@ -798,10 +806,9 @@
 
       document.getElementById("openSlotBtn").addEventListener("click", () => slotModal.classList.remove("hidden"));
       document.getElementById("closeSlotBtn").addEventListener("click", () => slotModal.classList.add("hidden"));
-      document.getElementById("turboBtn").addEventListener("click", () => { state.turboUntil = now() + 20000; beep(520, 0.03, 0.16); render(); save(); });
+      document.getElementById("turboBtn").addEventListener("click", () => { state.turboUntil = now() + 18000; beep(520, 0.03, 0.16); render(); save(); });
       document.getElementById("boxBtn").addEventListener("click", () => startEvent(Math.random() < 0.55 ? "bolt" : "leak"));
 
-      // Pestañas
       const panels = { up: document.getElementById("upgradesPanel"), sh: document.getElementById("shopsPanel"), q: document.getElementById("questsPanel") };
       const tabBtns = { up: document.getElementById("tabUpgrades"), sh: document.getElementById("tabShops"), q: document.getElementById("tabQuests") };
       function setTab(k) {
@@ -818,7 +825,7 @@
       function renderLists() {
         panels.up.innerHTML = UPGRADES.map(u => {
           const lv = state.levels[u.id] || 0, c = costOf(u);
-          return `<div class="item-card"><div><div class="item-title">${u.title} (Nv.${lv})</div><div class="item-sub">${u.sub}</div></div><button class="buy-btn" type="button" data-buy="${u.id}" ${state.money < c ? "disabled" : ""}>$${c}</button></div>`;
+          return `<div class="item-card"><div><div class="item-title">${u.title} (Nv.${lv})</div><div class="item-sub">${u.sub}</div></div><button class="buy-btn" type="button" data-buy="${u.id}" ${state.money < c ? "disabled" : ""}>$${c.toLocaleString()}</button></div>`;
         }).join("");
         panels.up.querySelectorAll("[data-buy]").forEach(btn => {
           btn.addEventListener("click", () => {
@@ -828,7 +835,6 @@
           });
         });
 
-        const debtCleared = shopDebtRemaining(currentShop()) <= 0;
         panels.sh.innerHTML = SHOPS.map((s, idx) => {
           const owned = state.ownedShops.includes(s.id);
           const active = state.activeShop === s.id;
@@ -839,7 +845,7 @@
             <div class="item-card ${active ? "active-shop" : ""}">
               <div>
                 <div class="item-title">${s.name} · ${s.cars}</div>
-                <div class="item-sub">+$${s.dps}/seg · Deuda: $${s.debt.toLocaleString()}${!owned && !prevCleared ? " · 🔒 Paga la deuda anterior" : ""}</div>
+                <div class="item-sub">Pago base $${s.basePay} · Deuda $${s.debt.toLocaleString()}${!owned && !prevCleared ? " · 🔒 Paga deuda anterior" : ""}</div>
               </div>
               ${owned
                 ? `<button class="use-btn" type="button" data-use="${s.id}">${active ? "Activo" : "Entrar"}</button>`
@@ -851,12 +857,12 @@
           btn.addEventListener("click", () => {
             const s = SHOPS.find(x => x.id === btn.dataset.shop);
             if (!s || state.money < s.cost) return;
-            state.money -= s.cost; state.ownedShops.push(s.id); state.activeShop = s.id;
-            beep(640, 0.035, 0.2); render(); save();
+            state.money -= s.cost; state.ownedShops.push(s.id); state.activeShop = s.id; state.repairProgress = 0;
+            triggerJobSwapAnim(); beep(640, 0.035, 0.2); render(); save();
           });
         });
         panels.sh.querySelectorAll("[data-use]").forEach(btn => {
-          btn.addEventListener("click", () => { state.activeShop = btn.dataset.use; render(); save(); });
+          btn.addEventListener("click", () => { state.activeShop = btn.dataset.use; triggerJobSwapAnim(); render(); save(); });
         });
 
         panels.q.innerHTML = QUESTS.map(q => {
@@ -878,25 +884,29 @@
         const s = currentShop();
         const rem = shopDebtRemaining(s);
         const pctDebt = Math.min(100, Math.round(((s.debt - rem) / s.debt) * 100));
+        const autoW = autoWorkPerSec();
 
         document.getElementById("moneyEl").textContent = `$${Math.floor(state.money).toLocaleString()}`;
-        document.getElementById("tapEl").textContent = `+$${tapGain()} / toque`;
-        document.getElementById("dpsEl").textContent = `+$${dpsGain()} / seg`;
+        document.getElementById("payoutEl").textContent = `Pago motor: $${jobPayout().toLocaleString()}`;
+        document.getElementById("helperEl").textContent = autoW > 0 ? `Chalán: +${autoW}%/seg` : "Chalán: sin contratar";
         document.getElementById("debtLabel").textContent = rem > 0 ? `DEUDA ${s.name.toUpperCase()}: $${rem.toLocaleString()}` : `✅ DEUDA ${s.name.toUpperCase()} PAGADA`;
         document.getElementById("debtPct").textContent = `${pctDebt}%`;
         document.getElementById("debtFill").style.width = `${pctDebt}%`;
         document.getElementById("payPartBtn").disabled = rem <= 0 || state.money <= 0;
         document.getElementById("payAllBtn").disabled = rem <= 0 || state.money < rem;
 
-        document.getElementById("repairLabel").textContent = `🔧 Reparando coche #${state.carsRepaired + 1}`;
+        document.getElementById("repairLabel").textContent = `🔧 Motor #${state.carsRepaired + 1} · Termina para cobrar`;
         document.getElementById("repairPct").textContent = `${Math.floor(state.repairProgress)}%`;
         document.getElementById("repairFill").style.width = `${state.repairProgress}%`;
 
         document.getElementById("wallBg").setAttribute("fill", s.wall);
+        document.getElementById("carBody").setAttribute("fill", s.carColor);
         document.getElementById("stageBadge").textContent = s.name;
+        document.getElementById("streakBadge").textContent = `🔥 Racha ${state.streak}`;
         document.getElementById("carsBadge").textContent = `🚗 ${s.cars}`;
         document.getElementById("extraCars").style.opacity = state.ownedShops.length > 1 ? "1" : "0";
         document.getElementById("soundBtn").textContent = state.sound ? "🔊 ON" : "🔇 OFF";
+        stage.classList.toggle("is-turbo", isTurbo());
 
         const hasWrench = state.levels.wrench > 0;
         document.getElementById("toolHammer").style.opacity = hasWrench ? "0" : "1";
@@ -908,7 +918,7 @@
         document.getElementById("visRobot").style.opacity = state.levels.robot > 0 ? "1" : "0";
 
         const tBtn = document.getElementById("turboBtn");
-        tBtn.textContent = isTurbo() ? `⚡ ${Math.ceil((state.turboUntil - now()) / 1000)}s` : "⚡ Turbo x2";
+        tBtn.textContent = isTurbo() ? `⚡ ${Math.ceil((state.turboUntil - now()) / 1000)}s` : "⚡ Turbo";
 
         renderLists();
       }
@@ -930,8 +940,8 @@
       loop();
 
       setInterval(() => {
-        const dps = dpsGain();
-        if (dps > 0) { state.money += dps / 10; advanceRepair(dps * 0.14); }
+        const autoW = autoWorkPerSec();
+        if (autoW > 0 && !evActive) advanceRepair(autoW / 10);
         if (evActive) {
           const left = Math.max(0, (evDeadline - now()) / 5500);
           document.getElementById("evFill").style.width = `${left * 100}%`;
@@ -939,7 +949,7 @@
         }
         render();
       }, 100);
-      setInterval(() => { if (!evActive && Math.random() < 0.35) startEvent(Math.random() < 0.5 ? "bolt" : "leak"); }, 26000);
+      setInterval(() => { if (!evActive && Math.random() < 0.35) startEvent(Math.random() < 0.5 ? "bolt" : "leak"); }, 28000);
       setInterval(save, 5000);
     })();
   </script>
