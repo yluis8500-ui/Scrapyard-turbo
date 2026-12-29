@@ -5,11 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b0d12" />
   <title>Scrapyard Turbo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0d12;
-      --panel: #151a24;
-      --panel-2: #1f2736;
+      --bg: #090c14;
+      --panel: rgba(20, 26, 40, 0.92);
+      --panel-2: rgba(34, 44, 66, 0.95);
       --accent: #ff9f1c;
       --accent-2: #ffd166;
       --green: #22c55e;
@@ -25,13 +28,37 @@
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 65%);
+      font-family: "Fredoka", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 15% 8%, rgba(255, 159, 28, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 14%, rgba(56, 189, 248, 0.2), transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(168, 85, 247, 0.18), transparent 50%),
+        linear-gradient(180deg, #10182b 0%, #090c14 68%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
       padding: 10px 10px 56px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 28px 28px;
+      animation: bgDrift 18s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes bgDrift {
+      from { transform: translate(0, 0); }
+      to { transform: translate(28px, 28px); }
     }
 
     .app {
@@ -40,6 +67,8 @@
       display: flex;
       flex-direction: column;
       gap: 9px;
+      position: relative;
+      z-index: 1;
     }
 
     .topbar {
@@ -49,30 +78,42 @@
       gap: 6px;
     }
 
-    .brand { font-weight: 950; letter-spacing: 0.05em; font-size: 16px; color: var(--accent-2); }
+    .brand {
+      font-family: "Chakra Petch", "Fredoka", sans-serif;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      font-size: 18px;
+      color: var(--accent-2);
+      text-shadow: 0 0 18px rgba(255, 209, 102, 0.35);
+    }
+
     .controls { display: flex; gap: 5px; }
 
     button {
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: "Fredoka", system-ui, sans-serif;
+      border: 1px solid rgba(255, 255, 255, 0.18);
       background: var(--panel-2);
       color: var(--text);
-      border-radius: 13px;
+      border-radius: 14px;
       padding: 9px 11px;
-      font-weight: 900;
-      font-size: 12.5px;
+      font-weight: 700;
+      font-size: 13px;
       cursor: pointer;
       touch-action: manipulation;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
     }
-    button:active { transform: scale(0.96); }
-    button:disabled { opacity: 0.42; cursor: not-allowed; }
+    button:active { transform: translateY(2px) scale(0.97); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
 
     .card {
       background: var(--panel);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 16px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
       padding: 12px;
       position: relative;
       overflow: hidden;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
     }
 
     .money-row {
@@ -83,20 +124,21 @@
     }
 
     .money {
-      font-size: 34px;
-      font-weight: 950;
+      font-family: "Chakra Petch", "Fredoka", sans-serif;
+      font-size: 35px;
+      font-weight: 800;
       color: var(--green-2);
       line-height: 1;
-      text-shadow: 0 2px 16px rgba(34, 197, 94, 0.25);
+      text-shadow: 0 2px 18px rgba(74, 222, 128, 0.32);
     }
 
-    .income-mini { text-align: right; font-size: 11.5px; color: var(--muted); font-weight: 800; line-height: 1.35; }
+    .income-mini { text-align: right; font-size: 12px; color: var(--muted); font-weight: 700; line-height: 1.35; }
 
     .debt-box {
       margin-top: 9px;
-      background: #0d1118;
-      border: 1px solid rgba(255, 209, 102, 0.35);
-      border-radius: 12px;
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid rgba(255, 209, 102, 0.38);
+      border-radius: 13px;
       padding: 9px 10px;
     }
 
@@ -104,7 +146,7 @@
       display: flex;
       justify-content: space-between;
       font-size: 12px;
-      font-weight: 900;
+      font-weight: 700;
       color: var(--accent-2);
       margin-bottom: 6px;
     }
@@ -123,19 +165,19 @@
       transition: width 220ms ease;
     }
     .debt-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .btn-pay { background: linear-gradient(135deg, #f59e0b, #d97706); color: #0b0e14; padding: 9px; }
+    .btn-pay { background: linear-gradient(135deg, #ffb703, #fb8500); color: #0b0e14; padding: 9px; }
 
     .repair-strip {
-      background: #111622;
-      border: 1px solid rgba(56, 189, 248, 0.38);
-      border-radius: 13px;
+      background: linear-gradient(90deg, rgba(17, 25, 42, 0.96), rgba(24, 38, 62, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 14px;
       padding: 8px 11px;
     }
     .repair-head {
       display: flex;
       justify-content: space-between;
-      font-size: 12px;
-      font-weight: 900;
+      font-size: 12.5px;
+      font-weight: 700;
       color: #bae6fd;
       margin-bottom: 5px;
     }
@@ -146,11 +188,11 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 12.6;
-      border-radius: 18px;
+      border-radius: 20px;
       overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.14);
+      border: 2px solid rgba(255, 255, 255, 0.16);
       background: #0f141d;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.68);
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       cursor: pointer;
@@ -166,12 +208,12 @@
       background: rgba(10, 14, 22, 0.9);
       padding: 5px 10px;
       border-radius: 999px;
-      font-size: 11px;
-      font-weight: 950;
+      font-size: 11.5px;
+      font-weight: 700;
     }
-    .stage-badge { left: 10px; border: 1px solid rgba(255, 209, 102, 0.5); color: var(--accent-2); }
-    .streak-badge { left: 50%; transform: translateX(-50%); border: 1px solid rgba(255, 159, 28, 0.5); color: #fed7aa; }
-    .cars-badge { right: 10px; border: 1px solid rgba(74, 222, 128, 0.5); color: var(--green-2); }
+    .stage-badge { left: 10px; border: 1px solid rgba(255, 209, 102, 0.55); color: var(--accent-2); }
+    .streak-badge { left: 50%; transform: translateX(-50%); border: 1px solid rgba(255, 159, 28, 0.55); color: #fed7aa; }
+    .cars-badge { right: 10px; border: 1px solid rgba(74, 222, 128, 0.55); color: var(--green-2); }
 
     .swap-curtain {
       position: absolute;
@@ -181,10 +223,11 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 950;
+      font-family: "Chakra Petch", "Fredoka", sans-serif;
+      font-weight: 800;
       font-size: 17px;
       color: #0b0e14;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 209, 102, 0.95) 25%, rgba(74, 222, 128, 0.95) 75%, transparent 100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 209, 102, 0.96) 25%, rgba(74, 222, 128, 0.96) 75%, transparent 100%);
       transform: translateX(-110%);
       opacity: 0;
     }
@@ -214,19 +257,19 @@
     @keyframes robotSwing { from { transform: rotate(-7deg); } to { transform: rotate(8deg); } }
 
     .lamp-blink { animation: lampPulse 2.4s ease-in-out infinite alternate; }
-    @keyframes lampPulse { from { opacity: 0.25; } to { opacity: 0.85; } }
+    @keyframes lampPulse { from { opacity: 0.25; } to { opacity: 0.9; } }
 
     .bill-float {
       position: absolute;
       z-index: 7;
       pointer-events: none;
-      font-weight: 950;
+      font-weight: 700;
       font-size: 14.5px;
       color: #dcfce7;
       background: linear-gradient(135deg, #15803d, #166534);
       border: 1.5px solid #86efac;
-      border-radius: 9px;
-      padding: 2px 7px;
+      border-radius: 10px;
+      padding: 2px 8px;
       transform: translate(-50%, 0);
       animation: billFly 860ms ease-out forwards;
     }
@@ -247,54 +290,91 @@
       width: 112px; height: 112px; border-radius: 50%;
       border: 6px solid #334155; border-top-color: var(--accent);
       display: flex; align-items: center; justify-content: center;
-      font-weight: 950; font-size: 18px; background: #0f172a; touch-action: none;
+      font-weight: 700; font-size: 18px; background: #0f172a; touch-action: none;
     }
     .ev-bar { width: 85%; height: 12px; background: #090d14; border-radius: 999px; overflow: hidden; }
     .ev-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--danger), var(--accent-2)); }
 
-    .big-actions { display: grid; grid-template-columns: 1.15fr 1.15fr 0.9fr 0.9fr; gap: 6px; }
-    .btn-ad { background: linear-gradient(135deg, #a855f7, #6d28d9); color: #fff; font-size: 12.5px; padding: 13px 6px; border-radius: 15px; box-shadow: 0 5px 16px rgba(168,85,247,0.32); }
-    .btn-slot { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #0b0e14; font-size: 12.5px; padding: 13px 6px; border-radius: 15px; }
-    .btn-turbo { background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; font-size: 12px; padding: 13px 6px; border-radius: 15px; }
-    .btn-box { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #07131d; font-size: 12px; padding: 13px 6px; border-radius: 15px; }
+    .big-actions { display: grid; grid-template-columns: 1.1fr 1.2fr 1fr; gap: 6px; }
+    .btn-ad { background: linear-gradient(135deg, #a855f7, #6d28d9); color: #fff; font-size: 13px; padding: 13px 8px; border-radius: 15px; }
+    .btn-slot { background: linear-gradient(135deg, #ff595e, #d90429); color: #fff; font-size: 13px; padding: 13px 8px; border-radius: 15px; border-color: #ffd166; }
+    .btn-turbo { background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; font-size: 13px; padding: 13px 8px; border-radius: 15px; }
 
     .tabs-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-    .tab-btn { padding: 11px 8px; font-size: 13px; border-radius: 13px; }
-    .tab-btn.active { background: var(--accent-2); color: #0b0e14; border-color: var(--accent-2); }
+    .tab-btn { padding: 11px 8px; font-size: 13px; border-radius: 14px; }
+    .tab-btn.active { background: linear-gradient(135deg, #ffd166, #ff9f1c); color: #0b0e14; border-color: var(--accent-2); }
 
     .list-stack { display: flex; flex-direction: column; gap: 7px; }
     .item-card {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      background: var(--panel-2); border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 13px; padding: 11px 12px;
+      background: var(--panel-2); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 14px; padding: 11px 12px;
     }
     .item-card.active-shop { border-color: var(--green-2); box-shadow: inset 0 0 0 1px rgba(74,222,128,0.45); }
-    .item-title { font-weight: 900; font-size: 14px; }
-    .item-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .item-title { font-weight: 700; font-size: 14.5px; }
+    .item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .buy-btn { background: var(--accent-2); color: #0b0e14; min-width: 98px; padding: 11px 10px; font-size: 13px; }
     .use-btn { background: #16a34a; color: #fff; min-width: 98px; padding: 11px 10px; font-size: 13px; }
 
     .modal-bg {
       position: fixed; inset: 0; z-index: 50;
-      background: rgba(5, 8, 13, 0.86);
+      background: rgba(5, 8, 13, 0.88);
+      backdrop-filter: blur(5px);
       display: flex; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-card {
-      width: 100%; max-width: 390px;
-      background: var(--panel); border: 2px solid var(--accent-2);
-      border-radius: 20px; padding: 16px; text-align: center;
+      width: 100%; max-width: 396px;
+      background: linear-gradient(180deg, #1b2438 0%, #111726 100%);
+      border: 2px solid var(--accent-2);
+      border-radius: 22px; padding: 16px; text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
     }
     .slot-machine-wrap {
       display: grid; grid-template-columns: 1fr 48px; gap: 10px; align-items: center; margin: 12px 0;
     }
-    .reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
     .reel {
-      background: #0b0f17; border: 2px solid rgba(255, 209, 102, 0.6);
-      border-radius: 14px; padding: 18px 4px; font-size: 28px; font-weight: 950;
+      background: radial-gradient(circle at top, #1f2937, #090d16);
+      border: 2px solid rgba(255, 209, 102, 0.58);
+      border-radius: 16px;
+      padding: 18px 4px;
+      font-family: "Chakra Petch", "Fredoka", sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1;
+      transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 180ms ease, box-shadow 180ms ease;
     }
+    .reel.is-red-seven {
+      color: #ff2a4b;
+      text-shadow: 0 0 14px rgba(255, 42, 75, 0.85), 0 2px 0 #7f1d1d;
+    }
+    .reel.spinning {
+      animation: reelBlur 0.14s linear infinite;
+      border-color: #38bdf8;
+    }
+    .reel.landed {
+      transform: scale(1.1);
+      border-color: #ffd166;
+      box-shadow: 0 0 18px rgba(255, 209, 102, 0.65);
+    }
+    .reel.tease {
+      border-color: #ff2a4b;
+      box-shadow: 0 0 22px rgba(255, 42, 75, 0.85);
+      animation: teasePulse 0.28s ease-in-out infinite alternate;
+    }
+    @keyframes reelBlur {
+      0% { transform: translateY(-4px) scale(0.96); opacity: 0.82; }
+      50% { transform: translateY(4px) scale(1.03); opacity: 1; }
+      100% { transform: translateY(-4px) scale(0.96); opacity: 0.82; }
+    }
+    @keyframes teasePulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.09); }
+    }
+
     .lever-track {
       position: relative; height: 118px; width: 48px; background: #0b0f17;
-      border-radius: 16px; border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 16px; border: 1px solid rgba(255,255,255,0.16);
       display: flex; justify-content: center; padding-top: 8px; touch-action: none; cursor: grab;
     }
     .lever-rod { width: 8px; height: 54px; background: #94a3b8; border-radius: 6px; transition: transform 140ms ease; transform-origin: top center; }
@@ -444,7 +524,7 @@
       <canvas id="workshopCanvas" class="workshop-canvas"></canvas>
 
       <div id="eventOverlay" class="event-overlay hidden">
-        <div id="evTitle" style="font-size:17px;font-weight:950;color:#ffd166;">¡EMERGENCIA EN EL MOTOR!</div>
+        <div id="evTitle" style="font-size:17px;font-weight:700;color:#ffd166;">¡EMERGENCIA EN EL MOTOR!</div>
         <div id="evSub" style="font-size:12.5px;color:#f8fafc;">Si fallas pierdes dinero y tu racha</div>
         <div id="evDial" class="dial-btn">0%</div>
         <div class="ev-bar"><div id="evFill" class="ev-fill"></div></div>
@@ -454,9 +534,8 @@
 
     <div class="big-actions">
       <button id="openAdBtn" class="btn-ad" type="button">📺 Anuncio</button>
-      <button id="openSlotBtn" class="btn-slot" type="button">🎰 777</button>
+      <button id="openSlotBtn" class="btn-slot" type="button">🎰 7</button>
       <button id="turboBtn" class="btn-turbo" type="button">⚡ Turbo</button>
-      <button id="boxBtn" class="btn-box" type="button">🚨 Reto</button>
     </div>
 
     <div class="tabs-3">
@@ -470,26 +549,24 @@
     <section id="questsPanel" class="card list-stack hidden"></section>
   </main>
 
-  
   <div id="adModal" class="modal-bg hidden">
     <div class="modal-card">
-      <div style="font-size:18px;font-weight:950;color:#e9d5ff;">📺 PATROCINADOR DEL TALLER</div>
+      <div style="font-size:18px;font-weight:700;color:#e9d5ff;">📺 PATROCINADOR DEL TALLER</div>
       <div style="font-size:12px;color:var(--muted);margin-top:4px;">Sin anuncio tardarás muchísimo en pagar la deuda.</div>
       <div class="ad-choices">
         <button class="btn-ad" type="button" data-ad="debt">💳 Abonar 15% de la deuda (5s)</button>
         <button class="btn-turbo" type="button" data-ad="cash">💵 Paquete de efectivo (5s)</button>
         <button class="btn-slot" type="button" data-ad="turbo">⚡ Súper Turbo x3 por 35s (5s)</button>
       </div>
-      <div id="adCountdown" style="font-size:24px;font-weight:950;color:var(--accent-2);margin:6px 0;"></div>
+      <div id="adCountdown" style="font-size:24px;font-weight:700;color:var(--accent-2);margin:6px 0;"></div>
       <button id="closeAdBtn" style="width:100%;" type="button">Cerrar</button>
     </div>
   </div>
 
-  
   <div id="slotModal" class="modal-bg hidden">
     <div class="modal-card">
-      <div style="font-size:18px;font-weight:950;color:var(--accent-2);">🎰 TRAGAPERRAS DEL TALLER</div>
-      <div style="font-size:12px;color:var(--muted);margin-top:3px;">Elige tu apuesta y <strong>jala la palanca hacia abajo</strong></div>
+      <div style="font-family:'Chakra Petch',sans-serif;font-size:19px;font-weight:800;color:var(--accent-2);">🎰 CASINO DEL TALLER</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:3px;">Elige tu apuesta y <strong>jala la palanca hacia abajo</strong></div>
       <div class="bet-row">
         <button class="bet-btn active" type="button" data-bet="100">Apostar $100</button>
         <button class="bet-btn" type="button" data-bet="1000">Apostar $1,000</button>
@@ -499,22 +576,23 @@
         <div class="reels">
           <div id="reel1" class="reel">🔧</div>
           <div id="reel2" class="reel">⚡</div>
-          <div id="reel3" class="reel">777</div>
+          <div id="reel3" class="reel is-red-seven">7</div>
         </div>
         <div id="leverTrack" class="lever-track" title="Jala hacia abajo">
           <div id="leverRod" class="lever-rod"></div>
           <div id="leverKnob" class="lever-knob"></div>
         </div>
       </div>
-      <div id="slotResult" style="min-height:26px;font-weight:950;color:var(--accent-2);margin-bottom:10px;">Jala la palanca ⬇️</div>
+      <div id="slotResult" style="min-height:28px;font-weight:700;color:var(--accent-2);margin-bottom:10px;">Jala la palanca ⬇️</div>
       <button id="closeSlotBtn" style="width:100%;" type="button">Cerrar</button>
     </div>
   </div>
 
   <script>
     (() => {
-      const SAVE_KEY = "scrapyard_turbo_save_v6";
+      const SAVE_KEY = "scrapyard_turbo_save_v7_1";
       const TAP_COOLDOWN_MS = 115;
+      const SLOT_COOLDOWN_MS = 30000;
 
       const UPGRADES = [
         { id: "wrench", title: "Llave Grande", sub: "Cambia el martillo · +avance/toque y +$1 pago", base: 120, mult: 1.88, work: 3.0, pay: 1 },
@@ -558,6 +636,7 @@
         claimedQuests: [],
         turboUntil: 0,
         superTurboUntil: 0,
+        slotCooldownUntil: 0,
         sound: true
       };
 
@@ -605,6 +684,7 @@
 
       const isTurbo = () => state.turboUntil > now();
       const isSuperTurbo = () => state.superTurboUntil > now();
+      const slotLeftSec = () => Math.max(0, Math.ceil((state.slotCooldownUntil - now()) / 1000));
 
       function tapWork() {
         let w = 5.5;
@@ -728,7 +808,6 @@
       evDial.addEventListener("pointerdown", () => { if (evActive === "leak") { evProg = Math.min(100, evProg + 20); evDial.textContent = `${Math.round(evProg)}%`; if (evProg >= 100) endEvent(true); } });
       document.getElementById("evFailBtn").addEventListener("click", () => endEvent(false));
 
-      // Bloqueo multitouch + enfriamiento
       let activeTapPointerId = null;
       let lastTapAcceptedAt = 0;
       const releaseTapPointer = (e) => { if (e.pointerId === activeTapPointerId) activeTapPointerId = null; };
@@ -768,7 +847,6 @@
       document.getElementById("payPartBtn").addEventListener("click", () => payDebt(Math.ceil(currentShop().debt * 0.25)));
       document.getElementById("payAllBtn").addEventListener("click", () => payDebt(shopDebtRemaining(currentShop())));
 
-      // Anuncios simulados
       const adModal = document.getElementById("adModal");
       let adBusy = false;
       document.getElementById("openAdBtn").addEventListener("click", () => { document.getElementById("adCountdown").textContent = ""; adModal.classList.remove("hidden"); });
@@ -808,12 +886,17 @@
         });
       });
 
-      // Tragaperras
       let selectedBet = 100, spinning = false, dragStartY = null;
       const slotModal = document.getElementById("slotModal");
       const leverKnob = document.getElementById("leverKnob");
       const leverRod = document.getElementById("leverRod");
-      const SYMBOLS = ["🔧", "⚡", "🚗", "777"];
+      const reels = [document.getElementById("reel1"), document.getElementById("reel2"), document.getElementById("reel3")];
+      const SYMBOLS = ["🔧", "⚡", "🚗", "7"];
+
+      function paintReel(el, sym) {
+        el.textContent = sym;
+        el.classList.toggle("is-red-seven", sym === "7");
+      }
 
       document.querySelectorAll(".bet-btn").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -822,55 +905,92 @@
         });
       });
 
-      function pullLeverSpin() {
+      const wait = (ms) => new Promise(r => setTimeout(r, ms));
+
+      async function pullLeverSpin() {
         if (spinning) return;
+        const cdSec = slotLeftSec();
+        if (cdSec > 0) {
+          document.getElementById("slotResult").textContent = `⏳ Espera ${cdSec}s para girar otra vez`;
+          return;
+        }
         if (state.money < selectedBet) {
           document.getElementById("slotResult").textContent = `❌ No tienes $${selectedBet.toLocaleString()}`;
           return;
         }
+
         spinning = true;
         state.money -= selectedBet;
         state.spins += 1;
+        state.slotCooldownUntil = now() + SLOT_COOLDOWN_MS;
+        render(); save();
+
         leverKnob.style.transform = "translateY(66px)";
         leverRod.style.transform = "scaleY(1.6)";
         setTimeout(() => { leverKnob.style.transform = "translateY(0)"; leverRod.style.transform = "scaleY(1)"; }, 280);
 
-        let t = 0;
-        const iv = setInterval(() => {
-          t += 1;
-          document.getElementById("reel1").textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
-          document.getElementById("reel2").textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
-          document.getElementById("reel3").textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
-          beep(350 + t * 25, 0.02, 0.04);
-          if (t >= 12) {
-            clearInterval(iv);
-            const roll = Math.random();
-            let r1, r2, r3, multWin = 0, msg = "";
-            if (roll < 0.09) {
-              r1 = r2 = r3 = "777"; multWin = 4.5; msg = `🎉 ¡777 PREMIO MAYOR! +$${(selectedBet * 4.5).toLocaleString()}`;
-            } else if (roll < 0.34) {
-              const sym = SYMBOLS[Math.floor(Math.random() * 3)];
-              r1 = r2 = r3 = sym; multWin = 1.8; msg = `✅ ¡Triple ${sym}! +$${Math.round(selectedBet * 1.8).toLocaleString()}`;
-            } else {
-              r1 = "🔧"; r2 = "⚡"; r3 = "🚗"; multWin = 0; msg = `💀 ¡Perdiste $${selectedBet.toLocaleString()}!`;
-            }
-            document.getElementById("reel1").textContent = r1;
-            document.getElementById("reel2").textContent = r2;
-            document.getElementById("reel3").textContent = r3;
-            if (multWin > 0) {
-              const win = Math.round(selectedBet * multWin);
-              state.money += win;
-              spawnBill(`🎰 +$${win}`, "ok");
-              beep(780, 0.04, 0.22);
-            } else {
-              spawnBill(`🎰 -$${selectedBet}`, "bad");
-              beep(150, 0.04, 0.22);
-            }
-            document.getElementById("slotResult").textContent = msg;
-            spinning = false;
-            render(); save();
-          }
-        }, 70);
+        const roll = Math.random();
+        let finalSyms, multWin = 0, msg = "";
+        if (roll < 0.09) {
+          finalSyms = ["7", "7", "7"]; multWin = 4.5; msg = `🔥 ¡TRIPLE 7 ROJO! +$${(selectedBet * 4.5).toLocaleString()}`;
+        } else if (roll < 0.34) {
+          const sym = SYMBOLS[Math.floor(Math.random() * 3)];
+          finalSyms = [sym, sym, sym]; multWin = 1.8; msg = `✅ ¡Triple ${sym}! +$${Math.round(selectedBet * 1.8).toLocaleString()}`;
+        } else if (roll < 0.54) {
+          finalSyms = ["7", "7", "🔧"]; multWin = 0; msg = `😱 ¡Casi el 7! Perdiste $${selectedBet.toLocaleString()}`;
+        } else {
+          finalSyms = ["🔧", "⚡", "🚗"]; multWin = 0; msg = `💀 ¡Perdiste $${selectedBet.toLocaleString()}!`;
+        }
+
+        reels.forEach(r => { r.classList.remove("landed", "tease"); r.classList.add("spinning"); });
+        document.getElementById("slotResult").textContent = "🎰 Girando...";
+
+        const intervals = reels.map((r, idx) => setInterval(() => {
+          paintReel(r, SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)]);
+          if (idx === 0) beep(360, 0.015, 0.035);
+        }, 65));
+
+        await wait(620);
+        clearInterval(intervals[0]);
+        reels[0].classList.remove("spinning");
+        paintReel(reels[0], finalSyms[0]);
+        reels[0].classList.add("landed");
+        beep(480, 0.03, 0.1);
+
+        await wait(520);
+        clearInterval(intervals[1]);
+        reels[1].classList.remove("spinning");
+        paintReel(reels[1], finalSyms[1]);
+        reels[1].classList.add("landed");
+        beep(580, 0.03, 0.12);
+
+        if (finalSyms[0] === finalSyms[1]) {
+          reels[0].classList.add("tease");
+          reels[1].classList.add("tease");
+          document.getElementById("slotResult").textContent = "🔥 ¡CASI SALE! Esperando el 3º...";
+          await wait(760);
+        } else {
+          await wait(440);
+        }
+
+        clearInterval(intervals[2]);
+        reels[2].classList.remove("spinning");
+        paintReel(reels[2], finalSyms[2]);
+        reels[2].classList.add("landed");
+
+        if (multWin > 0) {
+          const win = Math.round(selectedBet * multWin);
+          state.money += win;
+          spawnBill(`🎰 +$${win}`, "ok");
+          beep(820, 0.045, 0.28);
+        } else {
+          spawnBill(`🎰 -$${selectedBet}`, "bad");
+          beep(155, 0.04, 0.22);
+        }
+
+        document.getElementById("slotResult").textContent = msg;
+        spinning = false;
+        render(); save();
       }
 
       const leverTrack = document.getElementById("leverTrack");
@@ -886,7 +1006,6 @@
       document.getElementById("openSlotBtn").addEventListener("click", () => slotModal.classList.remove("hidden"));
       document.getElementById("closeSlotBtn").addEventListener("click", () => slotModal.classList.add("hidden"));
       document.getElementById("turboBtn").addEventListener("click", () => { state.turboUntil = now() + 14000; beep(520, 0.03, 0.16); render(); save(); });
-      document.getElementById("boxBtn").addEventListener("click", () => startEvent(Math.random() < 0.55 ? "bolt" : "leak"));
 
       const panels = { up: document.getElementById("upgradesPanel"), sh: document.getElementById("shopsPanel"), q: document.getElementById("questsPanel") };
       const tabBtns = { up: document.getElementById("tabUpgrades"), sh: document.getElementById("tabShops"), q: document.getElementById("tabQuests") };
@@ -996,6 +1115,15 @@
         document.getElementById("visScreen").style.opacity = state.levels.screen > 0 ? "1" : "0";
         document.getElementById("visRobot").style.opacity = state.levels.robot > 0 ? "1" : "0";
 
+        const slotCd = slotLeftSec();
+        const slotBtn = document.getElementById("openSlotBtn");
+        slotBtn.textContent = slotCd > 0 ? `⏳ ${slotCd}s` : "🎰 7";
+        slotBtn.disabled = spinning || slotCd > 0;
+
+        if (!spinning && slotCd > 0) {
+          document.getElementById("slotResult").textContent = `⏳ Espera ${slotCd}s para girar otra vez`;
+        }
+
         const tBtn = document.getElementById("turboBtn");
         tBtn.textContent = isSuperTurbo() ? `⚡x3 ${Math.ceil((state.superTurboUntil - now()) / 1000)}s` : (isTurbo() ? `⚡ ${Math.ceil((state.turboUntil - now()) / 1000)}s` : "⚡ Turbo");
 
@@ -1028,7 +1156,11 @@
         }
         render();
       }, 100);
-      setInterval(() => { if (!evActive && Math.random() < 0.35) startEvent(Math.random() < 0.5 ? "bolt" : "leak"); }, 28000);
+      setInterval(() => {
+        if (!evActive && Math.random() < 0.42) {
+          startEvent(Math.random() < 0.5 ? "bolt" : "leak");
+        }
+      }, 26000);
       setInterval(save, 5000);
     })();
   </script>
