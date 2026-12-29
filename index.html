@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#111318" />
+  <title>Scrapyard Turbo</title>
+  <style>
+    :root {
+      --bg: #0f1116;
+      --panel: #191d26;
+      --panel-2: #222834;
+      --accent: #ff9f1c;
+      --accent-2: #ffd166;
+      --green: #2ec4b6;
+      --purple: #9b5de5;
+      --danger: #ff4d4d;
+      --text: #f4f6f8;
+      --muted: #98a2b3;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #1b202c 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      padding: 12px 12px 28px;
+      touch-action: manipulation;
+    }
+    .app { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 12px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .brand { font-weight: 900; letter-spacing: 0.8px; font-size: 0.95rem; color: var(--accent-2); }
+    .pill-row { display: flex; gap: 6px; }
+    .pill {
+      background: var(--panel);
+      border: 1px solid #2d3546;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .header {
+      background: var(--panel);
+      border: 1px solid #2b3242;
+      border-radius: 18px;
+      padding: 14px 16px;
+      text-align: center;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+    }
+    .cash { font-size: 2.3rem; font-weight: 900; color: var(--accent); line-height: 1.05; }
+    .stats { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 6px; font-size: 0.82rem; color: var(--muted); }
+    .badge-row { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      display: none;
+    }
+    .badge.turbo { background: var(--danger); color: #fff; }
+    .badge.prestige { background: rgba(155,93,229,0.22); color: #d8b4fe; border: 1px solid rgba(155,93,229,0.5); display: inline-block; }
+    .goal-wrap { margin-top: 10px; text-align: left; }
+    .goal-label { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; }
+    .bar { height: 8px; background: #0c0e13; border-radius: 999px; overflow: hidden; border: 1px solid #2a3140; }
+    .bar > div { height: 100%; width: 0%; background: linear-gradient(90deg, var(--green), var(--accent)); transition: width 0.2s ease; }
+
+    .stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 0 6px;
+      min-height: 205px;
+    }
+    #workBtn {
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      border: 6px solid var(--accent);
+      background: radial-gradient(circle at 30% 25%, #343d50, #141821);
+      color: var(--text);
+      font-size: 4rem;
+      cursor: pointer;
+      box-shadow: 0 14px 34px rgba(0,0,0,0.55), 0 0 28px rgba(255,159,28,0.22);
+      transition: transform 0.06s ease;
+      user-select: none;
+      position: relative;
+      z-index: 2;
+    }
+    #workBtn:active { transform: scale(0.91); }
+    .ring {
+      position: absolute;
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      border: 3px solid var(--accent-2);
+      pointer-events: none;
+      animation: pulseRing 0.45s ease-out forwards;
+      z-index: 1;
+    }
+    @keyframes pulseRing {
+      from { opacity: 0.85; transform: scale(1); }
+      to { opacity: 0; transform: scale(1.36); }
+    }
+    .float-text {
+      position: absolute;
+      font-weight: 900;
+      color: var(--accent-2);
+      pointer-events: none;
+      animation: floatUp 0.72s ease-out forwards;
+      font-size: 1.15rem;
+      z-index: 4;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    }
+    .float-text.crit { color: #ff6b6b; font-size: 1.45rem; }
+    @keyframes floatUp {
+      from { opacity: 1; transform: translateY(0) scale(1); }
+      to { opacity: 0; transform: translateY(-68px) scale(1.12); }
+    }
+
+    .ad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ad-btn {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      line-height: 1.2;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+    }
+    .ad-btn.gold { background: linear-gradient(135deg, #ffb703, #fb8500); color: #1b1100; }
+    .ad-btn.teal { background: linear-gradient(135deg, #2ec4b6, #1b998b); color: #061a18; }
+    .ad-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tab {
+      background: var(--panel);
+      border: 1px solid #2b3242;
+      color: var(--muted);
+      border-radius: 12px;
+      padding: 10px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--panel-2); color: var(--text); border-color: var(--accent); }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid #2b3242;
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--panel-2);
+      padding: 11px 12px;
+      border-radius: 12px;
+    }
+    .item-info b { display: block; font-size: 0.92rem; }
+    .item-info span { font-size: 0.78rem; color: var(--muted); }
+    .buy-btn {
+      background: var(--accent);
+      color: #141008;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-weight: 900;
+      cursor: pointer;
+      min-width: 88px;
+      font-size: 0.84rem;
+    }
+    .buy-btn.purple { background: var(--purple); color: #fff; }
+    .buy-btn:disabled { background: #363e4f; color: #7c8699; cursor: not-allowed; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 30;
+    }
+    .modal-card {
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      max-width: 340px;
+      width: 100%;
+    }
+    .btn-row { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+    .sub-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .footer { text-align: center; font-size: 0.74rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top-bar">
+      <div class="brand">🔧 SCRAPYARD TURBO</div>
+      <div class="pill-row">
+        <button class="pill" id="langBtn">ES / EN</button>
+        <button class="pill" id="soundBtn">🔊 ON</button>
+      </div>
+    </div>
+
+    <div class="header">
+      <div class="cash" id="cash">$0</div>
+      <div class="stats">
+        <span id="cpsTxt">0.0 / s</span>
+        <span id="clickTxt">+1 / tap</span>
+        <span id="critTxt">⚡ 10% x5</span>
+      </div>
+      <div class="badge-row">
+        <span class="badge turbo" id="turboBadge">🔥 x3: <span id="turboTime">30</span>s</span>
+        <span class="badge prestige" id="prestigeBadge">🏅 0 (+0%)</span>
+      </div>
+      <div class="goal-wrap">
+        <div class="goal-label">
+          <span id="goalLabel">Meta de Tuning</span>
+          <span id="goalPct">0%</span>
+        </div>
+        <div class="bar"><div id="goalBar"></div></div>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <button id="workBtn" aria-label="Repair">🔧</button>
+    </div>
+
+    <div class="ad-grid">
+      <button class="ad-btn gold" id="adTurboBtn">📺 Turbo x3 (30s)</button>
+      <button class="ad-btn teal" id="adCrateBtn">📺 Caja Sorpresa</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" id="tabUpgrades">Mejoras</button>
+      <button class="tab" id="tabPrestige">Tuning / Prestigio</button>
+    </div>
+
+    <div class="panel" id="panel"></div>
+
+    <div class="footer">
+      <span id="saveNote">Autoguardado activo</span> • <a href="#" id="resetLink" style="color:#ff6b6b;">Reset</a>
+    </div>
+  </div>
+
+  <div class="modal" id="adModal">
+    <div class="modal-card">
+      <h3 id="adTitle">🎬 Rewarded Ad</h3>
+      <p id="adSub" style="color:var(--muted);font-size:0.86rem;">SDK placeholder (CrazyGames / Poki / AdMob)</p>
+      <div style="font-size:2.3rem;font-weight:900;color:var(--accent);" id="adCount">3</div>
+    </div>
+  </div>
+
+  <div class="modal" id="offlineModal">
+    <div class="modal-card">
+      <h3 id="offTitle">🛠️ ¡Tu taller trabajó!</h3>
+      <p id="offAmount" style="font-size:1.6rem;font-weight:900;color:var(--accent);margin:8px 0;">$0</p>
+      <div class="btn-row">
+        <button class="sub-btn" style="background:var(--panel-2);color:#fff;" id="offClaimBtn">Cobrar</button>
+        <button class="sub-btn" style="background:linear-gradient(135deg,#ffb703,#fb8500);color:#1b1100;" id="offAdBtn">📺 Cobrar x2 (Anuncio)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const I18N = {
+      es: {
+        perSec: "/ s", perTap: "/ toque", goal: "Meta de Tuning",
+        upgrades: "Mejoras", prestige: "Tuning / Prestigio",
+        adTurbo: "📺 Turbo x3 (30s)", adCrate: "📺 Caja Sorpresa",
+        save: "Autoguardado activo", offTitle: "🛠️ ¡Tu taller trabajó!",
+        claim: "Cobrar", claim2x: "📺 Cobrar x2 (Anuncio)",
+        prestigeTitle: "Reiniciar por Sellos de Taller",
+        prestigeDesc: "+25% permanente a todo por sello",
+        prestigeBtn: "Prestigiar", needMore: "Falta meta",
+        crit: "CRÍTICO!"
+      },
+      en: {
+        perSec: "/ s", perTap: "/ tap", goal: "Tuning Goal",
+        upgrades: "Upgrades", prestige: "Prestige / Tuning",
+        adTurbo: "📺 Turbo x3 (30s)", adCrate: "📺 Mystery Crate",
+        save: "Autosave active", offTitle: "🛠️ Your shop kept working!",
+        claim: "Claim", claim2x: "📺 Claim x2 (Ad)",
+        prestigeTitle: "Reset for Shop Seals",
+        prestigeDesc: "+25% permanent boost per seal",
+        prestigeBtn: "Prestige", needMore: "Need goal",
+        crit: "CRIT!"
+      }
+    };
+
+    const UPGRADES_DEF = [
+      { id: "wrench", es: "Llave de Impacto", en: "Impact Wrench", dEs: "+1 / toque", dEn: "+1 / tap", cost: 15, type: "click", power: 1 },
+      { id: "apprentice", es: "Chalán del Taller", en: "Shop Apprentice", dEs: "+1.2 / s", dEn: "+1.2 / s", cost: 35, type: "auto", power: 1.2 },
+      { id: "scanner", es: "Escáner OBD2", en: "OBD2 Scanner", dEs: "+6.5 / s", dEn: "+6.5 / s", cost: 180, type: "auto", power: 6.5 },
+      { id: "turbo", es: "Banco de Turbo", en: "Turbo Dyno", dEs: "+28 / s", dEn: "+28 / s", cost: 920, type: "auto", power: 28 },
+      { id: "robot", es: "Brazo Soldador AI", en: "AI Welder Arm", dEs: "+125 / s", dEn: "+125 / s", cost: 4600, type: "auto", power: 125 },
+      { id: "crit", es: "Aceite Sintético", en: "Synthetic Oil", dEs: "+4% prob. crítico", dEn: "+4% crit chance", cost: 650, type: "crit", power: 0.04, max: 10 }
+    ];
+
+    const defaultState = () => ({
+      cash: 0,
+      totalEarned: 0,
+      clickValue: 1,
+      critChance: 0.10,
+      seals: 0,
+      lastSeen: Date.now(),
+      counts: Object.fromEntries(UPGRADES_DEF.map(u => [u.id, 0])),
+      costs: Object.fromEntries(UPGRADES_DEF.map(u => [u.id, u.cost]))
+    });
+
+    let lang = (navigator.language || "es").toLowerCase().startsWith("en") ? "en" : "es";
+    let soundOn = true;
+    let activeTab = "upgrades";
+    let turboSec = 0;
+    let pendingOffline = 0;
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem("scrapyard_v2"));
+        if (!raw) return defaultState();
+        const base = defaultState();
+        return {
+          ...base,
+          ...raw,
+          counts: { ...base.counts, ...(raw.counts || {}) },
+          costs: { ...base.costs, ...(raw.costs || {}) }
+        };
+      } catch { return defaultState(); }
+    }
+
+    function save() {
+      state.lastSeen = Date.now();
+      localStorage.setItem("scrapyard_v2", JSON.stringify(state));
+    }
+
+    let audioCtx;
+    function beep(freq = 440, dur = 0.06, type = "triangle", gainVal = 0.07) {
+      if (!soundOn) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.value = gainVal;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch {}
+    }
+
+    function prestigeMult() { return 1 + state.seals * 0.25; }
+    function turboMult() { return turboSec > 0 ? 3 : 1; }
+    function totalMult() { return prestigeMult() * turboMult(); }
+
+    function getCps() {
+      let sum = 0;
+      for (const u of UPGRADES_DEF) {
+        if (u.type === "auto") sum += (state.counts[u.id] || 0) * u.power;
+      }
+      return sum * totalMult();
+    }
+
+    function prestigeGoal() { return 25000 * Math.pow(3.2, state.seals); }
+
+    function pendingSeals() {
+      const g = prestigeGoal();
+      if (state.totalEarned < g) return 0;
+      return Math.max(1, Math.floor(Math.sqrt(state.totalEarned / g)));
+    }
+
+    function fmt(n) {
+      if (n >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
+      if (n >= 1e6) return "$" + (n / 1e6).toFixed(2) + "M";
+      if (n >= 1e3) return "$" + (n / 1e3).toFixed(1) + "K";
+      return "$" + Math.floor(n).toLocaleString("en-US");
+    }
+
+    const $ = id => document.getElementById(id);
+
+    function spawnFloat(text, crit = false) {
+      const el = document.createElement("div");
+      el.className = "float-text" + (crit ? " crit" : "");
+      el.textContent = text;
+      el.style.left = (28 + Math.random() * 44) + "%";
+      el.style.top = (36 + Math.random() * 14) + "%";
+      $("stage").appendChild(el);
+      setTimeout(() => el.remove(), 720);
+    }
+
+    function spawnRing() {
+      const r = document.createElement("div");
+      r.className = "ring";
+      $("stage").appendChild(r);
+      setTimeout(() => r.remove(), 450);
+    }
+
+    function renderPanel() {
+      const t = I18N[lang];
+      const panel = $("panel");
+      panel.innerHTML = "";
+
+      if (activeTab === "upgrades") {
+        UPGRADES_DEF.forEach((u) => {
+          const cnt = state.counts[u.id] || 0;
+          const maxed = u.max && cnt >= u.max;
+          const cost = state.costs[u.id];
+          const row = document.createElement("div");
+          row.className = "item";
+          row.innerHTML = `
+            <div class="item-info">
+              <b>${u[lang]} <span style="color:var(--accent);">x${cnt}${u.max ? "/" + u.max : ""}</span></b>
+              <span>${lang === "es" ? u.dEs : u.dEn}</span>
+            </div>
+            <button class="buy-btn" ${maxed || state.cash < cost ? "disabled" : ""}>${maxed ? "MAX" : fmt(cost)}</button>
+          `;
+          row.querySelector("button").onclick = () => {
+            if (maxed || state.cash < cost) return;
+            state.cash -= cost;
+            state.counts[u.id] = cnt + 1;
+            state.costs[u.id] = Math.ceil(cost * 1.38);
+            if (u.type === "click") state.clickValue += u.power;
+            if (u.type === "crit") state.critChance = Math.min(0.65, state.critChance + u.power);
+            beep(660, 0.08, "sine", 0.08);
+            save();
+            renderPanel();
+            updateUI();
+          };
+          panel.appendChild(row);
+        });
+      } else {
+        const goal = prestigeGoal();
+        const earnable = pendingSeals();
+        const row = document.createElement("div");
+        row.className = "item";
+        row.innerHTML = `
+          <div class="item-info">
+            <b>${t.prestigeTitle}</b>
+            <span>${t.prestigeDesc} • Meta: ${fmt(goal)}</span>
+          </div>
+          <button class="buy-btn purple" ${earnable <= 0 ? "disabled" : ""}>
+            ${earnable > 0 ? `${t.prestigeBtn} +${earnable}` : t.needMore}
+          </button>
+        `;
+        row.querySelector("button").onclick = () => {
+          if (earnable <= 0) return;
+          const seals = state.seals + earnable;
+          state = defaultState();
+          state.seals = seals;
+          turboSec = 0;
+          beep(880, 0.16, "triangle", 0.1);
+          save();
+          renderPanel();
+          updateUI();
+        };
+        panel.appendChild(row);
+      }
+    }
+
+    function updateUI() {
+      const t = I18N[lang];
+      const cps = getCps();
+      const tapGain = state.clickValue * totalMult();
+      $("cash").textContent = fmt(state.cash);
+      $("cpsTxt").textContent = `${fmt(cps).replace("$","")}${t.perSec}`;
+      $("clickTxt").textContent = `+${fmt(tapGain).replace("$","")}${t.perTap}`;
+      $("critTxt").textContent = `⚡ ${Math.round(state.critChance * 100)}% x5`;
+      $("prestigeBadge").textContent = `🏅 ${state.seals} (+${state.seals * 25}%)`;
+
+      const goal = prestigeGoal();
+      const pct = Math.min(100, Math.round((state.totalEarned / goal) * 100));
+      $("goalLabel").textContent = t.goal;
+      $("goalPct").textContent = `${pct}%`;
+      $("goalBar").style.width = pct + "%";
+
+      $("adTurboBtn").textContent = t.adTurbo;
+      $("adCrateBtn").textContent = t.adCrate;
+      $("tabUpgrades").textContent = t.upgrades;
+      $("tabPrestige").textContent = t.prestige;
+      $("saveNote").textContent = t.save;
+
+      if (turboSec > 0) {
+        $("turboBadge").style.display = "inline-block";
+        $("turboTime").textContent = turboSec;
+        $("adTurboBtn").disabled = true;
+      } else {
+        $("turboBadge").style.display = "none";
+        $("adTurboBtn").disabled = false;
+      }
+
+      if (activeTab === "upgrades") {
+        const btns = $("panel").querySelectorAll(".buy-btn");
+        UPGRADES_DEF.forEach((u, i) => {
+          const btn = btns[i];
+          if (!btn) return;
+          const maxed = u.max && (state.counts[u.id] || 0) >= u.max;
+          btn.disabled = maxed || state.cash < state.costs[u.id];
+        });
+      }
+    }
+
+    function playRewardedAd(onReward) {
+      $("adModal").style.display = "flex";
+      let n = 3;
+      $("adCount").textContent = n;
+      const iv = setInterval(() => {
+        n--;
+        $("adCount").textContent = n;
+        if (n <= 0) {
+          clearInterval(iv);
+          $("adModal").style.display = "none";
+          beep(740, 0.12, "sine", 0.09);
+          onReward();
+          save();
+          renderPanel();
+          updateUI();
+        }
+      }, 1000);
+    }
+
+    $("workBtn").addEventListener("click", () => {
+      const isCrit = Math.random() < state.critChance;
+      const gain = state.clickValue * totalMult() * (isCrit ? 5 : 1);
+      state.cash += gain;
+      state.totalEarned += gain;
+      spawnRing();
+      spawnFloat((isCrit ? `⚡ ${I18N[lang].crit} ` : "+") + fmt(gain), isCrit);
+      beep(isCrit ? 980 : 320 + Math.random() * 120, isCrit ? 0.12 : 0.05, isCrit ? "sawtooth" : "triangle", 0.06);
+      if (navigator.vibrate) navigator.vibrate(isCrit ? [15, 25, 15] : 10);
+      updateUI();
+    });
+
+    $("adTurboBtn").addEventListener("click", () => {
+      playRewardedAd(() => {
+        turboSec = 30;
+        spawnFloat("🔥 x3!");
+      });
+    });
+
+    $("adCrateBtn").addEventListener("click", () => {
+      playRewardedAd(() => {
+        const reward = Math.max(250, getCps() * 60);
+        state.cash += reward;
+        state.totalEarned += reward;
+        spawnFloat(`🎁 +${fmt(reward)}`, true);
+      });
+    });
+
+    $("tabUpgrades").onclick = () => {
+      activeTab = "upgrades";
+      $("tabUpgrades").classList.add("active");
+      $("tabPrestige").classList.remove("active");
+      renderPanel();
+    };
+    $("tabPrestige").onclick = () => {
+      activeTab = "prestige";
+      $("tabPrestige").classList.add("active");
+      $("tabUpgrades").classList.remove("active");
+      renderPanel();
+    };
+
+    $("langBtn").onclick = () => {
+      lang = lang === "es" ? "en" : "es";
+      renderPanel();
+      updateUI();
+    };
+    $("soundBtn").onclick = () => {
+      soundOn = !soundOn;
+      $("soundBtn").textContent = soundOn ? "🔊 ON" : "🔇 OFF";
+    };
+
+    $("resetLink").onclick = (e) => {
+      e.preventDefault();
+      if (confirm(lang === "es" ? "¿Borrar partida?" : "Reset save?")) {
+        localStorage.removeItem("scrapyard_v2");
+        state = defaultState();
+        turboSec = 0;
+        renderPanel();
+        updateUI();
+      }
+    };
+
+    const elapsedSec = Math.min(28800, Math.floor((Date.now() - (state.lastSeen || Date.now())) / 1000));
+    const baseCps = getCps() / turboMult();
+    if (elapsedSec > 20 && baseCps > 0.5) {
+      pendingOffline = baseCps * elapsedSec * 0.5;
+      $("offTitle").textContent = I18N[lang].offTitle;
+      $("offAmount").textContent = fmt(pendingOffline);
+      $("offClaimBtn").textContent = I18N[lang].claim;
+      $("offAdBtn").textContent = I18N[lang].claim2x;
+      $("offlineModal").style.display = "flex";
+    }
+
+    $("offClaimBtn").onclick = () => {
+      state.cash += pendingOffline;
+      state.totalEarned += pendingOffline;
+      pendingOffline = 0;
+      $("offlineModal").style.display = "none";
+      save();
+      updateUI();
+    };
+    $("offAdBtn").onclick = () => {
+      $("offlineModal").style.display = "none";
+      playRewardedAd(() => {
+        const gain = pendingOffline * 2;
+        state.cash += gain;
+        state.totalEarned += gain;
+        pendingOffline = 0;
+        spawnFloat("+" + fmt(gain), true);
+      });
+    };
+
+    setInterval(() => {
+      const inc = getCps() / 10;
+      state.cash += inc;
+      state.totalEarned += inc;
+      updateUI();
+    }, 100);
+
+    setInterval(() => {
+      if (turboSec > 0) turboSec--;
+      save();
+    }, 1000);
+
+    renderPanel();
+    updateUI();
+  </script>
+</body>
+</html>
