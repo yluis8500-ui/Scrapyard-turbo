@@ -30,15 +30,15 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 10px 10px 44px;
+      padding: 10px 10px 48px;
     }
 
     .app {
       width: 100%;
-      max-width: 468px;
+      max-width: 472px;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
     .topbar {
@@ -55,27 +55,28 @@
       color: var(--accent-2);
     }
 
-    .controls { display: flex; gap: 5px; flex-wrap: wrap; }
+    .controls { display: flex; gap: 4px; flex-wrap: wrap; }
 
     button {
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: var(--panel-2);
       color: var(--text);
       border-radius: 10px;
-      padding: 6px 9px;
+      padding: 6px 8.5px;
       font-weight: 800;
-      font-size: 11.5px;
+      font-size: 11px;
       cursor: pointer;
       touch-action: manipulation;
     }
 
     button:active { transform: scale(0.96); }
+    button:disabled { opacity: 0.42; cursor: not-allowed; }
 
     .card {
       background: var(--panel);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 15px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       position: relative;
       overflow: hidden;
     }
@@ -87,14 +88,14 @@
       opacity: 0;
       transition: opacity 280ms ease;
       background:
-        radial-gradient(circle at 6% 10%, rgba(28, 18, 12, 0.65), transparent 28%),
-        radial-gradient(circle at 95% 92%, rgba(22, 16, 12, 0.6), transparent 30%);
+        radial-gradient(circle at 6% 10%, rgba(28, 18, 12, 0.72), transparent 30%),
+        radial-gradient(circle at 95% 92%, rgba(22, 16, 12, 0.65), transparent 32%);
     }
 
     .stats { text-align: center; }
 
     .money {
-      font-size: 36px;
+      font-size: 35px;
       font-weight: 950;
       color: var(--accent-2);
       line-height: 1.05;
@@ -113,8 +114,8 @@
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 9px;
-      font-size: 11.5px;
+      gap: 8px;
+      font-size: 11px;
       color: var(--muted);
     }
 
@@ -123,13 +124,13 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 5px;
-      margin-top: 7px;
+      margin-top: 6px;
     }
 
     .pill {
-      padding: 2.5px 8.5px;
+      padding: 2.5px 8px;
       border-radius: 999px;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 900;
       border: 1px solid rgba(255,255,255,0.14);
       background: rgba(255,255,255,0.06);
@@ -139,11 +140,11 @@
     .pill-fever.active { background: linear-gradient(90deg,#ff4d4d,#ff9f1c); color: #0c0e13; animation: pulseFast .4s infinite alternate; }
     .pill-prestige { border-color: rgba(155,93,229,0.55); color: #ebdfff; background: rgba(155,93,229,0.22); }
     .pill-order { border-color: rgba(56,189,248,0.45); color: #bae6fd; background: rgba(56,189,248,0.14); }
-    .pill-vip { border-color: rgba(46,196,182,0.55); color: #b8fff8; background: rgba(46,196,182,0.16); }
+    .pill-syn { border-color: rgba(46,196,182,0.55); color: #b8fff8; background: rgba(46,196,182,0.16); }
 
     @keyframes pulseFast { from { transform: scale(1); } to { transform: scale(1.06); } }
 
-    .heat-wrap { margin-top: 8px; }
+    .heat-wrap, .progress-wrap { margin-top: 7px; }
     .heat-bar, .progress-bar {
       height: 6px;
       background: #090c11;
@@ -156,11 +157,10 @@
       background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--danger));
       transition: width 90ms linear;
     }
-    .progress-wrap { margin-top: 8px; text-align: left; }
     .progress-head {
       display: flex;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--muted);
       margin-bottom: 3px;
     }
@@ -172,9 +172,9 @@
     }
 
     .radio-bar {
-      font-size: 11px;
+      font-size: 10.8px;
       color: #cbd5e1;
-      background: rgba(10, 13, 19, 0.72);
+      background: rgba(10, 13, 19, 0.75);
       border: 1px solid rgba(255,255,255,0.07);
       border-radius: 10px;
       padding: 6px 10px;
@@ -250,10 +250,9 @@
     .workshop-stage.is-hit .tool-strike { opacity: 1; transform: translate(-38px, 28px) rotate(-28deg); }
 
     .workshop-stage.is-turbo .lamp-cone,
-    .workshop-stage.is-fever .lamp-cone { opacity: 0.85; }
+    .workshop-stage.is-fever .lamp-cone { opacity: 0.42; }
     .workshop-stage.is-turbo .turbo-flame,
     .workshop-stage.is-fever .turbo-flame { opacity: 1; }
-
     .weld-flash { opacity: 0; transition: opacity 90ms ease; }
     .workshop-stage.is-hit .weld-flash { opacity: 0.95; }
 
@@ -267,41 +266,51 @@
       position: absolute;
       top: 9px;
       z-index: 3;
-      font-size: 10px;
+      font-size: 9.8px;
       font-weight: 900;
-      padding: 3.5px 8.5px;
+      padding: 3px 8px;
       border-radius: 999px;
       pointer-events: none;
       background: rgba(10, 13, 19, 0.86);
     }
     .hud-stage { left: 9px; color: var(--accent-2); border: 1px solid rgba(255,209,102,0.42); }
     .hud-rpm { right: 9px; color: #d8f3dc; border: 1px solid rgba(46,196,182,0.45); }
-    .hud-weather { left: 9px; top: 34px; color: #bae6fd; border: 1px solid rgba(56,189,248,0.35); }
-    .hud-dyno { right: 9px; top: 34px; color: #fde68a; border: 1px solid rgba(255,159,28,0.35); }
+    .hud-weather { left: 9px; top: 33px; color: #bae6fd; border: 1px solid rgba(56,189,248,0.35); }
+    .hud-dyno { right: 9px; top: 33px; color: #fde68a; border: 1px solid rgba(255,159,28,0.35); }
 
-    .event-drop, .spark-hazard {
+    .minigame-overlay {
       position: absolute;
-      z-index: 6;
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 11px;
+      inset: 0;
+      z-index: 9;
+      background: rgba(8, 11, 17, 0.9);
+      backdrop-filter: blur(3px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px;
+      text-align: center;
+    }
+    .mg-title { font-weight: 950; font-size: 15px; color: var(--accent-2); }
+    .mg-sub { font-size: 11.5px; color: var(--muted); }
+    .bolt-dial {
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      border: 6px solid #334155;
+      border-top-color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-weight: 950;
-      cursor: pointer;
-      animation: dropBob .45s infinite alternate;
+      font-size: 16px;
+      background: radial-gradient(circle, #1e293b, #0f172a);
+      touch-action: none;
+      cursor: grab;
     }
-    .event-drop {
-      color: #0e1015;
-      background: linear-gradient(135deg,#ffd166,#ff4d4d);
-      border: 2px solid #fff7d6;
-      box-shadow: 0 6px 18px rgba(255,77,77,0.55);
-    }
-    .spark-hazard {
-      color: #fff;
-      background: radial-gradient(circle,#ff4d4d,#8b0000);
-      border: 2px solid #ffd166;
-      box-shadow: 0 0 18px rgba(255,77,77,0.9);
-    }
-    @keyframes dropBob { from { transform: scale(1); } to { transform: scale(1.12); } }
+    .mg-bar { width: 84%; height: 14px; background: #090c11; border-radius: 999px; overflow: hidden; border: 1px solid rgba(255,255,255,0.2); }
+    .mg-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--green), var(--accent-2)); }
 
     .stage-banner {
       position: absolute;
@@ -345,6 +354,8 @@
     .btn-dyno { background: linear-gradient(135deg,#38bdf8,#0284c7); color: #07131d; }
     .btn-purge { background: linear-gradient(135deg,#ff4d4d,#c9184a); color: #fff; }
     .btn-cal { background: linear-gradient(135deg,#ffd166,#e9c46a); color: #14161b; }
+    .btn-ad { background: linear-gradient(135deg,#9b5de5,#6930c3); color: #fff; }
+    .btn-ad.hot { box-shadow: 0 0 0 2px #ffd166, 0 0 18px rgba(255,209,102,0.55); }
     .btn-tab.active { border-color: var(--accent-2); box-shadow: inset 0 0 0 1px var(--accent-2); }
 
     .upgrade-list { display: flex; flex-direction: column; gap: 6px; }
@@ -361,11 +372,21 @@
     }
     .upgrade-item.flash { background: rgba(255,209,102,0.25); }
     .upgrade-title { font-weight: 850; font-size: 13px; }
+    .badge-m {
+      display: inline-block;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      background: rgba(46,196,182,0.22);
+      color: #b8fff8;
+      border: 1px solid rgba(46,196,182,0.5);
+    }
     .upgrade-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .buy-btn { background: var(--accent); color: #14161b; min-width: 78px; }
-    .buy-btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
-    .route-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    .route-row, .mut-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    .mut-row { grid-template-columns: 1fr 1fr; }
     .trophy-grid { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
     .trophy {
       font-size: 10.5px;
@@ -378,7 +399,7 @@
     }
     .io-box {
       width: 100%;
-      min-height: 62px;
+      min-height: 58px;
       margin-top: 8px;
       background: #0c0f16;
       color: #cbd5e1;
@@ -395,8 +416,27 @@
       width: 100%;
       margin-top: 8px;
     }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(5, 7, 11, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: var(--panel);
+      border: 1px solid rgba(255,209,102,0.45);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
     .photo-mode .app > :not(#workshopStage) { display: none !important; }
-    .hidden { display: none; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -405,6 +445,7 @@
       <div class="brand">SCRAPYARD TURBO</div>
       <div class="controls">
         <button id="juiceBtn" type="button">JUICE: ALTO</button>
+        <button id="audioLayerBtn" type="button">SFX+AMBI</button>
         <button id="photoBtn" type="button">FOTO</button>
         <button id="langBtn" type="button">ES / EN</button>
         <button id="soundBtn" type="button">ON</button>
@@ -417,7 +458,7 @@
       <div class="substats">
         <span id="dpsEl">0/s</span>
         <span id="tapEl">+1/ toque</span>
-        <span id="critEl">12% x5</span>
+        <span id="powerEl">PWR 0</span>
         <span id="recordEl">MAX 0 HP</span>
       </div>
       <div class="pills-row">
@@ -425,12 +466,12 @@
         <span id="feverPill" class="pill pill-fever">FIEBRE 0%</span>
         <span id="prestigePill" class="pill pill-prestige">0 (+0%)</span>
         <span id="orderPill" class="pill pill-order">ORDEN 0/80</span>
-        <span id="vipPill" class="pill pill-vip">VIP: TURBO</span>
+        <span id="synPill" class="pill pill-syn">SINERGIA x1.0</span>
       </div>
       <div class="heat-wrap"><div class="heat-bar"><div id="heatFill" class="heat-fill"></div></div></div>
       <div class="progress-wrap">
         <div class="progress-head">
-          <span id="stageGoalLabel">Ascenso</span>
+          <span id="stageGoalLabel">Ascenso por Poder</span>
           <span id="stageGoalPct">0%</span>
         </div>
         <div class="progress-bar"><div id="stageGoalFill" class="progress-fill"></div></div>
@@ -446,145 +487,201 @@
       <div id="hudStage" class="hud-tag hud-stage">ETAPA 1 · CHATARRA</div>
       <div id="hudRpm" class="hud-tag hud-rpm">1,200 RPM</div>
       <div id="hudWeather" class="hud-tag hud-weather">CLIMA: SECO</div>
-      <div id="hudDyno" class="hud-tag hud-dyno">DYNO: 0 HP</div>
+      <div id="hudDyno" class="hud-tag hud-dyno">MAX: 0 HP</div>
       <div class="speed-lines"></div>
       <div id="stageBanner" class="stage-banner">¡PIEZA INSTALADA!</div>
 
+      
       <svg class="workshop-svg" viewBox="0 0 400 305" aria-hidden="true">
         <defs>
-          <radialGradient id="lampGlow" cx="50%" cy="20%" r="60%">
-            <stop offset="0%" stop-color="#ffd166" stop-opacity="0.46" />
-            <stop offset="100%" stop-color="#0b0d12" stop-opacity="0" />
-          </radialGradient>
-          <linearGradient id="rustGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#c46d3b" />
-            <stop offset="55%" stop-color="#7c4121" />
-            <stop offset="100%" stop-color="#3b1d0e" />
-          </linearGradient>
-          <linearGradient id="blockClean" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#7c8ea6" />
-            <stop offset="55%" stop-color="#334155" />
-            <stop offset="100%" stop-color="#0f172a" />
-          </linearGradient>
-          <linearGradient id="streetPaint" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#7dd3fc" />
-            <stop offset="48%" stop-color="#0284c7" />
-            <stop offset="100%" stop-color="#0b1324" />
-          </linearGradient>
-          <linearGradient id="turboGold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fef9c3" />
-            <stop offset="45%" stop-color="#ff9f1c" />
-            <stop offset="100%" stop-color="#9a3412" />
-          </linearGradient>
-          <linearGradient id="chromeGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#ffffff" />
-            <stop offset="48%" stop-color="#94a3b8" />
-            <stop offset="100%" stop-color="#334155" />
-          </linearGradient>
-          <linearGradient id="benchGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3b465b" />
-            <stop offset="100%" stop-color="#171d29" />
-          </linearGradient>
+          <polygon id="polyLampCone" points="182,34 218,34 366,224 34,224" />
         </defs>
 
-        <rect id="bgWall" width="400" height="305" fill="#121722" />
+        
+        <polygon points="0,0 165,0 110,130 0,95" fill="#1b263b" />
+        <polygon points="165,0 285,0 215,145 110,130" fill="#131c2e" />
+        <polygon points="285,0 400,0 400,135 215,145" fill="#0e1524" />
+        <polygon points="0,95 110,130 85,226 0,226" fill="#0c121e" />
+        <polygon points="110,130 215,145 265,226 85,226" fill="#152033" />
+        <polygon points="215,145 400,135 400,226 265,226" fill="#101827" />
+        <polygon points="40,0 56,0 18,226 4,226" fill="#25334d" opacity="0.45" />
+        <polygon points="344,0 360,0 396,226 382,226" fill="#1e293b" opacity="0.5" />
 
+        
         <g class="shelf-rattle">
           <g id="envStage1">
-            <g opacity="0.14" stroke="#94a3b8" stroke-width="1">
-              <path d="M0 44H400M0 88H400M0 132H400M0 176H400M0 220H400M50 0V228M100 0V228M150 0V228M200 0V228M250 0V228M300 0V228M350 0V228" />
-            </g>
-            <circle cx="52" cy="196" r="22" fill="#1c222d" stroke="#334155" stroke-width="6" />
-            <circle cx="348" cy="198" r="20" fill="#1c222d" stroke="#334155" stroke-width="5" />
+            <polygon points="16,208 42,172 78,184 86,218 22,218" fill="#2b3344" />
+            <polygon points="316,210 344,176 382,190 374,218 324,218" fill="#222a3a" />
           </g>
           <g id="envStage2" opacity="0">
-            <path d="M16 70 H114 V78 H16 Z" fill="#2c3545" />
-            <path d="M26 40 H44 V70 H26 Z" fill="#ff9f1c" stroke="#0d1016" stroke-width="1.5" />
-            <path d="M50 46 H66 V70 H50 Z" fill="#2ec4b6" stroke="#0d1016" stroke-width="1.5" />
-            <path d="M286 70 H384 V78 H286 Z" fill="#2c3545" />
+            <polygon points="14,72 122,62 122,78 14,84" fill="#334155" />
+            <polygon points="24,36 44,40 42,70 22,70" fill="#f59e0b" />
+            <polygon points="48,42 66,46 64,70 46,70" fill="#14b8a6" />
+            <polygon points="278,62 386,72 386,84 278,78" fill="#334155" />
           </g>
           <g id="envStage3" opacity="0">
-            <rect x="20" y="34" width="84" height="54" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.8" />
-            <rect x="296" y="34" width="84" height="54" rx="6" fill="#312e81" stroke="#c084fc" stroke-width="1.8" />
+            <polygon points="16,30 110,24 116,88 22,94" fill="#0284c7" opacity="0.28" />
+            <polygon points="284,24 384,32 378,94 290,88" fill="#7e22ce" opacity="0.32" />
           </g>
           <g id="envStage4" opacity="0">
-            <rect x="0" y="0" width="400" height="226" fill="#09101d" opacity="0.55" />
-            <path d="M24 46 H120 M280 46 H376" stroke="#2ec4b6" stroke-width="3" />
+            <polygon points="0,0 400,0 400,226 0,226" fill="#060b14" opacity="0.65" />
+            <polygon points="18,44 134,36 128,52 24,56" fill="#2ec4b6" />
+            <polygon points="266,36 382,44 376,56 272,52" fill="#38bdf8" />
           </g>
         </g>
 
         
-        <circle cx="48" cy="118" r="14" fill="#0f172a" stroke="#64748b" stroke-width="2" />
-        <line id="gaugeNeedle" x1="48" y1="118" x2="58" y2="110" stroke="#ff4d4d" stroke-width="2.2" />
-        <circle cx="352" cy="118" r="14" fill="#0f172a" stroke="#64748b" stroke-width="2" />
-        <circle id="ledFever" cx="346" cy="118" r="4" fill="#2ec4b6" />
-        <circle id="ledTuning" cx="358" cy="118" r="4" fill="#9b5de5" opacity="0.35" />
+        <polygon points="48,101 64,112 58,132 38,132 32,112" fill="#0f172a" stroke="#64748b" stroke-width="1.8" />
+        <line id="gaugeNeedle" x1="48" y1="117" x2="60" y2="106" stroke="#ff4d4d" stroke-width="2.5" />
+        <polygon points="352,101 368,112 362,132 342,132 336,112" fill="#0f172a" stroke="#64748b" stroke-width="1.8" />
+        <circle id="ledFever" cx="346" cy="117" r="4" fill="#2ec4b6" />
+        <circle id="ledSponsor" cx="358" cy="117" r="4" fill="#ffd166" opacity="0.25" />
 
-        <line x1="200" y1="0" x2="200" y2="20" stroke="#64748b" stroke-width="3" />
-        <path d="M168 35 Q200 14 232 35 Z" fill="#ffd166" stroke="#0d1016" stroke-width="1.5" />
-        <polygon class="lamp-cone" points="172,35 228,35 344,225 56,225" fill="#ffd166" opacity="0.16" />
-        <rect width="400" height="305" fill="url(#lampGlow)" />
+        <line x1="200" y1="0" x2="200" y2="20" stroke="#94a3b8" stroke-width="3" />
+        <polygon points="164,36 200,15 236,36" fill="#ffd166" />
+        <polygon points="182,36 200,15 218,36" fill="#fff3b0" />
+        <use href="#polyLampCone" class="lamp-cone" fill="#ffd166" opacity="0.16" />
 
-        <rect x="12" y="226" width="376" height="68" rx="9" fill="url(#benchGrad)" stroke="#475569" stroke-width="1.5" />
-        <rect x="22" y="218" width="356" height="10" rx="3" fill="#475569" />
+        
+        <polygon points="10,226 200,226 168,298 18,298" fill="#3a4963" />
+        <polygon points="200,226 390,226 382,298 168,298" fill="#232c3d" />
+        <polygon points="20,217 380,217 374,228 26,228" fill="#64748b" />
 
+        
         <g class="engine-idle">
           <g id="engineGroup" class="engine-hit">
+            
+            <polygon points="122,186 146,186 136,222 110,222" fill="#334155" stroke="#0b0e14" stroke-width="2" />
+            <polygon points="254,186 278,186 290,222 264,222" fill="#1e293b" stroke="#0b0e14" stroke-width="2" />
+
+            
             <g class="turbo-flame" opacity="0">
-              <path d="M332 184 Q374 172 396 186 Q368 199 336 194 Z" fill="#ff9f1c" />
-              <path d="M336 186 Q364 180 378 187 Q360 193 338 191 Z" fill="#38bdf8" />
+              <polygon points="332,182 400,172 374,188 400,200 334,195" fill="#ff9f1c" />
+              <polygon points="336,186 380,183 360,193" fill="#38bdf8" />
             </g>
-            <path d="M132 198 H268 L258 220 H142 Z" fill="#0f172a" stroke="#334155" stroke-width="2" />
-            <rect id="engineBlock" x="140" y="122" width="120" height="78" rx="14" fill="url(#rustGrad)" stroke="#0b0e14" stroke-width="3.4" />
+
+            
+            <polygon points="254,140 294,144 308,172 340,178 336,197 292,191 276,164 254,162" fill="#475569" stroke="#0b0e14" stroke-width="2" />
+            <polygon points="254,146 286,152 298,178 254,162" fill="#9a3412" opacity="0.78" />
+
+            
+            <polygon points="144,196 256,196 244,220 156,220" fill="#1b2432" stroke="#0b0e14" stroke-width="2.4" />
+            <polygon points="144,196 200,196 190,220 156,220" fill="#2d3a4f" />
+            <g fill="#cbd5e1">
+              <polygon points="154,205 160,205 160,211 154,211" />
+              <polygon points="184,205 190,205 190,211 184,211" />
+              <polygon points="212,205 218,205 218,211 212,211" />
+              <polygon points="240,205 246,205 246,211 240,211" />
+            </g>
+
+            
+            <g id="engineBlockLowPoly">
+              <polygon data-facet="rim" points="140,126 198,116 200,124 146,133" fill="#e69a68" />
+              <polygon data-facet="light" points="142,128 198,118 192,162 146,166" fill="#c46d3b" />
+              <polygon data-facet="mid" points="198,118 258,128 254,166 192,162" fill="#7c4121" />
+              <polygon data-facet="dark" points="146,166 192,162 200,198 146,198" fill="#4a2412" />
+              <polygon data-facet="shade" points="192,162 254,166 254,198 200,198" fill="#2c140a" />
+              <polygon points="150,136 172,134 174,188 152,188" fill="#0b0e14" opacity="0.3" />
+              <polygon points="178,134 202,134 204,188 180,188" fill="#0b0e14" opacity="0.22" />
+              <polygon points="208,134 230,136 230,188 208,188" fill="#0b0e14" opacity="0.26" />
+              <polygon points="235,138 250,140 250,188 235,188" fill="#0b0e14" opacity="0.35" />
+              <polygon points="142,128 198,118 258,128 254,198 146,198" fill="none" stroke="#0b0e14" stroke-width="3" />
+            </g>
+
+            
+            <polygon points="146,104 200,96 254,106 248,126 152,126" fill="#475569" stroke="#0b0e14" stroke-width="2.5" />
+            <polygon points="146,104 200,96 194,126 152,126" fill="#94a3b8" />
+            <polygon points="152,112 248,114 246,120 152,118" fill="#e11d48" opacity="0.85" />
+            <g fill="#f8fafc">
+              <polygon points="150,107 156,107 156,112 150,112" />
+              <polygon points="242,108 248,108 248,113 242,113" />
+              <polygon points="155,120 161,120 161,125 155,125" />
+              <polygon points="238,120 244,120 244,125 238,125" />
+            </g>
+            <polygon points="192,102 208,102 212,112 204,119 192,119 186,112" fill="#ffd166" stroke="#0b0e14" stroke-width="1.5" />
+
+            
             <g id="rustDetails">
-              <path d="M150 132 Q168 126 176 146 Q162 162 146 154 Z" fill="#3b1d0f" opacity="0.65" />
-              <path d="M214 164 Q238 156 250 180 Q232 194 212 184 Z" fill="#2c1409" opacity="0.65" />
+              <polygon points="148,132 174,128 164,154 146,148" fill="#3b1d0f" opacity="0.72" />
+              <polygon points="218,166 248,160 242,188 214,182" fill="#291208" opacity="0.72" />
             </g>
+
+            
+            <polygon points="82,138 106,130 112,150 106,170 82,162" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+            <polygon points="104,142 124,136 132,150 124,164 104,158" fill="#64748b" stroke="#0b0e14" stroke-width="1.6" />
+            <polygon points="122,144 148,140 152,158 126,162" fill="#94a3b8" stroke="#0b0e14" stroke-width="1.5" />
+            <polygon points="124,166 150,164 154,184 128,186" fill="#334155" stroke="#0b0e14" stroke-width="1.5" />
             <g id="gearMain" class="spin-slow">
-              <circle cx="160" cy="172" r="18" fill="#1e293b" stroke="#cbd5e1" stroke-width="2.8" stroke-dasharray="5 3.5" />
-              <circle cx="160" cy="172" r="6" fill="#ffd166" />
+              <polygon points="160,152 177,160 180,178 166,191 148,189 140,172 147,156" fill="#334155" stroke="#e2e8f0" stroke-width="2" />
+              <polygon points="160,163 169,172 160,181 151,172" fill="#ffd166" />
+            </g>
+
+            
+            <g id="ghostParts" stroke="#ffd166" stroke-dasharray="5 3" fill="none" opacity="0.45">
+              <polygon id="ghostHead" points="144,102 200,94 256,104 250,126 150,126" stroke-width="1.8" />
+              <polygon id="ghostTurboL" points="110,132 134,146 134,174 110,188 86,174 86,146" stroke-width="1.8" opacity="0" />
             </g>
             <g id="stage2Parts" opacity="0">
-              <path d="M144 102 H256 L252 126 H148 Z" fill="url(#blockClean)" stroke="#0b0e14" stroke-width="2.8" />
-              <path d="M166 102 Q166 78 188 78 M194 102 Q194 74 214 74 M224 102 Q224 78 242 78" fill="none" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" />
+              <polygon points="86,184 116,180 120,214 90,216" fill="#0f172a" stroke="#94a3b8" stroke-width="1.6" />
+              <polyline points="158,104 166,76 178,76" fill="none" stroke="#ef4444" stroke-width="2.6" />
+              <polyline points="182,104 190,72 204,72" fill="none" stroke="#f97316" stroke-width="2.6" />
+              <polyline points="208,104 218,74 232,74" fill="none" stroke="#38bdf8" stroke-width="2.6" />
+              <polyline points="232,104 242,78 254,78" fill="none" stroke="#2ec4b6" stroke-width="2.6" />
             </g>
             <g id="stage3Parts" opacity="0">
-              <rect x="156" y="136" width="88" height="44" rx="9" fill="#0f172a" stroke="#38bdf8" stroke-width="2.4" />
-              <path d="M258 138 C298 138 300 184 336 184" fill="none" stroke="url(#chromeGrad)" stroke-width="11" stroke-linecap="round" />
+              <polygon points="158,138 242,138 236,178 164,178" fill="#0f172a" stroke="#38bdf8" stroke-width="2.2" />
+              <polygon points="156,92 172,72 182,78 168,98" fill="#38bdf8" />
+              <polygon points="180,90 196,68 206,74 192,96" fill="#38bdf8" />
+              <polygon points="204,90 220,68 230,74 216,96" fill="#38bdf8" />
+              <polygon points="228,92 244,74 252,80 238,98" fill="#38bdf8" />
             </g>
             <g id="stage4Parts" opacity="0">
-              <rect x="150" y="194" width="100" height="20" rx="5" fill="#0b1324" stroke="#38bdf8" stroke-width="2.2" />
-              <circle cx="110" cy="158" r="27" fill="url(#turboGold)" stroke="#0b0e14" stroke-width="3.2" />
-              <g class="spin-fast"><circle cx="110" cy="158" r="13" fill="#0f172a" stroke="#fef08a" stroke-width="2.4" stroke-dasharray="4.5 3" /></g>
-              <circle cx="290" cy="158" r="27" fill="url(#turboGold)" stroke="#0b0e14" stroke-width="3.2" />
-              <g class="spin-fast"><circle cx="290" cy="158" r="13" fill="#0f172a" stroke="#fef08a" stroke-width="2.4" stroke-dasharray="4.5 3" /></g>
+              <polygon points="152,78 248,78 240,98 160,98" fill="#1e293b" stroke="#ffd166" stroke-width="1.8" />
+              <polygon points="150,194 250,194 244,214 156,214" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2" />
+              <polygon points="110,130 135,144 135,172 110,186 85,172 85,144" fill="#ff9f1c" stroke="#0b0e14" stroke-width="2.8" />
+              <polygon points="110,130 135,144 110,158" fill="#fef08a" />
+              <g class="spin-fast"><polygon points="110,146 122,158 110,170 98,158" fill="#0f172a" stroke="#fde047" stroke-width="2" /></g>
+              <polygon points="290,130 315,144 315,172 290,186 265,172 265,144" fill="#ff9f1c" stroke="#0b0e14" stroke-width="2.8" />
+              <polygon points="290,130 315,144 290,158" fill="#fef08a" />
+              <g class="spin-fast"><polygon points="290,146 302,158 290,170 278,158" fill="#0f172a" stroke="#fde047" stroke-width="2" /></g>
             </g>
+
+            
             <g class="tool-strike">
-              <rect x="272" y="86" width="54" height="10" rx="3" fill="#94a3b8" stroke="#0b0e14" stroke-width="1.6" />
-              <rect x="262" y="78" width="22" height="26" rx="4" fill="#ff9f1c" stroke="#0b0e14" stroke-width="1.6" />
+              <polygon points="272,86 326,82 324,96 272,96" fill="#cbd5e1" stroke="#0b0e14" stroke-width="1.6" />
+              <polygon points="260,76 284,78 284,104 260,102" fill="#ff9f1c" stroke="#0b0e14" stroke-width="1.6" />
             </g>
             <g class="weld-flash">
-              <circle cx="200" cy="158" r="34" fill="#fff7d6" opacity="0.22" />
+              <polygon points="200,124 234,158 200,192 166,158" fill="#fff7d6" opacity="0.34" />
             </g>
           </g>
         </g>
 
         <g id="tuningBadge" opacity="0" transform="translate(306, 192)">
-          <rect x="0" y="0" width="76" height="24" rx="7" fill="#2a1f3d" stroke="#b57edc" stroke-width="1.6" />
+          <polygon points="0,0 76,0 72,24 4,24" fill="#2a1f3d" stroke="#b57edc" stroke-width="1.6" />
           <text id="tuningBadgeText" x="38" y="16" text-anchor="middle" fill="#f3e8ff" font-size="10.5" font-weight="800">T-LVL 0</text>
         </g>
       </svg>
 
       <canvas id="workshopCanvas" class="workshop-canvas"></canvas>
+
+      
+      <div id="minigameOverlay" class="minigame-overlay hidden" aria-live="polite">
+        <div id="mgTitle" class="mg-title">APRIETA EL TORNILLO</div>
+        <div id="mgSub" class="mg-sub">Gira en círculos antes de que se barra</div>
+        <div id="boltDial" class="bolt-dial">0%</div>
+        <div class="mg-bar"><div id="mgTimerFill" class="mg-fill"></div></div>
+        <button id="mgAbortBtn" type="button">Cancelar (penaliza)</button>
+      </div>
     </div>
 
     <div class="grid-3">
-      <button id="turboBtn" class="btn-turbo" type="button">Turbo x3</button>
+      <button id="turboBtn" class="btn-turbo" type="button">Turbo x2.2</button>
       <button id="boxBtn" class="btn-box" type="button">Caja</button>
+      <button id="adBtn" class="btn-ad" type="button">Anuncio x3</button>
       <button id="dynoBtn" class="btn-dyno" type="button">Pull Dyno</button>
-      <button id="calBtn" class="btn-cal" type="button">Calibrar</button>
+      <button id="calBtn" class="btn-cal" type="button">Tornillo</button>
       <button id="purgeBtn" class="btn-purge" type="button">Purga Nitro</button>
-      <button id="sprintBtn" type="button">60s Sprint</button>
     </div>
 
     <div class="grid-2">
@@ -597,12 +694,17 @@
     <section id="tuningPanel" class="card hidden">
       <div id="tuningDesc" class="upgrade-sub"></div>
       <div class="route-row">
-        <button id="routeTorque" type="button">Ruta Torque</button>
-        <button id="routeFlow" type="button">Ruta Flujo</button>
-        <button id="routeChaos" type="button">Ruta Caos</button>
+        <button id="routeTorque" type="button">Torque</button>
+        <button id="routeFlow" type="button">Flujo</button>
+        <button id="routeChaos" type="button">Caos</button>
       </div>
-      <div style="margin-top: 8px;">
-        <button id="doPrestigeBtn" class="buy-btn" style="width: 100%;" type="button"></button>
+      <div class="mut-row">
+        <button id="mutSparkBtn" type="button">Mut: Doble Chispa</button>
+        <button id="mutDryBtn" type="button">Mut: Sin Turbo/High</button>
+      </div>
+      <div class="grid-2" style="margin-top: 8px;">
+        <button id="doPrestigeBtn" class="buy-btn" type="button"></button>
+        <button id="recycleBtn" type="button">Reciclar 1 Sello</button>
       </div>
       <div id="trophyGrid" class="trophy-grid"></div>
       <textarea id="saveIO" class="io-box" placeholder="Exportar / importar guardado JSON"></textarea>
@@ -614,10 +716,32 @@
     </section>
   </main>
 
+  
+  <div id="sponsorModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div id="sponsorTitle" class="mg-title">PATROCINIO DE TALLER</div>
+      <p id="sponsorBody" class="mg-sub">Activa x3 de ganancias por 45s para romper el muro.</p>
+      <div id="sponsorCount" style="font-size:28px;font-weight:950;color:var(--accent-2);margin:10px 0;">5s</div>
+      <button id="sponsorCancel" type="button">Cerrar</button>
+    </div>
+  </div>
+
+  
+  <div id="offlineModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="mg-title">RESUMEN OFFLINE</div>
+      <p id="offlineBody" class="mg-sub"></p>
+      <div class="grid-2" style="margin-top:12px;">
+        <button id="offlineClaim" class="buy-btn" type="button">Cobrar</button>
+        <button id="offlineAd" class="btn-ad" type="button">Cobrar x2 (Ad)</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (() => {
       const SAVE_KEY = "scrapyard_turbo_save_v1";
-      const STAGE_COSTS = [0, 900, 5200, 22000];
+      const STAGE_POWER_GOALS = [0, 650, 3800, 19000];
       const UPGRADE_DEFS = [
         { id: "wrench", type: "tap", base: 30, mult: 1.48, power: 1, es: "Llave de Impacto", en: "Impact Wrench" },
         { id: "helper", type: "dps", base: 50, mult: 1.46, power: 1.3, es: "Chalán del Taller", en: "Shop Helper" },
@@ -627,68 +751,45 @@
         { id: "bay", type: "dps", base: 5800, mult: 1.58, power: 68, es: "Bahía Robotizada", en: "Auto Bay" }
       ];
 
+      const PALETTES = {
+        1: { rim: "#e69a68", light: "#c46d3b", mid: "#7c4121", dark: "#4a2412", shade: "#2c140a" },
+        2: { rim: "#e2e8f0", light: "#94a3b8", mid: "#475569", dark: "#334155", shade: "#1e293b" },
+        3: { rim: "#bae6fd", light: "#38bdf8", mid: "#0284c7", dark: "#0369a1", shade: "#0c4a6e" },
+        4: { rim: "#fef08a", light: "#f59e0b", mid: "#7c3aed", dark: "#312e81", shade: "#0f172a" }
+      };
+      const FEVER_PALETTE = { rim: "#fff7d6", light: "#ff4d4d", mid: "#ff9f1c", dark: "#991b1b", shade: "#450a0a" };
+
       const state = {
-        money: 0,
-        stage: 1,
-        taps: 0,
-        buys: 0,
-        events: 0,
-        maxHp: 0,
-        route: "torque",
-        dayStreak: 1,
-        lastDay: "",
-        orderGoal: 80,
-        orderProgress: 0,
-        ordersDone: 0,
+        money: 0, totalEarned: 0, lastSeen: 0, stage: 1, taps: 0, buys: 0, events: 0, maxHp: 0,
+        route: "torque", mutSpark: false, mutDry: false, dayStreak: 1, lastDay: "",
+        orderGoal: 80, orderProgress: 0, ordersDone: 0,
         levels: { wrench: 1, helper: 0, pneumatic: 0, compressor: 0, dyno: 0, bay: 0 },
-        prestige: 0,
-        trophies: [],
-        turboUntil: 0,
-        boxCooldownUntil: 0,
-        purgeCooldownUntil: 0,
-        calBoostUntil: 0,
-        discountUntil: 0,
-        lang: "es",
-        sound: true,
-        juiceHigh: true
+        prestige: 0, tokens: 0, trophies: [],
+        turboUntil: 0, adBoostUntil: 0, boxCooldownUntil: 0, purgeCooldownUntil: 0,
+        calBoostUntil: 0, discountUntil: 0, penaltyUntil: 0,
+        lang: "es", sound: true, ambi: true, juiceHigh: true
       };
 
       const WEATHERS = ["SECO", "LLUVIA", "TORMENTA", "DYNO HUMO"];
-      let weatherIdx = 0;
-      let dynoUntil = 0;
-      let dynoPeak = 0;
-      let sprintUntil = 0;
-      let sprintHp = 0;
-      let feverUntil = 0;
-      let heat = 0;
-      let combo = 0;
-      let lastTapAt = 0;
-      let bannerTimer = null;
+      let weatherIdx = 0, dynoUntil = 0, dynoPeak = 0, feverUntil = 0, heat = 0, combo = 0, lastTapAt = 0;
+      let bannerTimer = null, pendingAscendFinisher = false, offlineReward = 0;
+      let mgActive = null, mgProgress = 0, mgDeadline = 0, lastAngle = null;
+      let boltAlpha = 0, boltPts = [];
       const now = () => Date.now();
-
-      const i18n = {
-        es: {
-          tap: "toque", stages: ["ETAPA 1 · CHATARRA", "ETAPA 2 · TALLER", "ETAPA 3 · GARAGE TUNING", "ETAPA 4 · DYNO LAB"],
-          radio: ["Aprieta pernos y caza chispas.", "El último 5% exige un remate crítico o calibrado.", "Si falla el Pull, te cae descuento de resaca.", "La vitrina guarda tus sellos de Tuning."]
-        },
-        en: {
-          tap: "tap", stages: ["STAGE 1 · SCRAP", "STAGE 2 · SHOP", "STAGE 3 · TUNING GARAGE", "STAGE 4 · DYNO LAB"],
-          radio: ["Torque bolts and catch sparks.", "Final 5% needs a crit or calibrated hit.", "Missed pulls trigger a recovery discount.", "Display case keeps your Tuning seals."]
-        }
-      };
 
       function load() {
         try {
           const raw = localStorage.getItem(SAVE_KEY);
-          if (!raw) return;
-          const p = JSON.parse(raw);
-          Object.assign(state, p, { levels: { ...state.levels, ...(p.levels || {}) } });
+          if (raw) {
+            const p = JSON.parse(raw);
+            Object.assign(state, p, { levels: { ...state.levels, ...(p.levels || {}) } });
+          }
         } catch (_) {}
         const today = new Date().toISOString().slice(0, 10);
         if (state.lastDay && state.lastDay !== today) state.dayStreak += 1;
         state.lastDay = today;
       }
-      function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (_) {} }
+      function save() { state.lastSeen = now(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (_) {} }
 
       let audioCtx;
       function ensureAudio() {
@@ -704,36 +805,69 @@
         const t = ctxA.currentTime;
         const osc = ctxA.createOscillator(); const g = ctxA.createGain();
         osc.type = isCrit ? "sawtooth" : "triangle";
-        osc.frequency.setValueAtTime((isCrit ? 640 : 320) + c * 15, t);
+        osc.frequency.setValueAtTime((isCrit ? 640 : 320) + c * 14, t);
         osc.frequency.exponentialRampToValueAtTime(110, t + 0.09);
-        g.gain.setValueAtTime(isCrit ? 0.06 : 0.035, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.095);
+        g.gain.setValueAtTime(isCrit ? 0.055 : 0.032, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.095);
         osc.connect(g).connect(ctxA.destination); osc.start(t); osc.stop(t + 0.1);
       }
       function playChime(freq = 620, dur = 0.2) {
-        const ctxA = ensureAudio(); if (!ctxA) return;
+        const ctxA = ensureAudio(); if (!ctxA || !state.ambi) return;
         const t = ctxA.currentTime;
         const osc = ctxA.createOscillator(); const g = ctxA.createGain();
         osc.type = "sine"; osc.frequency.setValueAtTime(freq, t); osc.frequency.exponentialRampToValueAtTime(freq * 1.35, t + dur);
-        g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        g.gain.setValueAtTime(0.045, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
         osc.connect(g).connect(ctxA.destination); osc.start(t); osc.stop(t + dur + 0.02);
       }
 
-      const isTurbo = () => state.turboUntil > now();
+      const isTurbo = () => state.turboUntil > now() && !state.mutDry;
+      const isAdBoost = () => state.adBoostUntil > now();
       const isFever = () => feverUntil > now();
       const isCal = () => state.calBoostUntil > now();
       const comboMult = () => { if (now() - lastTapAt > 1400) combo = 0; return 1 + Math.min(0.75, combo * 0.035); };
-      const routeMult = (type) => state.route === "torque" && type === "tap" ? 1.25 : state.route === "flow" && type === "dps" ? 1.25 : state.route === "chaos" ? 1.15 : 1;
-      const mult = () => (1 + state.prestige * 0.18) * (isTurbo() ? 3 : 1) * (isFever() ? 2 : 1) * (isCal() ? 1.4 : 1);
-      const costOf = (d) => Math.round(d.base * Math.pow(d.mult, state.levels[d.id] || 0) * (state.discountUntil > now() ? 0.75 : 1));
-      const tapPower = () => {
-        let b = 0; for (const d of UPGRADE_DEFS) if (d.type === "tap") b += (state.levels[d.id] || 0) * d.power;
-        return Math.max(1, Math.round(b * mult() * comboMult() * routeMult("tap")));
-      };
-      const dpsPower = () => {
-        let b = 0; for (const d of UPGRADE_DEFS) if (d.type === "dps") b += (state.levels[d.id] || 0) * d.power;
-        return +(b * mult() * routeMult("dps")).toFixed(1);
-      };
-      const pendingPrestige = () => Math.floor(Math.sqrt(state.money / 4500));
+
+      function synergyMult() {
+        let s = 1;
+        if (state.levels.wrench >= 5 && state.levels.helper >= 5) s += 0.12;
+        if (state.levels.pneumatic >= 5 && state.levels.compressor >= 5) s += 0.18;
+        if (state.levels.dyno >= 3 && state.levels.bay >= 3) s += 0.25;
+        return s;
+      }
+      function masteryMult(lv) { return 1 + (lv >= 10 ? 0.15 : 0) + (lv >= 25 ? 0.25 : 0) + (lv >= 50 ? 0.45 : 0); }
+      function powerScore() {
+        const lvSum = Object.values(state.levels).reduce((a, b) => a + b, 0);
+        const rawTap = UPGRADE_DEFS.filter(d => d.type === "tap").reduce((a, d) => a + (state.levels[d.id] || 0) * d.power * masteryMult(state.levels[d.id] || 0), 0);
+        const rawDps = UPGRADE_DEFS.filter(d => d.type === "dps").reduce((a, d) => a + (state.levels[d.id] || 0) * d.power * masteryMult(state.levels[d.id] || 0), 0);
+        return Math.round((rawTap * 5 + rawDps * 14 + lvSum * 70) * (1 + state.prestige * 0.22 + state.tokens * 0.1));
+      }
+      function mult() {
+        const pen = state.penaltyUntil > now() ? 0.8 : 1;
+        const mut = (state.mutSpark ? 1.25 : 1) * (state.mutDry ? 1.45 : 1);
+        return (1 + state.prestige * 0.18 + state.tokens * 0.08) * synergyMult() * mut * pen
+          * (isTurbo() ? 2.2 : 1) * (isAdBoost() ? 3 : 1) * (isFever() ? 1.8 : 1) * (isCal() ? 1.35 : 1);
+      }
+      function costOf(d) {
+        const lv = state.levels[d.id] || 0;
+        const stageScale = 1 + (state.stage - 1) * 0.12;
+        const disc = state.discountUntil > now() ? 0.75 : 1;
+        return Math.round(d.base * Math.pow(d.mult, lv) * stageScale * disc);
+      }
+      function tapPower() {
+        let b = 0;
+        for (const d of UPGRADE_DEFS) if (d.type === "tap") b += (state.levels[d.id] || 0) * d.power * masteryMult(state.levels[d.id] || 0);
+        const r = state.route === "torque" ? 1.25 : state.route === "chaos" ? 1.15 : 1;
+        return Math.max(1, Math.round(b * mult() * comboMult() * r));
+      }
+      function dpsPower() {
+        let b = 0;
+        for (const d of UPGRADE_DEFS) if (d.type === "dps") b += (state.levels[d.id] || 0) * d.power * masteryMult(state.levels[d.id] || 0);
+        const r = state.route === "flow" ? 1.25 : state.route === "chaos" ? 1.15 : 1;
+        return +(b * mult() * r).toFixed(1);
+      }
+      function pendingPrestige() {
+        const goal = 12000 * Math.pow(1.55, state.prestige);
+        return Math.floor(Math.sqrt(Math.max(0, state.totalEarned) / goal));
+      }
+      function addMoney(v) { state.money += v; if (v > 0) state.totalEarned += v; }
 
       const stage = document.getElementById("workshopStage");
       const canvas = document.getElementById("workshopCanvas");
@@ -747,12 +881,10 @@
         canvas.height = Math.max(1, Math.floor(rect.height * dpr));
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-
       function spawnSparks(x, y, count, isCrit, coin = false) {
         const n = state.juiceHigh ? count : Math.ceil(count * 0.45);
         for (let i = 0; i < n; i++) {
-          const a = Math.random() * Math.PI * 2;
-          const sp = (isCrit ? 3.5 : 2) + Math.random() * 3.8;
+          const a = Math.random() * Math.PI * 2, sp = (isCrit ? 3.5 : 2) + Math.random() * 3.8;
           particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - (coin ? 2.4 : 1.4), life: 1, decay: 0.026 + Math.random() * 0.03, size: coin ? 5.2 : (isCrit ? 4 : 2.5), color: coin ? "#ffd166" : (isCrit ? "#ff4d4d" : "#38bdf8"), coin });
         }
       }
@@ -768,43 +900,93 @@
       }
       function showBanner(msg) {
         const b = document.getElementById("stageBanner"); b.textContent = msg; b.classList.add("show");
-        clearTimeout(bannerTimer); bannerTimer = setTimeout(() => b.classList.remove("show"), 1850);
+        clearTimeout(bannerTimer); bannerTimer = setTimeout(() => b.classList.remove("show"), 1900);
+      }
+
+      function startMinigame(mode, fromAscend = false) {
+        if (mgActive) return;
+        mgActive = mode; pendingAscendFinisher = fromAscend; mgProgress = 0; lastAngle = null;
+        mgDeadline = now() + (mode === "bolt" ? 6500 : 5000);
+        document.getElementById("mgTitle").textContent = mode === "bolt" ? "APRIETA EL TORNILLO" : "SELLAR FUGA";
+        document.getElementById("mgSub").textContent = mode === "bolt" ? "Gira en círculos sobre el perno" : "Mantén / toca el dial para sellar";
+        document.getElementById("boltDial").textContent = "0%";
+        document.getElementById("minigameOverlay").classList.remove("hidden");
+      }
+      function finishMinigame(ok) {
+        const wasAscend = pendingAscendFinisher;
+        mgActive = null; pendingAscendFinisher = false;
+        document.getElementById("minigameOverlay").classList.add("hidden");
+        if (ok) {
+          const bonus = Math.max(180, Math.round(dpsPower() * 25 + tapPower() * 12));
+          addMoney(bonus); heat = Math.min(100, heat + 25); state.calBoostUntil = now() + 7000;
+          showBanner(`¡TORQUE OK! +$${bonus}`); playChime(860, 0.25);
+          if (wasAscend) ascendNow();
+        } else {
+          combo = 0; state.penaltyUntil = now() + 5000; state.discountUntil = now() + 10000;
+          showBanner("¡BARRIDO! -20% DPS 5s · Desc -25%"); playChime(190, 0.28);
+        }
+        render(true); save();
+      }
+      const dial = document.getElementById("boltDial");
+      dial.addEventListener("pointermove", (ev) => {
+        if (!mgActive) return;
+        if (mgActive === "leak") { mgProgress = Math.min(100, mgProgress + 7); dial.textContent = `${Math.round(mgProgress)}%`; if (mgProgress >= 100) finishMinigame(true); return; }
+        const r = dial.getBoundingClientRect();
+        const ang = Math.atan2(ev.clientY - (r.top + r.height / 2), ev.clientX - (r.left + r.width / 2));
+        if (lastAngle !== null) {
+          let diff = ang - lastAngle;
+          if (diff > Math.PI) diff -= Math.PI * 2; if (diff < -Math.PI) diff += Math.PI * 2;
+          mgProgress = Math.min(100, mgProgress + Math.abs(diff) * 24);
+          dial.style.transform = `rotate(${mgProgress * 3.6}deg)`; dial.textContent = `${Math.round(mgProgress)}%`;
+          if (mgProgress >= 100) finishMinigame(true);
+        }
+        lastAngle = ang;
+      });
+      dial.addEventListener("pointerdown", () => { if (mgActive === "leak") { mgProgress = Math.min(100, mgProgress + 18); dial.textContent = `${Math.round(mgProgress)}%`; if (mgProgress >= 100) finishMinigame(true); } });
+      document.getElementById("mgAbortBtn").addEventListener("click", () => finishMinigame(false));
+
+      function ascendNow() {
+        if (state.stage >= 4) return;
+        state.stage += 1;
+        const trophy = (state.lang === "es" ? ["ETAPA 1 · CHATARRA", "ETAPA 2 · TALLER", "ETAPA 3 · GARAGE TUNING", "ETAPA 4 · DYNO LAB"] : ["STAGE 1 · SCRAP", "STAGE 2 · SHOP", "STAGE 3 · TUNING GARAGE", "STAGE 4 · DYNO LAB"])[state.stage - 1];
+        if (!state.trophies.includes(trophy)) state.trophies.push(trophy);
+        state.turboUntil = Math.max(state.turboUntil, now() + 6000);
+        showBanner(`★ ${trophy}`); playChime(520, 0.36);
+        spawnShock(canvas.clientWidth * 0.5, canvas.clientHeight * 0.55, "#ff9f1c");
+        spawnSparks(canvas.clientWidth * 0.5, canvas.clientHeight * 0.55, 50, true, true);
       }
 
       function tryAscendStage(isFinisher) {
-        if (state.stage >= 4) return;
-        const goal = STAGE_COSTS[state.stage];
-        const pct = (state.money / goal) * 100;
-        if (pct >= 100 || (pct >= 95 && isFinisher)) {
-          state.stage += 1;
-          const trophy = i18n[state.lang].stages[state.stage - 1];
-          if (!state.trophies.includes(trophy)) state.trophies.push(trophy);
-          state.turboUntil = Math.max(state.turboUntil, now() + 6000);
-          showBanner(`★ ${trophy}`);
-          playChime(520, 0.36);
-          spawnShock(canvas.clientWidth * 0.5, canvas.clientHeight * 0.55, "#ff9f1c");
-          spawnSparks(canvas.clientWidth * 0.5, canvas.clientHeight * 0.55, 50, true, true);
+        if (state.stage >= 4 || mgActive) return;
+        const goal = STAGE_POWER_GOALS[state.stage];
+        const pct = (powerScore() / goal) * 100;
+        if (pct >= 100) {
+          if (isFinisher) ascendNow();
+          else startMinigame("bolt", true);
+        } else if (pct >= 95 && isFinisher && Math.random() < 0.45) {
+          startMinigame("bolt", true);
         }
       }
 
       function handleTap(e) {
+        if (mgActive) return;
         combo = Math.min(25, combo + 1); lastTapAt = now(); state.taps += 1; state.orderProgress += 1;
         if (state.orderProgress >= state.orderGoal) {
           state.ordersDone += 1; state.orderProgress = 0; state.orderGoal = Math.round(state.orderGoal * 1.4);
           const bonus = Math.max(200, Math.round(dpsPower() * 35 + tapPower() * 14));
-          state.money += bonus; showBanner(`+$${bonus}`); playChime(820, 0.24);
+          addMoney(bonus); showBanner(`ORDEN +$${bonus}`); playChime(820, 0.24);
         }
         if (!isFever()) {
           heat = Math.min(100, heat + (state.route === "chaos" ? 10 : 7));
           if (heat >= 100) { feverUntil = now() + 9000; heat = 0; showBanner("FEVER x2!"); playChime(920, 0.3); }
         }
-        const isCrit = Math.random() < (isCal() ? 0.26 : 0.12) || isFever();
+        const critChance = (isCal() ? 0.26 : 0.12) * (state.mutSpark ? 1.5 : 1);
+        const isCrit = Math.random() < critChance || isFever();
         const gain = tapPower() * (isCrit && !isFever() ? 5 : 1);
-        state.money += gain;
+        addMoney(gain);
         const hp = Math.round(gain * 1.8 + dpsPower() * 4);
         if (hp > state.maxHp) state.maxHp = hp;
         if (dynoUntil > now()) dynoPeak = Math.max(dynoPeak, hp);
-        if (sprintUntil > now()) sprintHp += hp;
         tryAscendStage(isCrit || isCal());
         playHit(isCrit, combo);
         if (navigator.vibrate && state.sound && isCrit) navigator.vibrate(18);
@@ -821,80 +1003,76 @@
         const m = document.getElementById("moneyEl"); m.classList.remove("is-pop"); void m.offsetWidth; m.classList.add("is-pop");
         render(true); save();
       }
-
       stage.addEventListener("pointerdown", handleTap);
 
-      function spawnEvent() {
-        if (stage.querySelector(".event-drop,.spark-hazard")) return;
-        const isSpark = Math.random() < 0.45;
-        const el = document.createElement("button");
-        el.type = "button";
-        el.className = isSpark ? "spark-hazard" : "event-drop";
-        el.textContent = isSpark ? "🔥 CHISPA" : "⚡ PIEZA";
-        el.style.left = `${12 + Math.random() * 62}%`;
-        el.style.top = `${24 + Math.random() * 42}%`;
-        el.addEventListener("pointerdown", (ev) => {
-          ev.stopPropagation(); state.events += 1;
-          const bonus = Math.max(160, Math.round(dpsPower() * 35 + tapPower() * 14));
-          state.money += bonus;
-          if (isSpark) { feverUntil = Math.max(feverUntil, now() + 5000); showBanner("CRÍTICOS x5!"); }
-          playChime(880, 0.2); spawnFloat(`+$${bonus}`, true, ev.clientX, ev.clientY); el.remove(); render(true); save();
-        });
-        stage.appendChild(el); setTimeout(() => el.remove(), 3400);
+      function openSponsor(mode) {
+        const modal = document.getElementById("sponsorModal");
+        const countEl = document.getElementById("sponsorCount");
+        document.getElementById("sponsorTitle").textContent = mode === "offline" ? "BONO OFFLINE x2" : "PATROCINIO x3 (45s)";
+        document.getElementById("sponsorBody").textContent = mode === "offline" ? "Duplica tu ganancia ausente..." : "Impulso x3 para cruzar el muro de poder...";
+        modal.classList.remove("hidden");
+        let left = 5; countEl.textContent = `${left}s`;
+        const iv = setInterval(() => {
+          left -= 1; countEl.textContent = `${Math.max(0, left)}s`;
+          if (left <= 0) {
+            clearInterval(iv); modal.classList.add("hidden");
+            if (mode === "offline") { addMoney(offlineReward * 2); offlineReward = 0; showBanner("OFFLINE x2 COBRADO!"); }
+            else { state.adBoostUntil = now() + 45000; showBanner("PATROCINIO x3 ACTIVO!"); }
+            playChime(780, 0.3); render(true); save();
+          }
+        }, 1000);
+        document.getElementById("sponsorCancel").onclick = () => { clearInterval(iv); modal.classList.add("hidden"); };
       }
 
-      document.getElementById("turboBtn").addEventListener("click", () => { state.turboUntil = now() + 30000; playChime(540, 0.25); render(true); save(); });
+      document.getElementById("adBtn").addEventListener("click", () => openSponsor("boost"));
+      document.getElementById("turboBtn").addEventListener("click", () => { if (!state.mutDry) { state.turboUntil = now() + 25000; playChime(540, 0.25); render(true); save(); } });
       document.getElementById("boxBtn").addEventListener("click", () => {
         if (state.boxCooldownUntil > now()) return;
-        const r = Math.max(140, Math.round(dpsPower() * 30 + tapPower() * 12));
-        state.money += r; state.boxCooldownUntil = now() + 20000; playChime(760, 0.22); spawnFloat(`+$${r}`, true); render(true); save();
+        const r = Math.max(140, Math.round(dpsPower() * 28 + tapPower() * 12));
+        addMoney(r); state.boxCooldownUntil = now() + 22000; playChime(760, 0.22); spawnFloat(`+$${r}`, true); render(true); save();
       });
-      document.getElementById("dynoBtn").addEventListener("click", () => {
-        if (dynoUntil > now()) return;
-        dynoUntil = now() + 6000; dynoPeak = 0; showBanner("DYNO PULL 6s!"); playChime(440, 0.25);
-      });
-      document.getElementById("calBtn").addEventListener("click", () => {
-        state.calBoostUntil = now() + 8000; showBanner("BUJÍAS CALIBRADAS!"); playChime(940, 0.16); render(true);
-      });
+      document.getElementById("dynoBtn").addEventListener("click", () => { if (dynoUntil <= now()) { dynoUntil = now() + 6000; dynoPeak = 0; showBanner("DYNO PULL 6s!"); } });
+      document.getElementById("calBtn").addEventListener("click", () => startMinigame(Math.random() < 0.65 ? "bolt" : "leak", false));
       document.getElementById("purgeBtn").addEventListener("click", () => {
         if (state.purgeCooldownUntil > now()) return;
-        state.purgeCooldownUntil = now() + 15000; heat = 0; feverUntil = now() + 4500;
+        state.purgeCooldownUntil = now() + 18000; heat = 0; feverUntil = now() + 4500;
         spawnShock(canvas.clientWidth * 0.5, canvas.clientHeight * 0.55, "#ff4d4d"); playChime(660, 0.24); render(true);
-      });
-      document.getElementById("sprintBtn").addEventListener("click", () => {
-        if (sprintUntil > now()) return;
-        sprintUntil = now() + 60000; sprintHp = 0; showBanner("SPRINT 60s!");
       });
 
       const upgradesPanel = document.getElementById("upgradesPanel");
       const tuningPanel = document.getElementById("tuningPanel");
-      document.getElementById("tabUpgrades").addEventListener("click", () => {
-        upgradesPanel.classList.remove("hidden"); tuningPanel.classList.add("hidden");
-        document.getElementById("tabUpgrades").classList.add("active"); document.getElementById("tabTuning").classList.remove("active");
-      });
-      document.getElementById("tabTuning").addEventListener("click", () => {
-        tuningPanel.classList.remove("hidden"); upgradesPanel.classList.add("hidden");
-        document.getElementById("tabTuning").classList.add("active"); document.getElementById("tabUpgrades").classList.remove("active");
-      });
+      document.getElementById("tabUpgrades").addEventListener("click", () => { upgradesPanel.classList.remove("hidden"); tuningPanel.classList.add("hidden"); document.getElementById("tabUpgrades").classList.add("active"); document.getElementById("tabTuning").classList.remove("active"); });
+      document.getElementById("tabTuning").addEventListener("click", () => { tuningPanel.classList.remove("hidden"); upgradesPanel.classList.add("hidden"); document.getElementById("tabTuning").classList.add("active"); document.getElementById("tabUpgrades").classList.remove("active"); });
 
-      for (const r of ["torque", "flow", "chaos"]) {
-        document.getElementById("route" + r[0].toUpperCase() + r.slice(1)).addEventListener("click", () => { state.route = r; render(true); save(); });
-      }
+      for (const r of ["torque", "flow", "chaos"]) document.getElementById("route" + r[0].toUpperCase() + r.slice(1)).addEventListener("click", () => { state.route = r; render(true); save(); });
+      document.getElementById("mutSparkBtn").addEventListener("click", () => { state.mutSpark = !state.mutSpark; render(true); save(); });
+      document.getElementById("mutDryBtn").addEventListener("click", () => { state.mutDry = !state.mutDry; render(true); save(); });
       document.getElementById("doPrestigeBtn").addEventListener("click", () => {
         const g = pendingPrestige(); if (g <= 0) return;
-        state.prestige += g; state.money = 0; state.stage = 1;
+        state.prestige += g; state.money = 0; state.totalEarned = 0; state.stage = 1;
         state.levels = { wrench: 1, helper: 0, pneumatic: 0, compressor: 0, dyno: 0, bay: 0 };
         state.trophies.push(`Sello T-${state.prestige}`); playChime(620, 0.4); render(true); save();
       });
-      document.getElementById("exportBtn").addEventListener("click", () => { document.getElementById("saveIO").value = btoa(JSON.stringify(state)); });
-      document.getElementById("importBtn").addEventListener("click", () => {
-        try { Object.assign(state, JSON.parse(atob(document.getElementById("saveIO").value.trim()))); save(); render(true); } catch (_) {}
+      document.getElementById("recycleBtn").addEventListener("click", () => {
+        if (state.prestige <= 0) return;
+        state.prestige -= 1; state.tokens += 1; showBanner("+1 TOKEN DE TALLER"); render(true); save();
       });
+      document.getElementById("exportBtn").addEventListener("click", () => { document.getElementById("saveIO").value = btoa(JSON.stringify(state)); });
+      document.getElementById("importBtn").addEventListener("click", () => { try { Object.assign(state, JSON.parse(atob(document.getElementById("saveIO").value.trim()))); save(); render(true); } catch (_) {} });
       document.getElementById("resetBtn").addEventListener("click", () => { if (confirm("¿Borrar partida?")) { localStorage.removeItem(SAVE_KEY); location.reload(); } });
       document.getElementById("langBtn").addEventListener("click", () => { state.lang = state.lang === "es" ? "en" : "es"; render(true); save(); });
       document.getElementById("soundBtn").addEventListener("click", () => { state.sound = !state.sound; render(true); save(); });
+      document.getElementById("audioLayerBtn").addEventListener("click", () => { state.ambi = !state.ambi; render(true); save(); });
       document.getElementById("juiceBtn").addEventListener("click", () => { state.juiceHigh = !state.juiceHigh; resizeCanvas(); render(true); save(); });
-      document.getElementById("photoBtn").addEventListener("click", () => { document.body.classList.toggle("photo-mode"); });
+      document.getElementById("photoBtn").addEventListener("click", () => document.body.classList.toggle("photo-mode"));
+
+      function applyLowPolyPalette(stageNum, hot = false) {
+        const pal = hot ? FEVER_PALETTE : (PALETTES[stageNum] || PALETTES[1]);
+        document.querySelectorAll("#engineBlockLowPoly [data-facet]").forEach((el) => {
+          const key = el.getAttribute("data-facet");
+          if (pal[key]) el.setAttribute("fill", pal[key]);
+        });
+      }
 
       function buildUpgrades() {
         upgradesPanel.innerHTML = UPGRADE_DEFS.map((d) => `
@@ -916,14 +1094,14 @@
 
       function render(rebuild = false) {
         if (rebuild || !upgradesPanel.children.length) buildUpgrades();
-        const t = i18n[state.lang]; const dps = dpsPower();
-        const nextCost = STAGE_COSTS[state.stage] || STAGE_COSTS[3];
-        const pct = state.stage >= 4 ? 100 : Math.min(100, Math.round((state.money / nextCost) * 100));
+        const dps = dpsPower(), pwr = powerScore(), goal = STAGE_POWER_GOALS[state.stage] || STAGE_POWER_GOALS[3];
+        const pct = state.stage >= 4 ? 100 : Math.min(100, Math.round((pwr / goal) * 100));
         const feverLeft = Math.max(0, Math.ceil((feverUntil - now()) / 1000));
 
         document.getElementById("moneyEl").textContent = `$${Math.floor(state.money)}`;
         document.getElementById("dpsEl").textContent = `${dps}/s`;
-        document.getElementById("tapEl").textContent = `+${tapPower()}/ ${t.tap}`;
+        document.getElementById("tapEl").textContent = `+${tapPower()}/ ${state.lang === "es" ? "toque" : "tap"}`;
+        document.getElementById("powerEl").textContent = `PWR ${pwr}/${goal}`;
         document.getElementById("recordEl").textContent = `MAX ${state.maxHp} HP`;
         document.getElementById("comboPill").textContent = `RPM ${comboMult().toFixed(1)}x`;
         const fp = document.getElementById("feverPill");
@@ -931,56 +1109,67 @@
         fp.classList.toggle("active", feverLeft > 0);
         document.getElementById("prestigePill").textContent = `${state.prestige} (+${state.prestige * 18}%)`;
         document.getElementById("orderPill").textContent = `ORDEN ${state.orderProgress}/${state.orderGoal}`;
-        document.getElementById("vipPill").textContent = `RUTA: ${state.route.toUpperCase()}`;
+        document.getElementById("synPill").textContent = `SINERGIA x${synergyMult().toFixed(2)}`;
         document.getElementById("heatFill").style.width = `${feverLeft > 0 ? 100 : heat}%`;
         document.getElementById("stageGoalPct").textContent = `${pct}%`;
         document.getElementById("stageGoalFill").style.width = `${pct}%`;
         document.getElementById("soundBtn").textContent = state.sound ? "ON" : "OFF";
+        document.getElementById("audioLayerBtn").textContent = state.ambi ? "SFX+AMBI" : "SOLO SFX";
         document.getElementById("juiceBtn").textContent = state.juiceHigh ? "JUICE: ALTO" : "JUICE: MEDIO";
-        document.getElementById("streakTag").textContent = `DÍA ${state.dayStreak}`;
-        document.getElementById("radioText").textContent = t.radio[state.stage - 1] || t.radio[0];
+        document.getElementById("streakTag").textContent = `DÍA ${state.dayStreak} · TOK ${state.tokens}`;
         document.getElementById("greaseOverlay").style.opacity = Math.min(0.85, combo * 0.04) * (state.juiceHigh ? 1 : 0.3);
 
-        const turboLeft = Math.max(0, Math.ceil((state.turboUntil - now()) / 1000));
-        document.getElementById("turboBtn").textContent = turboLeft > 0 ? `Turbo (${turboLeft}s)` : "Turbo x3";
-        const boxLeft = Math.max(0, Math.ceil((state.boxCooldownUntil - now()) / 1000));
-        const boxBtn = document.getElementById("boxBtn"); boxBtn.textContent = boxLeft > 0 ? `Caja (${boxLeft}s)` : "Caja"; boxBtn.disabled = boxLeft > 0;
-        const purgeLeft = Math.max(0, Math.ceil((state.purgeCooldownUntil - now()) / 1000));
-        const purgeBtn = document.getElementById("purgeBtn"); purgeBtn.textContent = purgeLeft > 0 ? `Purga (${purgeLeft}s)` : "Purga Nitro"; purgeBtn.disabled = purgeLeft > 0;
-        document.getElementById("sprintBtn").textContent = sprintUntil > now() ? `${Math.ceil((sprintUntil - now()) / 1000)}s · ${sprintHp}HP` : "60s Sprint";
+        const adBtn = document.getElementById("adBtn");
+        adBtn.textContent = isAdBoost() ? `Ad x3 (${Math.ceil((state.adBoostUntil - now()) / 1000)}s)` : "Anuncio x3";
+        adBtn.classList.toggle("hot", pct >= 70 && state.stage < 4 && !isAdBoost());
+        const tBtn = document.getElementById("turboBtn");
+        tBtn.textContent = state.mutDry ? "Turbo OFF" : (isTurbo() ? `Turbo (${Math.ceil((state.turboUntil - now()) / 1000)}s)` : "Turbo x2.2");
+        tBtn.disabled = state.mutDry;
+        const bBtn = document.getElementById("boxBtn");
+        bBtn.textContent = state.boxCooldownUntil > now() ? `Caja (${Math.ceil((state.boxCooldownUntil - now()) / 1000)}s)` : "Caja";
+        bBtn.disabled = state.boxCooldownUntil > now();
+        const pBtn = document.getElementById("purgeBtn");
+        pBtn.textContent = state.purgeCooldownUntil > now() ? `Purga (${Math.ceil((state.purgeCooldownUntil - now()) / 1000)}s)` : "Purga Nitro";
+        pBtn.disabled = state.purgeCooldownUntil > now();
 
         for (const d of UPGRADE_DEFS) {
           const row = upgradesPanel.querySelector(`[data-id="${d.id}"]`); if (!row) continue;
-          const lv = state.levels[d.id] || 0; const c = costOf(d);
-          row.querySelector("[data-title]").textContent = `${state.lang === "es" ? d.es : d.en} x${lv}`;
-          row.querySelector("[data-sub]").textContent = `+${(d.power * mult()).toFixed(1)} / ${d.type === "tap" ? t.tap : "s"}`;
-          const btn = row.querySelector("[data-buy]"); btn.textContent = `$${c}`; btn.disabled = state.money < c;
+          const lv = state.levels[d.id] || 0, c = costOf(d);
+          const mTag = lv >= 50 ? "M3" : lv >= 25 ? "M2" : lv >= 10 ? "M1" : "";
+          row.querySelector("[data-title]").innerHTML = `${state.lang === "es" ? d.es : d.en} x${lv}${mTag ? `<span class="badge-m">${mTag}</span>` : ""}`;
+          row.querySelector("[data-sub]").textContent = `${state.discountUntil > now() ? "DESC -25% · " : ""}+${(d.power * masteryMult(lv) * mult()).toFixed(1)} / ${d.type === "tap" ? "toque" : "s"}`;
+          const buy = row.querySelector("[data-buy]"); buy.textContent = `$${c}`; buy.disabled = state.money < c;
         }
 
         const gain = pendingPrestige();
-        document.getElementById("tuningDesc").textContent = `Sello Tuning: +${gain} (total ${state.prestige}). Ruta activa: ${state.route}.`;
-        const pBtn = document.getElementById("doPrestigeBtn"); pBtn.textContent = gain > 0 ? `Aplicar Tuning (+${gain})` : "Meta Tuning: $4,500"; pBtn.disabled = gain <= 0;
+        document.getElementById("tuningDesc").textContent = `Ruta: ${state.route.toUpperCase()} · Sellos: ${state.prestige} · Tokens: ${state.tokens}`;
+        const doP = document.getElementById("doPrestigeBtn");
+        doP.textContent = gain > 0 ? `Tuning (+${gain})` : `Meta $${Math.round(12000 * Math.pow(1.55, state.prestige))}`;
+        doP.disabled = gain <= 0;
+        document.getElementById("recycleBtn").disabled = state.prestige <= 0;
         document.getElementById("trophyGrid").innerHTML = state.trophies.map((x) => `<span class="trophy">★ ${x}</span>`).join("");
 
         const s = state.stage;
-        document.getElementById("hudStage").textContent = t.stages[s - 1];
+        const names = state.lang === "es" ? ["ETAPA 1 · CHATARRA", "ETAPA 2 · TALLER", "ETAPA 3 · GARAGE TUNING", "ETAPA 4 · DYNO LAB"] : ["STAGE 1 · SCRAP", "STAGE 2 · SHOP", "STAGE 3 · TUNING GARAGE", "STAGE 4 · DYNO LAB"];
+        document.getElementById("hudStage").textContent = names[s - 1];
         document.getElementById("hudRpm").textContent = `${Math.round(1100 + comboMult() * 2500 + dps * 18 + (feverLeft ? 3400 : 0))} RPM`;
         document.getElementById("hudWeather").textContent = `CLIMA: ${WEATHERS[weatherIdx]}`;
         document.getElementById("hudDyno").textContent = dynoUntil > now() ? `DYNO: ${dynoPeak} HP` : `MAX: ${state.maxHp} HP`;
-        document.getElementById("bgWall").setAttribute("fill", s === 4 ? "#09101d" : s === 3 ? "#111b30" : s === 2 ? "#161d2b" : "#121722");
         document.getElementById("envStage1").style.opacity = s === 1 ? "1" : "0.22";
         document.getElementById("envStage2").style.opacity = s >= 2 ? "1" : "0";
         document.getElementById("envStage3").style.opacity = s >= 3 ? "1" : "0";
         document.getElementById("envStage4").style.opacity = s >= 4 ? "1" : "0";
-        document.getElementById("engineBlock").setAttribute("fill", s >= 3 ? "url(#streetPaint)" : s === 2 ? "url(#blockClean)" : "url(#rustGrad)");
+        applyLowPolyPalette(s, feverLeft > 0);
         document.getElementById("rustDetails").style.opacity = s === 1 ? "1" : "0.15";
         document.getElementById("stage2Parts").style.opacity = s >= 2 ? "1" : "0";
         document.getElementById("stage3Parts").style.opacity = s >= 3 ? "1" : "0";
         document.getElementById("stage4Parts").style.opacity = s >= 4 ? "1" : "0";
-        document.getElementById("ledTuning").style.opacity = gain > 0 ? "1" : "0.25";
+        document.getElementById("ghostHead").style.opacity = s < 2 ? "0.55" : "0";
+        document.getElementById("ghostTurboL").style.opacity = s < 4 ? "0.42" : "0";
+        document.getElementById("ledSponsor").style.opacity = adBtn.classList.contains("hot") ? "1" : "0.25";
         const angle = -45 + Math.min(90, (heat / 100) * 90 + (feverLeft ? 45 : 0));
-        document.getElementById("gaugeNeedle").setAttribute("transform", `rotate(${angle} 48 118)`);
-        stage.classList.toggle("is-turbo", isTurbo()); stage.classList.toggle("is-fever", isFever());
+        document.getElementById("gaugeNeedle").setAttribute("transform", `rotate(${angle} 48 117)`);
+        stage.classList.toggle("is-turbo", isTurbo() || isAdBoost()); stage.classList.toggle("is-fever", isFever());
         if (state.prestige > 0) { document.getElementById("tuningBadge").style.opacity = "1"; document.getElementById("tuningBadgeText").textContent = `T-LVL ${state.prestige}`; }
       }
 
@@ -994,6 +1183,17 @@
             ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 4, ry + 14); ctx.stroke();
           }
         }
+        if (WEATHERS[weatherIdx] === "TORMENTA" && boltAlpha <= 0.02 && Math.random() < 0.015) {
+          let x = 90 + Math.random() * 220, y = 0;
+          boltPts = [[x, y]];
+          while (y < 215) { x += (Math.random() - 0.5) * 42; y += 26 + Math.random() * 24; boltPts.push([x, y]); }
+          boltAlpha = 0.95;
+        }
+        if (boltAlpha > 0) {
+          ctx.save(); ctx.globalAlpha = boltAlpha; ctx.strokeStyle = "#e0f2fe"; ctx.lineWidth = 3;
+          ctx.beginPath(); boltPts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+          ctx.restore(); boltAlpha -= 0.08;
+        }
         for (let i = shockwaves.length - 1; i >= 0; i--) {
           const s = shockwaves[i]; s.r += 3.5; s.alpha -= 0.045;
           if (s.alpha <= 0) { shockwaves.splice(i, 1); continue; }
@@ -1005,23 +1205,56 @@
           if (p.life <= 0) { particles.splice(i, 1); continue; }
           ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.color;
           ctx.beginPath();
-          if (p.coin) ctx.ellipse(p.x, p.y, p.size, p.size * 0.65, 0, 0, Math.PI * 2);
-          else ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          if (p.coin) {
+            const r = p.size;
+            for (let k = 0; k < 6; k++) {
+              const ang = (k * Math.PI) / 3;
+              const px = p.x + Math.cos(ang) * r, py = p.y + Math.sin(ang) * r * 0.72;
+              if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+          } else {
+            const ang = Math.atan2(p.vy, p.vx), len = p.size * 2.2;
+            ctx.moveTo(p.x + Math.cos(ang) * len, p.y + Math.sin(ang) * len);
+            ctx.lineTo(p.x + Math.cos(ang + 2.35) * p.size, p.y + Math.sin(ang + 2.35) * p.size);
+            ctx.lineTo(p.x + Math.cos(ang - 2.35) * p.size, p.y + Math.sin(ang - 2.35) * p.size);
+            ctx.closePath();
+          }
           ctx.fill(); ctx.restore();
         }
         requestAnimationFrame(loop);
       }
 
-      load(); window.addEventListener("resize", resizeCanvas); resizeCanvas(); render(true); loop();
+      load();
+      if (state.lastSeen) {
+        const secs = Math.min(14400, Math.max(0, (now() - state.lastSeen) / 1000));
+        const earned = Math.round(dpsPower() * secs * 0.35);
+        if (earned >= 25) {
+          offlineReward = earned;
+          document.getElementById("offlineBody").textContent = `Estuviste ausente ${Math.round(secs / 60)} min: +$${earned}`;
+          document.getElementById("offlineModal").classList.remove("hidden");
+        }
+      }
+      document.getElementById("offlineClaim").onclick = () => { addMoney(offlineReward); offlineReward = 0; document.getElementById("offlineModal").classList.add("hidden"); render(true); };
+      document.getElementById("offlineAd").onclick = () => { document.getElementById("offlineModal").classList.add("hidden"); openSponsor("offline"); };
+
+      window.addEventListener("resize", resizeCanvas); resizeCanvas(); render(true); loop();
       setInterval(() => {
-        const dps = dpsPower(); if (dps > 0) { state.money += dps / 10; tryAscendStage(false); }
-        if (dynoUntil && now() > dynoUntil && dynoPeak > 0) {
-          const reward = Math.round(dynoPeak * 2.5); state.money += reward; dynoPeak = 0; dynoUntil = 0; showBanner(`DYNO +$${reward}!`);
+        const dps = dpsPower(); if (dps > 0) { addMoney(dps / 10); tryAscendStage(false); }
+        if (mgActive) {
+          const left = Math.max(0, (mgDeadline - now()) / (mgActive === "bolt" ? 6500 : 5000));
+          document.getElementById("mgTimerFill").style.width = `${left * 100}%`;
+          if (left <= 0) finishMinigame(false);
+        }
+        if (dynoUntil && now() > dynoUntil) {
+          if (dynoPeak > 0) { const r = Math.round(dynoPeak * 2.5); addMoney(r); showBanner(`DYNO +$${r}!`); }
+          else { state.discountUntil = now() + 10000; showBanner("RESACA: DESC -25%"); }
+          dynoPeak = 0; dynoUntil = 0;
         }
         if (!isFever() && now() - lastTapAt > 900) heat = Math.max(0, heat - 1.3);
         render(false);
       }, 100);
-      setInterval(() => { if (Math.random() < 0.78) spawnEvent(); }, 6800);
+      setInterval(() => { if (!mgActive && Math.random() < 0.25) startMinigame(Math.random() < 0.55 ? "bolt" : "leak", false); }, 28000);
       setInterval(() => { weatherIdx = (weatherIdx + 1) % WEATHERS.length; render(false); }, 25000);
       setInterval(save, 5000);
     })();
