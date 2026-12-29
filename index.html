@@ -8,16 +8,17 @@
   <style>
     :root {
       --bg: #0b0d12;
-      --panel: #151923;
-      --panel-2: #1e2533;
+      --panel: #151a24;
+      --panel-2: #1f2736;
       --accent: #ff9f1c;
       --accent-2: #ffd166;
-      --green: #2ec4b6;
-      --purple: #9b5de5;
-      --danger: #ff4d4d;
+      --green: #22c55e;
+      --green-2: #4ade80;
+      --purple: #a855f7;
+      --danger: #ef4444;
       --cyan: #38bdf8;
-      --text: #f3f6fb;
-      --muted: #9aa6bc;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
     }
 
     * { box-sizing: border-box; }
@@ -25,20 +26,20 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at top, #1d2538 0%, var(--bg) 62%);
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 65%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 10px 10px 48px;
+      padding: 10px 10px 56px;
     }
 
     .app {
       width: 100%;
-      max-width: 472px;
+      max-width: 476px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
 
     .topbar {
@@ -50,21 +51,21 @@
 
     .brand {
       font-weight: 950;
-      letter-spacing: 0.06em;
-      font-size: 14.5px;
+      letter-spacing: 0.05em;
+      font-size: 16px;
       color: var(--accent-2);
     }
 
-    .controls { display: flex; gap: 4px; flex-wrap: wrap; }
+    .controls { display: flex; gap: 5px; }
 
     button {
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       background: var(--panel-2);
       color: var(--text);
-      border-radius: 10px;
-      padding: 6px 8.5px;
-      font-weight: 800;
-      font-size: 11px;
+      border-radius: 13px;
+      padding: 9px 11px;
+      font-weight: 900;
+      font-size: 12.5px;
       cursor: pointer;
       touch-action: manipulation;
     }
@@ -74,133 +75,104 @@
 
     .card {
       background: var(--panel);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 15px;
-      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 12px;
       position: relative;
       overflow: hidden;
     }
 
-    .grease-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 280ms ease;
-      background:
-        radial-gradient(circle at 6% 10%, rgba(28, 18, 12, 0.72), transparent 30%),
-        radial-gradient(circle at 95% 92%, rgba(22, 16, 12, 0.65), transparent 32%);
+    .money-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
     }
-
-    .stats { text-align: center; }
 
     .money {
-      font-size: 35px;
+      font-size: 36px;
       font-weight: 950;
-      color: var(--accent-2);
-      line-height: 1.05;
-      text-shadow: 0 2px 18px rgba(255, 159, 28, 0.28);
+      color: var(--green-2);
+      line-height: 1;
+      text-shadow: 0 2px 16px rgba(34, 197, 94, 0.25);
     }
 
-    .money.is-pop { animation: moneyPop 170ms ease-out; }
-    @keyframes moneyPop {
-      0% { transform: scale(1); }
-      45% { transform: scale(1.08); color: #fff3b0; }
-      100% { transform: scale(1); }
-    }
+    .money.is-pop { animation: pop 160ms ease-out; }
+    @keyframes pop { 50% { transform: scale(1.08); } }
 
-    .substats {
-      margin-top: 5px;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 11px;
+    .income-mini {
+      text-align: right;
+      font-size: 12px;
       color: var(--muted);
+      font-weight: 800;
     }
 
-    .pills-row {
+    .debt-box {
+      margin-top: 9px;
+      background: #0d1118;
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .debt-head {
       display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 5px;
-      margin-top: 6px;
-    }
-
-    .pill {
-      padding: 2.5px 8px;
-      border-radius: 999px;
-      font-size: 10px;
+      justify-content: space-between;
+      font-size: 12px;
       font-weight: 900;
-      border: 1px solid rgba(255,255,255,0.14);
-      background: rgba(255,255,255,0.06);
+      color: var(--accent-2);
+      margin-bottom: 5px;
     }
-    .pill-combo { border-color: rgba(255,159,28,0.5); color: var(--accent-2); background: rgba(255,159,28,0.15); }
-    .pill-fever { border-color: rgba(255,77,77,0.55); color: #ff9e9e; background: rgba(255,77,77,0.18); }
-    .pill-fever.active { background: linear-gradient(90deg,#ff4d4d,#ff9f1c); color: #0c0e13; animation: pulseFast .4s infinite alternate; }
-    .pill-prestige { border-color: rgba(155,93,229,0.55); color: #ebdfff; background: rgba(155,93,229,0.22); }
-    .pill-order { border-color: rgba(56,189,248,0.45); color: #bae6fd; background: rgba(56,189,248,0.14); }
 
-    @keyframes pulseFast { from { transform: scale(1); } to { transform: scale(1.06); } }
-
-    .heat-wrap, .progress-wrap { margin-top: 7px; }
-    .heat-bar, .progress-bar {
-      height: 6px;
-      background: #090c11;
+    .debt-bar {
+      height: 10px;
+      background: #1e293b;
       border-radius: 999px;
       overflow: hidden;
     }
-    .heat-fill {
+
+    .debt-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--danger));
-      transition: width 90ms linear;
-    }
-    .progress-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 10.5px;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--green), var(--accent-2), var(--accent));
-      transition: width 180ms ease;
+      background: linear-gradient(90deg, var(--accent), var(--green-2));
+      transition: width 220ms ease;
     }
 
-    .guide-bar {
-      font-size: 12px;
-      font-weight: 850;
-      color: #0b0e14;
+    .guide-banner {
       background: linear-gradient(90deg, #ffd166, #ff9f1c);
-      border-radius: 11px;
-      padding: 8px 12px;
+      color: #0b0e14;
+      border-radius: 13px;
+      padding: 10px 13px;
+      font-weight: 950;
+      font-size: 13px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      box-shadow: 0 4px 14px rgba(255, 159, 28, 0.25);
     }
-    .guide-bar.done {
-      background: rgba(16, 22, 34, 0.9);
-      color: #cbd5e1;
-      border: 1px solid rgba(255,255,255,0.08);
-      box-shadow: none;
-      font-weight: 700;
-      font-size: 11px;
+
+    .win-banner {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #fff;
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-weight: 950;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
     .workshop-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 12.6;
+      aspect-ratio: 16 / 12.2;
       border-radius: 18px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #10141e;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      background: #0f141d;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       cursor: pointer;
@@ -209,252 +181,176 @@
     .workshop-svg { width: 100%; height: 100%; display: block; }
     .workshop-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
-    .speed-lines {
+    .stage-badge {
       position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 180ms ease;
-      background: repeating-conic-gradient(
-        from 0deg at 50% 58%,
-        rgba(255, 209, 102, 0.18) 0deg 2deg,
-        transparent 2deg 11deg
-      );
-      mask-image: radial-gradient(circle, transparent 40%, black 88%);
-      -webkit-mask-image: radial-gradient(circle, transparent 40%, black 88%);
-    }
-    .workshop-stage.is-fever .speed-lines,
-    .workshop-stage.is-turbo .speed-lines { opacity: 1; animation: speedSpin 1.15s linear infinite; }
-    @keyframes speedSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-    .workshop-stage.is-shake { animation: stageShake 170ms ease-out; }
-    .workshop-stage.is-shelf-shake .shelf-rattle { animation: shelfRattle 260ms ease-in-out; }
-    @keyframes stageShake {
-      0% { transform: translate(0, 0); }
-      25% { transform: translate(-4px, 2px); }
-      55% { transform: translate(4px, -2px); }
-      80% { transform: translate(-2px, -1px); }
-      100% { transform: translate(0, 0); }
-    }
-    @keyframes shelfRattle {
-      0%,100% { transform: translateX(0); }
-      25% { transform: translateX(-2px) rotate(-0.8deg); }
-      75% { transform: translateX(2px) rotate(0.8deg); }
-    }
-
-    .engine-idle { transform-origin: 200px 175px; animation: engineIdle 1.35s ease-in-out infinite; }
-    .workshop-stage.is-turbo .engine-idle,
-    .workshop-stage.is-fever .engine-idle { animation-duration: 0.34s; }
-    @keyframes engineIdle {
-      0%,100% { transform: translateY(0) scaleY(1); }
-      50% { transform: translateY(-1.8px) scaleY(1.016); }
-    }
-
-    .helper-bob { transform-box: fill-box; transform-origin: bottom center; animation: helperWork 0.7s ease-in-out infinite alternate; }
-    @keyframes helperWork { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
-
-    .robot-arm { transform-box: fill-box; transform-origin: bottom left; animation: robotMove 1.1s ease-in-out infinite alternate; }
-    @keyframes robotMove { from { transform: rotate(-6deg); } to { transform: rotate(7deg); } }
-
-    .engine-hit { transform-origin: 200px 175px; transition: transform 100ms cubic-bezier(0.2,1.55,0.35,1); }
-    .workshop-stage.is-hit .engine-hit { transform: scale(0.93, 1.06); }
-
-    .tool-strike { opacity: 0.85; transform-origin: 280px 100px; transition: transform 110ms ease-out; }
-    .workshop-stage.is-hit .tool-strike { transform: translate(-34px, 26px) rotate(-32deg); }
-
-    .workshop-stage.is-turbo .lamp-cone,
-    .workshop-stage.is-fever .lamp-cone { opacity: 0.42; }
-    .workshop-stage.is-turbo .turbo-flame,
-    .workshop-stage.is-fever .turbo-flame { opacity: 1; }
-    .weld-flash { opacity: 0; transition: opacity 90ms ease; }
-    .workshop-stage.is-hit .weld-flash { opacity: 0.95; }
-
-    .spin-slow { transform-box: fill-box; transform-origin: center; animation: spinGear 2.6s linear infinite; }
-    .spin-fast { transform-box: fill-box; transform-origin: center; animation: spinGear 0.4s linear infinite; }
-    .workshop-stage.is-turbo .spin-slow,
-    .workshop-stage.is-fever .spin-slow { animation-duration: 0.55s; }
-    @keyframes spinGear { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-    .hud-tag {
-      position: absolute;
-      top: 9px;
+      top: 10px;
+      left: 10px;
       z-index: 3;
-      font-size: 9.8px;
-      font-weight: 900;
-      padding: 3px 8px;
+      background: rgba(10, 14, 22, 0.88);
+      border: 1px solid rgba(255, 209, 102, 0.5);
+      color: var(--accent-2);
+      padding: 5px 10px;
       border-radius: 999px;
-      pointer-events: none;
-      background: rgba(10, 13, 19, 0.86);
+      font-size: 11.5px;
+      font-weight: 950;
     }
-    .hud-stage { left: 9px; color: var(--accent-2); border: 1px solid rgba(255,209,102,0.42); }
-    .hud-rpm { right: 9px; color: #d8f3dc; border: 1px solid rgba(46,196,182,0.45); }
-    .hud-weather { left: 9px; top: 33px; color: #bae6fd; border: 1px solid rgba(56,189,248,0.35); }
-    .hud-dyno { right: 9px; top: 33px; color: #fde68a; border: 1px solid rgba(255,159,28,0.35); }
+
+    .cars-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 3;
+      background: rgba(10, 14, 22, 0.88);
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      color: var(--green-2);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 950;
+    }
 
     .tap-hint {
       position: absolute;
       left: 50%;
-      top: 48%;
+      top: 52%;
       transform: translate(-50%, -50%);
       z-index: 4;
-      background: rgba(10, 13, 19, 0.88);
+      background: rgba(10, 14, 22, 0.92);
       border: 2px solid var(--accent-2);
       color: var(--accent-2);
-      padding: 6px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
       font-weight: 950;
-      font-size: 13px;
+      font-size: 14px;
       pointer-events: none;
-      animation: pulseFast 0.55s infinite alternate;
+      animation: pulse 0.6s infinite alternate;
     }
+    @keyframes pulse { from { transform: translate(-50%, -50%) scale(1); } to { transform: translate(-50%, -50%) scale(1.07); } }
 
-    .minigame-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 9;
-      background: rgba(8, 11, 17, 0.92);
-      backdrop-filter: blur(3px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 16px;
-      text-align: center;
-    }
-    .mg-title { font-weight: 950; font-size: 15px; color: var(--accent-2); }
-    .mg-sub { font-size: 12px; color: var(--text); }
-    .bolt-dial {
-      width: 118px;
-      height: 118px;
-      border-radius: 50%;
-      border: 6px solid #334155;
-      border-top-color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 950;
-      font-size: 17px;
-      background: radial-gradient(circle, #1e293b, #0f172a);
-      touch-action: none;
-      cursor: grab;
-    }
-    .mg-bar { width: 84%; height: 14px; background: #090c11; border-radius: 999px; overflow: hidden; border: 1px solid rgba(255,255,255,0.2); }
-    .mg-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--green), var(--accent-2)); }
+    .engine-idle { transform-origin: 200px 185px; animation: idle 1.2s ease-in-out infinite; }
+    @keyframes idle { 50% { transform: translateY(-2px); } }
 
-    .stage-banner {
-      position: absolute;
-      inset: auto 14px 14px;
-      z-index: 7;
-      text-align: center;
-      padding: 8px 11px;
-      border-radius: 12px;
-      background: linear-gradient(90deg, rgba(255,159,28,0.96), rgba(255,77,77,0.96));
-      color: #0c0e13;
-      font-weight: 950;
-      font-size: 12px;
-      opacity: 0;
-      transform: translateY(10px) scale(0.95);
-      pointer-events: none;
-      transition: all 210ms ease;
-    }
-    .stage-banner.show { opacity: 1; transform: translateY(0) scale(1); }
+    .engine-hit { transform-origin: 200px 185px; transition: transform 100ms ease-out; }
+    .workshop-stage.is-hit .engine-hit { transform: scale(0.93, 1.06); }
 
-    .floating-gain {
+    .tool-strike { transform-origin: 292px 105px; transition: transform 105ms ease-out; }
+    .workshop-stage.is-hit .tool-strike { transform: translate(-38px, 28px) rotate(-35deg); }
+
+    .helper-anim { transform-box: fill-box; transform-origin: bottom center; animation: helperSwing 0.65s ease-in-out infinite alternate; }
+    @keyframes helperSwing { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+
+    .robot-anim { transform-box: fill-box; transform-origin: bottom left; animation: robotSwing 1s ease-in-out infinite alternate; }
+    @keyframes robotSwing { from { transform: rotate(-6deg); } to { transform: rotate(7deg); } }
+
+    .bill-float {
       position: absolute;
       z-index: 5;
-      font-weight: 950;
-      font-size: 14.5px;
-      color: var(--accent-2);
-      text-shadow: 0 2px 10px rgba(0,0,0,0.95);
       pointer-events: none;
+      font-weight: 950;
+      font-size: 16px;
+      color: #bbf7d0;
+      background: rgba(21, 128, 61, 0.92);
+      border: 1px solid #86efac;
+      border-radius: 9px;
+      padding: 2px 7px;
       transform: translate(-50%, 0);
-      animation: floatUp 740ms ease-out forwards;
+      animation: billFly 820ms ease-out forwards;
     }
-    .floating-gain.is-crit { color: #ff6b6b; font-size: 18.5px; }
-    @keyframes floatUp {
-      0% { opacity: 1; transform: translate(-50%, 0) scale(0.92); }
-      100% { opacity: 0; transform: translate(-50%, -52px) scale(1.16); }
+    .bill-float.big {
+      font-size: 20px;
+      background: rgba(202, 138, 4, 0.96);
+      color: #0b0e14;
+      border-color: #fef08a;
+    }
+    @keyframes billFly {
+      0% { opacity: 1; transform: translate(-50%, 0) rotate(-6deg) scale(0.9); }
+      100% { opacity: 0; transform: translate(-50%, -68px) rotate(10deg) scale(1.18); }
     }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-    .btn-turbo { background: linear-gradient(135deg,#ff9f1c,#f48c06); color: #14161b; }
-    .btn-box { background: linear-gradient(135deg,#2ec4b6,#1b9aaa); color: #0b1417; }
-    .btn-dyno { background: linear-gradient(135deg,#38bdf8,#0284c7); color: #07131d; }
-    .btn-purge { background: linear-gradient(135deg,#ff4d4d,#c9184a); color: #fff; }
-    .btn-cal { background: linear-gradient(135deg,#ffd166,#e9c46a); color: #14161b; }
-    .btn-ad { background: linear-gradient(135deg,#9b5de5,#6930c3); color: #fff; }
-    .btn-ad.hot { box-shadow: 0 0 0 2px #ffd166, 0 0 18px rgba(255,209,102,0.55); }
-    .btn-tab.active { border-color: var(--accent-2); box-shadow: inset 0 0 0 1px var(--accent-2); }
+    .big-actions {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 7px;
+    }
 
-    .upgrade-list { display: flex; flex-direction: column; gap: 6px; }
-    .upgrade-item {
+    .btn-slot {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #0b0e14;
+      font-size: 14px;
+      padding: 13px 10px;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
+    }
+
+    .btn-turbo {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      color: #fff;
+      font-size: 13px;
+      padding: 13px 8px;
+      border-radius: 15px;
+    }
+
+    .btn-box {
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #07131d;
+      font-size: 13px;
+      padding: 13px 8px;
+      border-radius: 15px;
+    }
+
+    .tabs-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+    .tab-btn {
+      padding: 11px 8px;
+      font-size: 13px;
+      border-radius: 13px;
+    }
+    .tab-btn.active {
+      background: var(--accent-2);
+      color: #0b0e14;
+      border-color: var(--accent-2);
+    }
+
+    .list-stack { display: flex; flex-direction: column; gap: 7px; }
+    .item-card {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       background: var(--panel-2);
-      border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 11px;
-      padding: 9px 11px;
-      transition: background 180ms ease;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 13px;
+      padding: 11px 12px;
     }
-    .upgrade-item.flash { background: rgba(255,209,102,0.28); }
-    .upgrade-item.guide-focus {
-      border-color: var(--accent-2);
-      box-shadow: 0 0 0 2px rgba(255, 209, 102, 0.5);
+    .item-card.active-shop {
+      border-color: var(--green-2);
+      box-shadow: inset 0 0 0 1px rgba(74,222,128,0.45);
     }
-    .upgrade-title { font-weight: 850; font-size: 13px; }
-    .badge-m {
-      display: inline-block;
-      margin-left: 5px;
-      padding: 1px 6px;
-      border-radius: 999px;
-      font-size: 9.5px;
-      background: rgba(46,196,182,0.22);
-      color: #b8fff8;
-      border: 1px solid rgba(46,196,182,0.5);
+    .item-title { font-weight: 900; font-size: 14px; }
+    .item-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .buy-btn {
+      background: var(--accent-2);
+      color: #0b0e14;
+      min-width: 96px;
+      padding: 11px 10px;
+      font-size: 13px;
     }
-    .upgrade-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-    .buy-btn { background: var(--accent); color: #14161b; min-width: 82px; font-size: 12px; }
+    .use-btn {
+      background: #16a34a;
+      color: #fff;
+      min-width: 96px;
+      padding: 11px 10px;
+      font-size: 13px;
+    }
 
-    .route-row, .mut-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
-    .mut-row { grid-template-columns: 1fr 1fr; }
-    .trophy-grid { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
-    .trophy {
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 8px;
-      background: rgba(155,93,229,0.18);
-      border: 1px solid rgba(155,93,229,0.45);
-      color: #f3e8ff;
-    }
-    .io-box {
-      width: 100%;
-      min-height: 58px;
-      margin-top: 8px;
-      background: #0c0f16;
-      color: #cbd5e1;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 10px;
-      padding: 8px;
-      font-size: 11px;
-      font-family: monospace;
-    }
-    .danger-btn {
-      background: rgba(255,77,77,0.16);
-      border-color: rgba(255,77,77,0.5);
-      color: #ff9b9b;
-      width: 100%;
-      margin-top: 8px;
-    }
-    .modal-backdrop {
+    .modal-bg {
       position: fixed;
       inset: 0;
-      z-index: 40;
-      background: rgba(5, 7, 11, 0.82);
+      z-index: 50;
+      background: rgba(5, 8, 13, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -462,14 +358,34 @@
     }
     .modal-card {
       width: 100%;
-      max-width: 360px;
+      max-width: 370px;
       background: var(--panel);
-      border: 1px solid rgba(255,209,102,0.45);
-      border-radius: 16px;
-      padding: 16px;
+      border: 2px solid var(--accent-2);
+      border-radius: 20px;
+      padding: 18px;
       text-align: center;
     }
-    .photo-mode .app > :not(#workshopStage) { display: none !important; }
+    .reels {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .reel {
+      background: #0b0f17;
+      border: 2px solid rgba(255, 209, 102, 0.55);
+      border-radius: 14px;
+      padding: 16px 6px;
+      font-size: 32px;
+      font-weight: 950;
+    }
+    .slot-result {
+      min-height: 28px;
+      font-size: 15px;
+      font-weight: 950;
+      color: var(--accent-2);
+      margin-bottom: 12px;
+    }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -478,303 +394,160 @@
     <header class="topbar">
       <div class="brand">SCRAPYARD TURBO</div>
       <div class="controls">
-        <button id="juiceBtn" type="button">EFECTOS: ALTO</button>
-        <button id="audioLayerBtn" type="button">SONIDO SUAVE</button>
-        <button id="photoBtn" type="button">FOTO</button>
-        <button id="langBtn" type="button">ES / EN</button>
-        <button id="soundBtn" type="button">AUDIO ON</button>
+        <button id="soundBtn" type="button">🔊 ON</button>
+        <button id="resetBtn" type="button">🔄 Reiniciar</button>
       </div>
     </header>
 
-    <section class="card stats">
-      <div id="greaseOverlay" class="grease-overlay"></div>
-      <div id="moneyEl" class="money">$0</div>
-      <div class="substats">
-        <span id="dpsEl">0/seg solo</span>
-        <span id="tapEl">+1 por toque</span>
-        <span id="powerEl">Poder 0/650</span>
-        <span id="recordEl">Récord 0 HP</span>
-      </div>
-      <div class="pills-row">
-        <span id="comboPill" class="pill pill-combo">Ritmo 1.0x</span>
-        <span id="feverPill" class="pill pill-fever">Fiebre 0%</span>
-        <span id="prestigePill" class="pill pill-prestige">Estrellas 0</span>
-        <span id="orderPill" class="pill pill-order">Meta 0/80</span>
-      </div>
-      <div class="heat-wrap"><div class="heat-bar"><div id="heatFill" class="heat-fill"></div></div></div>
-      <div class="progress-wrap">
-        <div class="progress-head">
-          <span id="stageGoalLabel">Siguiente etapa del motor</span>
-          <span id="stageGoalPct">0%</span>
+    <section class="card">
+      <div class="money-row">
+        <div id="moneyEl" class="money">$0</div>
+        <div class="income-mini">
+          <div id="tapEl">+$1 / toque</div>
+          <div id="dpsEl">+$0 / seg</div>
         </div>
-        <div class="progress-bar"><div id="stageGoalFill" class="progress-fill"></div></div>
+      </div>
+      <div class="debt-box">
+        <div class="debt-head">
+          <span id="debtLabel">DEUDA DEL TALLER: $25,000</span>
+          <span id="debtPct">0%</span>
+        </div>
+        <div class="debt-bar"><div id="debtFill" class="debt-fill"></div></div>
       </div>
     </section>
 
-    <div id="guideBar" class="guide-bar">
-      <span id="radioText">1. ¡Toca el motor para ganar monedas!</span>
-      <span id="streakTag" class="radio-tag">DÍA 1</span>
+    <div id="guideBanner" class="guide-banner">
+      <span id="guideText">1. ¡Toca el motor para ganar billetes!</span>
+      <span id="roundTag">VUELTA 1</span>
     </div>
 
-    <div id="workshopStage" class="workshop-stage" role="button" tabindex="0" aria-label="Reparar motor">
-      <div id="hudStage" class="hud-tag hud-stage">ETAPA 1 · CHATARRA</div>
-      <div id="hudRpm" class="hud-tag hud-rpm">1,200 RPM</div>
-      <div id="hudWeather" class="hud-tag hud-weather">CLIMA: SECO</div>
-      <div id="hudDyno" class="hud-tag hud-dyno">RÉCORD: 0 HP</div>
-      <div id="tapHint" class="tap-hint">👆 ¡TOCA EL MOTOR!</div>
-      <div class="speed-lines"></div>
-      <div id="stageBanner" class="stage-banner">¡MEJORA INSTALADA!</div>
+    <div id="winBanner" class="win-banner hidden">
+      <span>🎉 ¡PAGASTE TODA LA DEUDA!</span>
+      <button id="nextRoundBtn" class="buy-btn" type="button">Siguiente Vuelta ★</button>
+    </div>
 
-      <svg class="workshop-svg" viewBox="0 0 400 305" aria-hidden="true">
-        <defs>
-          <polygon id="polyLampCone" points="182,34 218,34 366,224 34,224" />
-        </defs>
+    <div id="workshopStage" class="workshop-stage" role="button" tabindex="0">
+      <div id="stageBadge" class="stage-badge">🏠 COCHERA</div>
+      <div id="carsBadge" class="cars-badge">🚗 1 coche</div>
+      <div id="tapHint" class="tap-hint">👆 ¡TOCA AQUÍ!</div>
+
+      <svg class="workshop-svg" viewBox="0 0 400 300" aria-hidden="true">
+        
+        <rect id="wallBg" x="0" y="0" width="400" height="225" fill="#1e293b" />
+        <polygon points="0,225 400,225 390,300 10,300" fill="#334155" />
+        <rect x="0" y="218" width="400" height="10" fill="#64748b" />
 
         
-        <polygon points="0,0 165,0 110,130 0,95" fill="#1b263b" />
-        <polygon points="165,0 285,0 215,145 110,130" fill="#131c2e" />
-        <polygon points="285,0 400,0 400,135 215,145" fill="#0e1524" />
-        <polygon points="0,95 110,130 85,226 0,226" fill="#0c121e" />
-        <polygon points="110,130 215,145 265,226 85,226" fill="#152033" />
-        <polygon points="215,145 400,135 400,226 265,226" fill="#101827" />
-
-        
-        <g class="shelf-rattle">
-          <g id="envStage1">
-            <polygon points="16,208 42,172 78,184 86,218 22,218" fill="#2b3344" />
-            <polygon points="316,210 344,176 382,190 374,218 324,218" fill="#222a3a" />
-          </g>
-          <g id="envStage2" opacity="0">
-            <polygon points="14,72 122,62 122,78 14,84" fill="#334155" />
-            <polygon points="24,36 44,40 42,70 22,70" fill="#f59e0b" />
-            <polygon points="48,42 66,46 64,70 46,70" fill="#14b8a6" />
-            <polygon points="278,62 386,72 386,84 278,78" fill="#334155" />
-          </g>
-          <g id="envStage3" opacity="0">
-            <polygon points="16,30 110,24 116,88 22,94" fill="#0284c7" opacity="0.28" />
-            <polygon points="284,24 384,32 378,94 290,88" fill="#7e22ce" opacity="0.32" />
-          </g>
-          <g id="envStage4" opacity="0">
-            <polygon points="0,0 400,0 400,226 0,226" fill="#060b14" opacity="0.65" />
-            <polygon points="18,44 134,36 128,52 24,56" fill="#2ec4b6" />
-            <polygon points="266,36 382,44 376,56 272,52" fill="#38bdf8" />
+        <g id="carsLayer">
+          <polygon points="22,198 34,174 78,174 90,198" fill="#38bdf8" stroke="#0b0e14" stroke-width="2" />
+          <circle cx="38" cy="204" r="9" fill="#0f172a" />
+          <circle cx="74" cy="204" r="9" fill="#0f172a" />
+          <g id="extraCars" opacity="0">
+            <polygon points="306,198 318,172 366,172 378,198" fill="#f97316" stroke="#0b0e14" stroke-width="2" />
+            <circle cx="322" cy="204" r="9" fill="#0f172a" />
+            <circle cx="362" cy="204" r="9" fill="#0f172a" />
           </g>
         </g>
 
         
-        <polygon points="48,101 64,112 58,132 38,132 32,112" fill="#0f172a" stroke="#64748b" stroke-width="1.8" />
-        <line id="gaugeNeedle" x1="48" y1="117" x2="60" y2="106" stroke="#ff4d4d" stroke-width="2.5" />
-        <polygon points="352,101 368,112 362,132 342,132 336,112" fill="#0f172a" stroke="#64748b" stroke-width="1.8" />
-        <circle id="ledFever" cx="346" cy="117" r="4" fill="#2ec4b6" />
-        <circle id="ledSponsor" cx="358" cy="117" r="4" fill="#ffd166" opacity="0.25" />
-
-        <line x1="200" y1="0" x2="200" y2="20" stroke="#94a3b8" stroke-width="3" />
-        <polygon points="164,36 200,15 236,36" fill="#ffd166" />
-        <use href="#polyLampCone" class="lamp-cone" fill="#ffd166" opacity="0.16" />
-
-        
-        <polygon points="10,226 200,226 168,298 18,298" fill="#3a4963" />
-        <polygon points="200,226 390,226 382,298 168,298" fill="#232c3d" />
-        <polygon points="20,217 380,217 374,228 26,228" fill="#64748b" />
-
-        
-        <g id="visCompressor" opacity="0">
-          <polygon points="22,162 46,156 54,174 52,218 20,218 18,174" fill="#ef4444" stroke="#0b0e14" stroke-width="2" />
-          <polygon points="22,162 36,159 36,218 20,218" fill="#f87171" />
-          <polygon points="30,148 44,148 44,158 30,158" fill="#ffd166" stroke="#0b0e14" stroke-width="1.5" />
+        <g id="visTank" opacity="0">
+          <rect x="16" y="156" width="28" height="62" rx="7" fill="#ef4444" stroke="#0b0e14" stroke-width="2" />
+          <rect x="22" y="146" width="16" height="12" rx="3" fill="#ffd166" />
         </g>
 
         
-        <g id="visHelper" opacity="0" class="helper-bob">
-          <polygon points="62,174 88,174 92,218 58,218" fill="#2ec4b6" stroke="#0b0e14" stroke-width="2" />
-          <polygon points="65,152 85,152 87,173 63,173" fill="#fed7aa" stroke="#0b0e14" stroke-width="1.8" />
-          <polygon points="62,146 92,146 88,154 62,154" fill="#ff9f1c" stroke="#0b0e14" stroke-width="1.6" />
-          <polygon points="84,184 106,176 108,184 86,192" fill="#cbd5e1" stroke="#0b0e14" stroke-width="1.5" />
+        <g id="visHelper" opacity="0" class="helper-anim">
+          <rect x="52" y="168" width="32" height="48" rx="6" fill="#2563eb" stroke="#0b0e14" stroke-width="2" />
+          <circle cx="68" cy="154" r="12" fill="#fed7aa" stroke="#0b0e14" stroke-width="2" />
+          <path d="M54 150 Q68 134 82 150 Z" fill="#facc15" stroke="#0b0e14" stroke-width="2" />
+          <circle cx="64" cy="154" r="1.8" fill="#0f172a" />
+          <circle cx="72" cy="154" r="1.8" fill="#0f172a" />
+          <rect x="80" y="176" width="24" height="8" rx="3" fill="#e2e8f0" stroke="#0b0e14" stroke-width="1.5" />
         </g>
 
         
-        <g id="visPneumatic" opacity="0">
-          <path d="M54 202 Q74 224 108 210" fill="none" stroke="#38bdf8" stroke-width="3" />
-          <polygon points="96,198 122,194 124,205 106,207 104,218 95,218" fill="#38bdf8" stroke="#0b0e14" stroke-width="1.8" />
+        <g id="visGun" opacity="0">
+          <path d="M56 208 Q86 226 116 208" fill="none" stroke="#38bdf8" stroke-width="4" />
+          <rect x="108" y="194" width="30" height="13" rx="4" fill="#0ea5e9" stroke="#0b0e14" stroke-width="2" />
+          <rect x="112" y="206" width="10" height="13" rx="3" fill="#0f172a" />
         </g>
 
         
-        <g id="visDyno" opacity="0">
-          <polygon points="318,148 370,142 366,184 314,188" fill="#0f172a" stroke="#38bdf8" stroke-width="2.2" />
-          <polyline points="322,172 334,158 346,166 360,150" fill="none" stroke="#2ec4b6" stroke-width="2.4" />
-          <polygon points="338,186 348,186 352,218 334,218" fill="#475569" />
+        <g id="visScreen" opacity="0">
+          <rect x="322" y="142" width="60" height="46" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="3" />
+          <polyline points="328,172 340,158 352,166 374,150" fill="none" stroke="#4ade80" stroke-width="3" />
+          <rect x="345" y="188" width="14" height="30" fill="#64748b" />
         </g>
 
         
-        <g id="visBay" opacity="0" class="robot-arm">
-          <polygon points="282,218 308,218 302,194 288,194" fill="#f59e0b" stroke="#0b0e14" stroke-width="2" />
-          <polygon points="290,194 300,194 282,132 272,136" fill="#fbbf24" stroke="#0b0e14" stroke-width="2" />
-          <polygon points="274,130 284,138 244,122 248,112" fill="#f59e0b" stroke="#0b0e14" stroke-width="2" />
-          <polygon points="234,110 248,112 244,124 232,120" fill="#38bdf8" stroke="#0b0e14" stroke-width="1.5" />
+        <g id="visRobot" opacity="0" class="robot-anim">
+          <rect x="284" y="198" width="34" height="20" rx="4" fill="#f59e0b" stroke="#0b0e14" stroke-width="2" />
+          <rect x="294" y="140" width="14" height="62" rx="4" fill="#fbbf24" stroke="#0b0e14" stroke-width="2" />
+          <rect x="256" y="128" width="52" height="14" rx="4" fill="#f59e0b" stroke="#0b0e14" stroke-width="2" />
+          <circle cx="256" cy="135" r="8" fill="#38bdf8" stroke="#0b0e14" stroke-width="2" />
         </g>
 
         
         <g class="engine-idle">
-          <g id="engineGroup" class="engine-hit">
-            <polygon points="122,186 146,186 136,222 110,222" fill="#334155" stroke="#0b0e14" stroke-width="2" />
-            <polygon points="254,186 278,186 290,222 264,222" fill="#1e293b" stroke="#0b0e14" stroke-width="2" />
-
-            <g class="turbo-flame" opacity="0">
-              <polygon points="332,182 400,172 374,188 400,200 334,195" fill="#ff9f1c" />
-              <polygon points="336,186 380,183 360,193" fill="#38bdf8" />
-            </g>
-
-            <polygon points="254,140 294,144 308,172 340,178 336,197 292,191 276,164 254,162" fill="#475569" stroke="#0b0e14" stroke-width="2" />
-            <polygon points="254,146 286,152 298,178 254,162" fill="#9a3412" opacity="0.78" />
-
-            <polygon points="144,196 256,196 244,220 156,220" fill="#1b2432" stroke="#0b0e14" stroke-width="2.4" />
-            <polygon points="144,196 200,196 190,220 156,220" fill="#2d3a4f" />
-
-            <g id="engineBlockLowPoly">
-              <polygon data-facet="rim" points="140,126 198,116 200,124 146,133" fill="#e69a68" />
-              <polygon data-facet="light" points="142,128 198,118 192,162 146,166" fill="#c46d3b" />
-              <polygon data-facet="mid" points="198,118 258,128 254,166 192,162" fill="#7c4121" />
-              <polygon data-facet="dark" points="146,166 192,162 200,198 146,198" fill="#4a2412" />
-              <polygon data-facet="shade" points="192,162 254,166 254,198 200,198" fill="#2c140a" />
-              <polygon points="150,136 172,134 174,188 152,188" fill="#0b0e14" opacity="0.3" />
-              <polygon points="178,134 202,134 204,188 180,188" fill="#0b0e14" opacity="0.22" />
-              <polygon points="208,134 230,136 230,188 208,188" fill="#0b0e14" opacity="0.26" />
-              <polygon points="235,138 250,140 250,188 235,188" fill="#0b0e14" opacity="0.35" />
-              <polygon points="142,128 198,118 258,128 254,198 146,198" fill="none" stroke="#0b0e14" stroke-width="3" />
-            </g>
-
-            <polygon points="146,104 200,96 254,106 248,126 152,126" fill="#475569" stroke="#0b0e14" stroke-width="2.5" />
-            <polygon points="146,104 200,96 194,126 152,126" fill="#94a3b8" />
-            <polygon points="152,112 248,114 246,120 152,118" fill="#e11d48" opacity="0.85" />
-            <polygon points="192,102 208,102 212,112 204,119 192,119 186,112" fill="#ffd166" stroke="#0b0e14" stroke-width="1.5" />
-
-            <g id="rustDetails">
-              <polygon points="148,132 174,128 164,154 146,148" fill="#3b1d0f" opacity="0.72" />
-              <polygon points="218,166 248,160 242,188 214,182" fill="#291208" opacity="0.72" />
-            </g>
-
-            <g id="gearMain" class="spin-slow">
-              <polygon points="160,152 177,160 180,178 166,191 148,189 140,172 147,156" fill="#334155" stroke="#e2e8f0" stroke-width="2" />
-              <polygon points="160,163 169,172 160,181 151,172" fill="#ffd166" />
-            </g>
-
-            <g id="stage2Parts" opacity="0">
-              <polyline points="158,104 166,76 178,76" fill="none" stroke="#ef4444" stroke-width="2.6" />
-              <polyline points="182,104 190,72 204,72" fill="none" stroke="#f97316" stroke-width="2.6" />
-              <polyline points="208,104 218,74 232,74" fill="none" stroke="#38bdf8" stroke-width="2.6" />
-              <polyline points="232,104 242,78 254,78" fill="none" stroke="#2ec4b6" stroke-width="2.6" />
-            </g>
-            <g id="stage3Parts" opacity="0">
-              <polygon points="158,138 242,138 236,178 164,178" fill="#0f172a" stroke="#38bdf8" stroke-width="2.2" />
-              <polygon points="156,92 172,72 182,78 168,98" fill="#38bdf8" />
-              <polygon points="180,90 196,68 206,74 192,96" fill="#38bdf8" />
-              <polygon points="204,90 220,68 230,74 216,96" fill="#38bdf8" />
-              <polygon points="228,92 244,74 252,80 238,98" fill="#38bdf8" />
-            </g>
-            <g id="stage4Parts" opacity="0">
-              <polygon points="152,78 248,78 240,98 160,98" fill="#1e293b" stroke="#ffd166" stroke-width="1.8" />
-              <polygon points="110,130 135,144 135,172 110,186 85,172 85,144" fill="#ff9f1c" stroke="#0b0e14" stroke-width="2.8" />
-              <polygon points="110,130 135,144 110,158" fill="#fef08a" />
-              <g class="spin-fast"><polygon points="110,146 122,158 110,170 98,158" fill="#0f172a" stroke="#fde047" stroke-width="2" /></g>
-              <polygon points="290,130 315,144 315,172 290,186 265,172 265,144" fill="#ff9f1c" stroke="#0b0e14" stroke-width="2.8" />
-              <polygon points="290,130 315,144 290,158" fill="#fef08a" />
-              <g class="spin-fast"><polygon points="290,146 302,158 290,170 278,158" fill="#0f172a" stroke="#fde047" stroke-width="2" /></g>
-            </g>
-
-            
-            <g class="tool-strike">
-              
-              <g id="toolHammer">
-                <polygon points="274,88 328,84 326,95 274,96" fill="#a16207" stroke="#0b0e14" stroke-width="1.6" />
-                <polygon points="262,74 282,76 282,106 262,104" fill="#64748b" stroke="#0b0e14" stroke-width="1.6" />
-              </g>
-              
-              <g id="toolWrench" opacity="0">
-                <polygon points="272,86 326,82 324,96 272,96" fill="#e2e8f0" stroke="#0b0e14" stroke-width="1.6" />
-                <polygon points="256,74 282,76 282,84 268,84 268,96 282,96 282,104 256,102" fill="#ff9f1c" stroke="#0b0e14" stroke-width="1.6" />
-              </g>
-            </g>
-
-            <g class="weld-flash">
-              <polygon points="200,124 234,158 200,192 166,158" fill="#fff7d6" opacity="0.34" />
-            </g>
+          <g id="engineHit" class="engine-hit">
+            <polygon points="142,124 200,112 258,124 252,202 148,202" fill="#c26d3b" stroke="#0b0e14" stroke-width="3" />
+            <polygon points="200,112 258,124 252,202 200,202" fill="#7c4121" />
+            <rect x="148" y="96" width="104" height="28" rx="6" fill="#94a3b8" stroke="#0b0e14" stroke-width="2.5" />
+            <rect x="184" y="102" width="32" height="16" rx="4" fill="#ffd166" stroke="#0b0e14" stroke-width="2" />
+            <circle cx="172" cy="164" r="22" fill="#334155" stroke="#e2e8f0" stroke-width="3" />
+            <circle cx="172" cy="164" r="8" fill="#ffd166" />
           </g>
         </g>
 
-        <g id="tuningBadge" opacity="0" transform="translate(306, 192)">
-          <polygon points="0,0 76,0 72,24 4,24" fill="#2a1f3d" stroke="#b57edc" stroke-width="1.6" />
-          <text id="tuningBadgeText" x="38" y="16" text-anchor="middle" fill="#f3e8ff" font-size="10.5" font-weight="800">T-LVL 0</text>
+        
+        <g class="tool-strike">
+          
+          <g id="toolHammer">
+            <rect x="276" y="88" width="66" height="13" rx="4" fill="#b45309" stroke="#0b0e14" stroke-width="2" />
+            <rect x="256" y="70" width="28" height="44" rx="5" fill="#94a3b8" stroke="#0b0e14" stroke-width="2" />
+          </g>
+          
+          <g id="toolWrench" opacity="0">
+            <rect x="274" y="86" width="68" height="16" rx="5" fill="#f8fafc" stroke="#0b0e14" stroke-width="2" />
+            <circle cx="264" cy="94" r="18" fill="#ff9f1c" stroke="#0b0e14" stroke-width="2.5" />
+            <circle cx="264" cy="94" r="7" fill="#0f172a" />
+          </g>
         </g>
       </svg>
 
       <canvas id="workshopCanvas" class="workshop-canvas"></canvas>
-
-      <div id="minigameOverlay" class="minigame-overlay hidden" aria-live="polite">
-        <div id="mgTitle" class="mg-title">APRIETA EL TORNILLO</div>
-        <div id="mgSub" class="mg-sub">Gira tu dedo en círculos sobre el círculo</div>
-        <div id="boltDial" class="bolt-dial">0%</div>
-        <div class="mg-bar"><div id="mgTimerFill" class="mg-fill"></div></div>
-        <button id="mgAbortBtn" type="button">Salir (pierdes ritmo)</button>
-      </div>
     </div>
 
-    <div class="grid-3">
-      <button id="turboBtn" class="btn-turbo" type="button">Turbo x2</button>
-      <button id="boxBtn" class="btn-box" type="button">Caja Gratis</button>
-      <button id="adBtn" class="btn-ad" type="button">Premio x3</button>
-      <button id="dynoBtn" class="btn-dyno" type="button">Prueba Fuerza</button>
-      <button id="calBtn" class="btn-cal" type="button">Tornillo</button>
-      <button id="purgeBtn" class="btn-purge" type="button">Nitro</button>
+    <div class="big-actions">
+      <button id="openSlotBtn" class="btn-slot" type="button">🎰 Palanca 777</button>
+      <button id="turboBtn" class="btn-turbo" type="button">⚡ Turbo x2</button>
+      <button id="boxBtn" class="btn-box" type="button">🎁 Caja</button>
     </div>
 
-    <div class="grid-2">
-      <button id="tabUpgrades" class="btn-tab active" type="button">Tienda de Mejoras</button>
-      <button id="tabTuning" class="btn-tab" type="button">Estrellas / Trofeos</button>
+    <div class="tabs-3">
+      <button id="tabUpgrades" class="tab-btn active" type="button">🔧 Mejoras</button>
+      <button id="tabShops" class="tab-btn" type="button">🏠 Talleres</button>
+      <button id="tabQuests" class="tab-btn" type="button">🎯 Misiones</button>
     </div>
 
-    <section id="upgradesPanel" class="card upgrade-list"></section>
-
-    <section id="tuningPanel" class="card hidden">
-      <div id="tuningDesc" class="upgrade-sub"></div>
-      <div class="route-row">
-        <button id="routeTorque" type="button">Más Toque</button>
-        <button id="routeFlow" type="button">Más Auto</button>
-        <button id="routeChaos" type="button">Más Críticos</button>
-      </div>
-      <div class="mut-row">
-        <button id="mutSparkBtn" type="button">Reto: Doble Chispa</button>
-        <button id="mutDryBtn" type="button">Reto: Sin Turbo (+45%)</button>
-      </div>
-      <div class="grid-2" style="margin-top: 8px;">
-        <button id="doPrestigeBtn" class="buy-btn" type="button"></button>
-        <button id="recycleBtn" type="button">Canjear 1 Estrella</button>
-      </div>
-      <div id="trophyGrid" class="trophy-grid"></div>
-      <textarea id="saveIO" class="io-box" placeholder="Código para guardar o pasar tu partida"></textarea>
-      <div class="grid-2" style="margin-top: 6px;">
-        <button id="exportBtn" type="button">Copiar partida</button>
-        <button id="importBtn" type="button">Cargar partida</button>
-      </div>
-      <button id="resetBtn" class="danger-btn" type="button">Borrar todo y empezar de cero</button>
-    </section>
+    <section id="upgradesPanel" class="card list-stack"></section>
+    <section id="shopsPanel" class="card list-stack hidden"></section>
+    <section id="questsPanel" class="card list-stack hidden"></section>
   </main>
 
-  <div id="sponsorModal" class="modal-backdrop hidden">
+  <div id="slotModal" class="modal-bg hidden">
     <div class="modal-card">
-      <div id="sponsorTitle" class="mg-title">PREMIO DEL TALLER</div>
-      <p id="sponsorBody" class="mg-sub">Ganarás x3 monedas durante 45 segundos.</p>
-      <div id="sponsorCount" style="font-size:28px;font-weight:950;color:var(--accent-2);margin:10px 0;">5s</div>
-      <button id="sponsorCancel" type="button">Cerrar</button>
-    </div>
-  </div>
-
-  <div id="offlineModal" class="modal-backdrop hidden">
-    <div class="modal-card">
-      <div class="mg-title">¡TUS AYUDANTES TRABAJARON!</div>
-      <p id="offlineBody" class="mg-sub"></p>
-      <div class="grid-2" style="margin-top:12px;">
-        <button id="offlineClaim" class="buy-btn" type="button">Cobrar</button>
-        <button id="offlineAd" class="btn-ad" type="button">Cobrar x2</button>
+      <div style="font-size:18px;font-weight:950;color:var(--accent-2);">🎰 MÁQUINA DEL TALLER</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">¡Saca <strong>777</strong> para el premio mayor!</div>
+      <div class="reels">
+        <div id="reel1" class="reel">🔧</div>
+        <div id="reel2" class="reel">⚡</div>
+        <div id="reel3" class="reel">777</div>
+      </div>
+      <div id="slotResult" class="slot-result">Listo para girar</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button id="spinSlotBtn" class="btn-slot" type="button">¡GIRAR!</button>
+        <button id="closeSlotBtn" type="button">Cerrar</button>
       </div>
     </div>
   </div>
@@ -782,571 +555,401 @@
   <script>
     (() => {
       const SAVE_KEY = "scrapyard_turbo_save_v1";
-      const STAGE_POWER_GOALS = [0, 650, 3800, 19000];
-      const UPGRADE_DEFS = [
-        { id: "wrench", type: "tap", base: 30, mult: 1.48, power: 1, es: "Llave Rápida", en: "Fast Wrench", descEs: "Cambia el martillo por llave · +monedas por toque", descEn: "Replaces hammer · +coins per tap" },
-        { id: "helper", type: "dps", base: 50, mult: 1.46, power: 1.3, es: "Ayudante", en: "Helper", descEs: "Aparece un mecánico que gana monedas solo", descEn: "Adds a mechanic earning coins automatically" },
-        { id: "pneumatic", type: "tap", base: 380, mult: 1.54, power: 6, es: "Pistola de Aire", en: "Air Gun", descEs: "Aparece pistola azul · +monedas por toque", descEn: "Adds blue air gun · +coins per tap" },
-        { id: "compressor", type: "dps", base: 620, mult: 1.52, power: 10, es: "Tanque de Aire", en: "Air Tank", descEs: "Aparece tanque rojo · +monedas/seg solo", descEn: "Adds red tank · +auto coins/sec" },
-        { id: "dyno", type: "tap", base: 3400, mult: 1.60, power: 36, es: "Chip Turbo", en: "Turbo Chip", descEs: "Aparece pantalla computadora · +monedas por toque", descEn: "Adds computer screen · +coins per tap" },
-        { id: "bay", type: "dps", base: 5800, mult: 1.58, power: 68, es: "Brazo Robot", en: "Robot Arm", descEs: "Aparece brazo robot · +monedas/seg solo", descEn: "Adds robot arm · +auto coins/sec" }
+      const BASE_DEBT = 25000;
+
+      const UPGRADES = [
+        { id: "wrench", title: "Llave Grande", sub: "Cambia el martillo · +ganancia por toque", base: 35, mult: 1.55, tap: 2, dps: 0 },
+        { id: "helper", title: "Chalán del Taller", sub: "Mecánico con casco · gana solo", base: 65, mult: 1.52, tap: 0, dps: 2.5 },
+        { id: "gun", title: "Pistola de Aire", sub: "Herramienta azul · +ganancia por toque", base: 420, mult: 1.60, tap: 12, dps: 0 },
+        { id: "tank", title: "Tanque Rojo", sub: "Compresor extra · +ganancia sola", base: 850, mult: 1.58, tap: 0, dps: 18 },
+        { id: "screen", title: "Pantalla Turbo", sub: "Monitor en el taller · +ganancia por toque", base: 3600, mult: 1.65, tap: 55, dps: 0 },
+        { id: "robot", title: "Brazo Robot", sub: "Ayuda en el motor · +ganancia sola", base: 7200, mult: 1.62, tap: 0, dps: 95 }
       ];
 
-      const PALETTES = {
-        1: { rim: "#e69a68", light: "#c46d3b", mid: "#7c4121", dark: "#4a2412", shade: "#2c140a" },
-        2: { rim: "#e2e8f0", light: "#94a3b8", mid: "#475569", dark: "#334155", shade: "#1e293b" },
-        3: { rim: "#bae6fd", light: "#38bdf8", mid: "#0284c7", dark: "#0369a1", shade: "#0c4a6e" },
-        4: { rim: "#fef08a", light: "#f59e0b", mid: "#7c3aed", dark: "#312e81", shade: "#0f172a" }
-      };
-      const FEVER_PALETTE = { rim: "#fff7d6", light: "#ff4d4d", mid: "#ff9f1c", dark: "#991b1b", shade: "#450a0a" };
+      const SHOPS = [
+        { id: "cochera", name: "🏠 Cochera", cars: "1 coche", cost: 0, dps: 1, wall: "#1e293b" },
+        { id: "barrio", name: "🏪 Taller de Barrio", cars: "3 coches", cost: 1200, dps: 14, wall: "#1d3557" },
+        { id: "turbo", name: "🏎️ Garaje Turbo", cars: "6 coches", cost: 6500, dps: 68, wall: "#3b1d5e" },
+        { id: "mega", name: "👑 Mega Taller", cars: "10 coches", cost: 18000, dps: 210, wall: "#134e4a" }
+      ];
+
+      const QUESTS = [
+        { id: "taps15", title: "Da 15 toques al motor", metric: "taps", target: 15, reward: 120 },
+        { id: "slot1", title: "Gira la máquina 777 una vez", metric: "spins", target: 1, reward: 260 },
+        { id: "shop2", title: "Abre el Taller de Barrio", metric: "shopsBought", target: 2, reward: 900 },
+        { id: "debt50", title: "Paga la mitad de la deuda", metric: "debtPaidPct", target: 50, reward: 2800 }
+      ];
 
       const state = {
-        money: 0, totalEarned: 0, lastSeen: 0, stage: 1, taps: 0, buys: 0, events: 0, maxHp: 0,
-        route: "torque", mutSpark: false, mutDry: false, dayStreak: 1, lastDay: "",
-        orderGoal: 80, orderProgress: 0, ordersDone: 0,
-        levels: { wrench: 0, helper: 0, pneumatic: 0, compressor: 0, dyno: 0, bay: 0 },
-        prestige: 0, tokens: 0, trophies: [],
-        turboUntil: 0, adBoostUntil: 0, boxCooldownUntil: 0, purgeCooldownUntil: 0,
-        calBoostUntil: 0, discountUntil: 0, penaltyUntil: 0,
-        lang: "es", sound: true, ambi: true, juiceHigh: true
+        money: 0,
+        debtPaid: 0,
+        round: 1,
+        stars: 0,
+        activeShop: "cochera",
+        ownedShops: ["cochera"],
+        levels: { wrench: 0, helper: 0, gun: 0, tank: 0, screen: 0, robot: 0 },
+        taps: 0,
+        spins: 0,
+        claimedQuests: [],
+        turboUntil: 0,
+        boxUntil: 0,
+        sound: true
       };
 
-      const WEATHERS = ["SECO", "LLUVIA", "TORMENTA", "HUMO"];
-      let weatherIdx = 0, dynoUntil = 0, dynoPeak = 0, feverUntil = 0, heat = 0, combo = 0, lastTapAt = 0;
-      let bannerTimer = null, pendingAscendFinisher = false, offlineReward = 0;
-      let mgActive = null, mgProgress = 0, mgDeadline = 0, lastAngle = null;
-      let boltAlpha = 0, boltPts = [], lastSoundAt = 0;
       const now = () => Date.now();
+      const debtTotal = () => Math.round(BASE_DEBT * Math.pow(1.45, state.round - 1));
 
       function load() {
         try {
           const raw = localStorage.getItem(SAVE_KEY);
           if (raw) {
             const p = JSON.parse(raw);
-            Object.assign(state, p, { levels: { ...state.levels, ...(p.levels || {}) } });
+            Object.assign(state, p, {
+              levels: { ...state.levels, ...(p.levels || {}) },
+              ownedShops: Array.isArray(p.ownedShops) && p.ownedShops.length ? p.ownedShops : ["cochera"],
+              claimedQuests: Array.isArray(p.claimedQuests) ? p.claimedQuests : []
+            });
           }
         } catch (_) {}
-        const today = new Date().toISOString().slice(0, 10);
-        if (state.lastDay && state.lastDay !== today) state.dayStreak += 1;
-        state.lastDay = today;
       }
-      function save() { state.lastSeen = now(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (_) {} }
+      function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (_) {} }
 
-      let audioCtx;
-      function ensureAudio() {
-        if (!state.sound) return null;
+      let audioCtx, lastSound = 0;
+      function beep(freq = 240, vol = 0.018, dur = 0.06) {
+        if (!state.sound) return;
+        const tNow = now();
+        if (tNow - lastSound < 55 && vol < 0.03) return;
+        lastSound = tNow;
         try {
           audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
           if (audioCtx.state === "suspended") audioCtx.resume();
-          return audioCtx;
-        } catch (_) { return null; }
-      }
-      // Sonido suave y agradable (no cansa al hacer muchos clics)
-      function playHit(isCrit) {
-        const ctxA = ensureAudio(); if (!ctxA) return;
-        const tNow = now();
-        if (tNow - lastSoundAt < 50 && !isCrit) return;
-        lastSoundAt = tNow;
-        const t = ctxA.currentTime;
-        const osc = ctxA.createOscillator();
-        const g = ctxA.createGain();
-        const pitchJitter = 0.94 + Math.random() * 0.12;
-        osc.type = isCrit ? "triangle" : "sine";
-        osc.frequency.setValueAtTime((isCrit ? 420 : 210) * pitchJitter, t);
-        osc.frequency.exponentialRampToValueAtTime(isCrit ? 190 : 95, t + 0.065);
-        const vol = state.ambi ? (isCrit ? 0.026 : 0.015) : (isCrit ? 0.045 : 0.025);
-        g.gain.setValueAtTime(vol, t);
-        g.gain.exponentialRampToValueAtTime(0.0008, t + 0.07);
-        osc.connect(g).connect(ctxA.destination);
-        osc.start(t);
-        osc.stop(t + 0.075);
-      }
-      function playChime(freq = 520, dur = 0.18) {
-        const ctxA = ensureAudio(); if (!ctxA) return;
-        const t = ctxA.currentTime;
-        const osc = ctxA.createOscillator(); const g = ctxA.createGain();
-        osc.type = "sine"; osc.frequency.setValueAtTime(freq, t); osc.frequency.exponentialRampToValueAtTime(freq * 1.25, t + dur);
-        g.gain.setValueAtTime(0.028, t); g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
-        osc.connect(g).connect(ctxA.destination); osc.start(t); osc.stop(t + dur + 0.02);
+          const t = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq * (0.95 + Math.random() * 0.1), t);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.55, t + dur);
+          g.gain.setValueAtTime(vol, t);
+          g.gain.exponentialRampToValueAtTime(0.0008, t + dur + 0.01);
+          osc.connect(g).connect(audioCtx.destination);
+          osc.start(t); osc.stop(t + dur + 0.02);
+        } catch (_) {}
       }
 
-      const isTurbo = () => state.turboUntil > now() && !state.mutDry;
-      const isAdBoost = () => state.adBoostUntil > now();
-      const isFever = () => feverUntil > now();
-      const isCal = () => state.calBoostUntil > now();
-      const comboMult = () => { if (now() - lastTapAt > 1400) combo = 0; return 1 + Math.min(0.75, combo * 0.035); };
+      const isTurbo = () => state.turboUntil > now();
+      const mult = () => (1 + state.stars * 0.25) * (isTurbo() ? 2 : 1);
 
-      function synergyMult() {
-        let s = 1;
-        if (state.levels.wrench >= 5 && state.levels.helper >= 5) s += 0.12;
-        if (state.levels.pneumatic >= 5 && state.levels.compressor >= 5) s += 0.18;
-        if (state.levels.dyno >= 3 && state.levels.bay >= 3) s += 0.25;
-        return s;
+      function tapGain() {
+        let base = 1;
+        for (const u of UPGRADES) base += (state.levels[u.id] || 0) * u.tap;
+        return Math.max(1, Math.round(base * mult()));
       }
-      function masteryMult(lv) { return 1 + (lv >= 10 ? 0.15 : 0) + (lv >= 25 ? 0.25 : 0) + (lv >= 50 ? 0.45 : 0); }
-      function powerScore() {
-        const lvSum = Object.values(state.levels).reduce((a, b) => a + b, 0);
-        const rawTap = 1 + UPGRADE_DEFS.filter(d => d.type === "tap").reduce((a, d) => a + (state.levels[d.id] || 0) * d.power * masteryMult(state.levels[d.id] || 0), 0);
-        const rawDps = UPGRADE_DEFS.filter(d => d.type === "dps").reduce((a, d) => a + (state.levels[d.id] || 0) * d.power * masteryMult(state.levels[d.id] || 0), 0);
-        return Math.round((rawTap * 5 + rawDps * 14 + lvSum * 70) * (1 + state.prestige * 0.22 + state.tokens * 0.1));
+
+      function dpsGain() {
+        let base = 0;
+        for (const shopId of state.ownedShops) {
+          const s = SHOPS.find(x => x.id === shopId);
+          if (s) base += s.dps * (shopId === state.activeShop ? 1.35 : 1);
+        }
+        for (const u of UPGRADES) base += (state.levels[u.id] || 0) * u.dps;
+        return +(base * mult()).toFixed(1);
       }
-      function mult() {
-        const pen = state.penaltyUntil > now() ? 0.8 : 1;
-        const mut = (state.mutSpark ? 1.25 : 1) * (state.mutDry ? 1.45 : 1);
-        return (1 + state.prestige * 0.18 + state.tokens * 0.08) * synergyMult() * mut * pen
-          * (isTurbo() ? 2.0 : 1) * (isAdBoost() ? 3 : 1) * (isFever() ? 1.8 : 1) * (isCal() ? 1.35 : 1);
+
+      function costOf(u) {
+        return Math.round(u.base * Math.pow(u.mult, state.levels[u.id] || 0));
       }
-      function costOf(d) {
-        const lv = state.levels[d.id] || 0;
-        const stageScale = 1 + (state.stage - 1) * 0.12;
-        const disc = state.discountUntil > now() ? 0.75 : 1;
-        return Math.round(d.base * Math.pow(d.mult, lv) * stageScale * disc);
+
+      function earn(amount, isBig = false, clientX, clientY) {
+        const v = Math.max(1, Math.round(amount));
+        state.money += v;
+        const rem = Math.max(0, debtTotal() - state.debtPaid);
+        state.debtPaid += Math.min(rem, Math.round(v * 0.45));
+        spawnBill(`💵 +$${v}`, isBig, clientX, clientY);
       }
-      function tapPower() {
-        let b = 1; // Martillo base = 1 por toque
-        for (const d of UPGRADE_DEFS) if (d.type === "tap") b += (state.levels[d.id] || 0) * d.power * masteryMult(state.levels[d.id] || 0);
-        const r = state.route === "torque" ? 1.25 : state.route === "chaos" ? 1.15 : 1;
-        return Math.max(1, Math.round(b * mult() * comboMult() * r));
-      }
-      function dpsPower() {
-        let b = 0;
-        for (const d of UPGRADE_DEFS) if (d.type === "dps") b += (state.levels[d.id] || 0) * d.power * masteryMult(state.levels[d.id] || 0);
-        const r = state.route === "flow" ? 1.25 : state.route === "chaos" ? 1.15 : 1;
-        return +(b * mult() * r).toFixed(1);
-      }
-      function pendingPrestige() {
-        const goal = 12000 * Math.pow(1.55, state.prestige);
-        return Math.floor(Math.sqrt(Math.max(0, state.totalEarned) / goal));
-      }
-      function addMoney(v) { state.money += v; if (v > 0) state.totalEarned += v; }
 
       const stage = document.getElementById("workshopStage");
       const canvas = document.getElementById("workshopCanvas");
       const ctx = canvas.getContext("2d");
-      const particles = []; const shockwaves = [];
+      const sparks = [];
 
       function resizeCanvas() {
-        const rect = canvas.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, state.juiceHigh ? 2 : 1.25);
-        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const r = canvas.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.floor(r.width));
+        canvas.height = Math.max(1, Math.floor(r.height));
       }
-      function spawnSparks(x, y, count, isCrit, coin = false) {
-        const n = state.juiceHigh ? count : Math.ceil(count * 0.45);
-        for (let i = 0; i < n; i++) {
-          const a = Math.random() * Math.PI * 2, sp = (isCrit ? 3.5 : 2) + Math.random() * 3.8;
-          particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - (coin ? 2.4 : 1.4), life: 1, decay: 0.026 + Math.random() * 0.03, size: coin ? 5.2 : (isCrit ? 4 : 2.5), color: coin ? "#ffd166" : (isCrit ? "#ff4d4d" : "#38bdf8"), coin });
-        }
-      }
-      function spawnShock(x, y, color = "#ffd166") { if (state.juiceHigh) shockwaves.push({ x, y, r: 8, alpha: 0.85, color }); }
-      function spawnFloat(text, isCrit, cx, cy) {
-        const rect = stage.getBoundingClientRect();
+
+      function spawnBill(text, isBig = false, cx, cy) {
+        const r = stage.getBoundingClientRect();
         const el = document.createElement("div");
-        el.className = "floating-gain" + (isCrit ? " is-crit" : "");
+        el.className = "bill-float" + (isBig ? " big" : "");
         el.textContent = text;
-        el.style.left = `${(cx ?? rect.left + rect.width * (0.25 + Math.random() * 0.5)) - rect.left}px`;
-        el.style.top = `${(cy ?? rect.top + rect.height * (0.28 + Math.random() * 0.4)) - rect.top}px`;
-        stage.appendChild(el); setTimeout(() => el.remove(), 750);
-      }
-      function showBanner(msg) {
-        const b = document.getElementById("stageBanner"); b.textContent = msg; b.classList.add("show");
-        clearTimeout(bannerTimer); bannerTimer = setTimeout(() => b.classList.remove("show"), 2000);
+        const x = (cx ?? r.left + r.width * (0.25 + Math.random() * 0.5)) - r.left;
+        const y = (cy ?? r.top + r.height * (0.3 + Math.random() * 0.35)) - r.top;
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        stage.appendChild(el);
+        for (let i = 0; i < (isBig ? 18 : 7); i++) {
+          const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 3.5;
+          sparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.5, life: 1, color: isBig ? "#ffd166" : "#4ade80" });
+        }
+        setTimeout(() => el.remove(), 830);
       }
 
-      function startMinigame(mode, fromAscend = false) {
-        if (mgActive) return;
-        mgActive = mode; pendingAscendFinisher = fromAscend; mgProgress = 0; lastAngle = null;
-        mgDeadline = now() + (mode === "bolt" ? 7000 : 5500);
-        document.getElementById("mgTitle").textContent = mode === "bolt" ? "¡APRIETA EL TORNILLO!" : "¡TAPA LA FUGA!";
-        document.getElementById("mgSub").textContent = mode === "bolt" ? "Mueve el dedo en círculos sobre el botón" : "Toca rápido el botón hasta llegar al 100%";
-        document.getElementById("boltDial").textContent = "0%";
-        document.getElementById("minigameOverlay").classList.remove("hidden");
-      }
-      function finishMinigame(ok) {
-        const wasAscend = pendingAscendFinisher;
-        mgActive = null; pendingAscendFinisher = false;
-        document.getElementById("minigameOverlay").classList.add("hidden");
-        if (ok) {
-          const bonus = Math.max(180, Math.round(dpsPower() * 25 + tapPower() * 12));
-          addMoney(bonus); heat = Math.min(100, heat + 25); state.calBoostUntil = now() + 7000;
-          showBanner(`¡BIEN HECHO! +$${bonus}`); playChime(740, 0.22);
-          if (wasAscend) ascendNow();
-        } else {
-          combo = 0; state.penaltyUntil = now() + 5000; state.discountUntil = now() + 10000;
-          showBanner("¡SE ESCAPÓ! Descuento -25% en tienda"); playChime(220, 0.24);
-        }
-        render(true); save();
-      }
-      const dial = document.getElementById("boltDial");
-      dial.addEventListener("pointermove", (ev) => {
-        if (!mgActive) return;
-        if (mgActive === "leak") { mgProgress = Math.min(100, mgProgress + 7); dial.textContent = `${Math.round(mgProgress)}%`; if (mgProgress >= 100) finishMinigame(true); return; }
-        const r = dial.getBoundingClientRect();
-        const ang = Math.atan2(ev.clientY - (r.top + r.height / 2), ev.clientX - (r.left + r.width / 2));
-        if (lastAngle !== null) {
-          let diff = ang - lastAngle;
-          if (diff > Math.PI) diff -= Math.PI * 2; if (diff < -Math.PI) diff += Math.PI * 2;
-          mgProgress = Math.min(100, mgProgress + Math.abs(diff) * 24);
-          dial.style.transform = `rotate(${mgProgress * 3.6}deg)`; dial.textContent = `${Math.round(mgProgress)}%`;
-          if (mgProgress >= 100) finishMinigame(true);
-        }
-        lastAngle = ang;
-      });
-      dial.addEventListener("pointerdown", () => { if (mgActive === "leak") { mgProgress = Math.min(100, mgProgress + 18); dial.textContent = `${Math.round(mgProgress)}%`; if (mgProgress >= 100) finishMinigame(true); } });
-      document.getElementById("mgAbortBtn").addEventListener("click", () => finishMinigame(false));
-
-      function ascendNow() {
-        if (state.stage >= 4) return;
-        state.stage += 1;
-        const trophy = ["ETAPA 1 · CHATARRA", "ETAPA 2 · TALLER", "ETAPA 3 · GARAGE TUNING", "ETAPA 4 · DYNO LAB"][state.stage - 1];
-        if (!state.trophies.includes(trophy)) state.trophies.push(trophy);
-        state.turboUntil = Math.max(state.turboUntil, now() + 6000);
-        showBanner(`★ ¡SUBISTE A ${trophy}!`); playChime(520, 0.32);
-        spawnShock(canvas.clientWidth * 0.5, canvas.clientHeight * 0.55, "#ff9f1c");
-        spawnSparks(canvas.clientWidth * 0.5, canvas.clientHeight * 0.55, 50, true, true);
-      }
-
-      function tryAscendStage(isFinisher) {
-        if (state.stage >= 4 || mgActive) return;
-        const goal = STAGE_POWER_GOALS[state.stage];
-        const pct = (powerScore() / goal) * 100;
-        if (pct >= 100) {
-          if (isFinisher) ascendNow();
-          else startMinigame("bolt", true);
-        }
-      }
-
-      function handleTap(e) {
-        if (mgActive) return;
-        combo = Math.min(25, combo + 1); lastTapAt = now(); state.taps += 1; state.orderProgress += 1;
-        if (state.orderProgress >= state.orderGoal) {
-          state.ordersDone += 1; state.orderProgress = 0; state.orderGoal = Math.round(state.orderGoal * 1.4);
-          const bonus = Math.max(200, Math.round(dpsPower() * 35 + tapPower() * 14));
-          addMoney(bonus); showBanner(`¡META CUMPLIDA! +$${bonus}`); playChime(720, 0.22);
-        }
-        if (!isFever()) {
-          heat = Math.min(100, heat + (state.route === "chaos" ? 10 : 7));
-          if (heat >= 100) { feverUntil = now() + 9000; heat = 0; showBanner("¡MODO FIEBRE x2!"); playChime(780, 0.26); }
-        }
-        const critChance = (isCal() ? 0.26 : 0.12) * (state.mutSpark ? 1.5 : 1);
-        const isCrit = Math.random() < critChance || isFever();
-        const gain = tapPower() * (isCrit && !isFever() ? 5 : 1);
-        addMoney(gain);
-        const hp = Math.round(gain * 1.8 + dpsPower() * 4);
-        if (hp > state.maxHp) state.maxHp = hp;
-        if (dynoUntil > now()) dynoPeak = Math.max(dynoPeak, hp);
-        tryAscendStage(isCrit || isCal());
-        playHit(isCrit);
-        if (navigator.vibrate && state.sound && isCrit) navigator.vibrate(16);
-        stage.classList.remove("is-hit", "is-shake", "is-shelf-shake"); void stage.offsetWidth;
-        stage.classList.add("is-hit");
-        if (isCrit || combo >= 8) stage.classList.add("is-shake", "is-shelf-shake");
-        setTimeout(() => stage.classList.remove("is-hit", "is-shake", "is-shelf-shake"), 180);
-        const rect = canvas.getBoundingClientRect();
-        const px = e?.clientX ? e.clientX - rect.left : rect.width * 0.5;
-        const py = e?.clientY ? e.clientY - rect.top : rect.height * 0.56;
-        spawnSparks(px, py, isCrit ? 24 : 11, isCrit, isFever());
-        spawnShock(px, py, isFever() ? "#ff4d4d" : "#ffd166");
-        spawnFloat(isCrit && !isFever() ? `+$${gain} x5!` : `+$${gain}`, isCrit, e?.clientX, e?.clientY);
+      stage.addEventListener("pointerdown", (e) => {
+        state.taps += 1;
+        earn(tapGain(), false, e.clientX, e.clientY);
+        beep(260, 0.018, 0.06);
+        stage.classList.remove("is-hit"); void stage.offsetWidth; stage.classList.add("is-hit");
+        setTimeout(() => stage.classList.remove("is-hit"), 140);
         const m = document.getElementById("moneyEl"); m.classList.remove("is-pop"); void m.offsetWidth; m.classList.add("is-pop");
-        render(true); save();
-      }
-      stage.addEventListener("pointerdown", handleTap);
+        render(); save();
+      });
 
-      function openSponsor(mode) {
-        const modal = document.getElementById("sponsorModal");
-        const countEl = document.getElementById("sponsorCount");
-        document.getElementById("sponsorTitle").textContent = mode === "offline" ? "PREMIO DOBLE x2" : "PREMIO x3 (45s)";
-        document.getElementById("sponsorBody").textContent = mode === "offline" ? "Duplicando las monedas de tus ayudantes..." : "Activando x3 monedas por 45 segundos...";
-        modal.classList.remove("hidden");
-        let left = 5; countEl.textContent = `${left}s`;
+      // Máquina 777
+      const slotModal = document.getElementById("slotModal");
+      const SYMBOLS = ["🔧", "⚡", "🚗", "777"];
+      document.getElementById("openSlotBtn").addEventListener("click", () => slotModal.classList.remove("hidden"));
+      document.getElementById("closeSlotBtn").addEventListener("click", () => slotModal.classList.add("hidden"));
+      document.getElementById("spinSlotBtn").addEventListener("click", () => {
+        const btn = document.getElementById("spinSlotBtn");
+        btn.disabled = true;
+        state.spins += 1;
+        let ticks = 0;
         const iv = setInterval(() => {
-          left -= 1; countEl.textContent = `${Math.max(0, left)}s`;
-          if (left <= 0) {
-            clearInterval(iv); modal.classList.add("hidden");
-            if (mode === "offline") { addMoney(offlineReward * 2); offlineReward = 0; showBanner("¡COBRADO x2!"); }
-            else { state.adBoostUntil = now() + 45000; showBanner("¡PREMIO x3 ACTIVO!"); }
-            playChime(680, 0.25); render(true); save();
+          ticks += 1;
+          document.getElementById("reel1").textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+          document.getElementById("reel2").textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+          document.getElementById("reel3").textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+          beep(360 + ticks * 25, 0.02, 0.04);
+          if (ticks >= 12) {
+            clearInterval(iv);
+            const isJackpot = Math.random() < 0.22;
+            const r1 = isJackpot ? "777" : SYMBOLS[Math.floor(Math.random() * 3)];
+            const r2 = isJackpot ? "777" : SYMBOLS[Math.floor(Math.random() * 3)];
+            const r3 = isJackpot ? "777" : SYMBOLS[Math.floor(Math.random() * 3)];
+            document.getElementById("reel1").textContent = r1;
+            document.getElementById("reel2").textContent = r2;
+            document.getElementById("reel3").textContent = r3;
+            const prize = isJackpot
+              ? Math.max(850, Math.round(tapGain() * 28 + dpsGain() * 35))
+              : Math.max(120, Math.round(tapGain() * 7 + dpsGain() * 10));
+            earn(prize, isJackpot);
+            document.getElementById("slotResult").textContent = isJackpot ? `🎉 ¡777 PREMIO MAYOR! +$${prize}` : `✅ ¡Ganaste +$${prize}!`;
+            beep(isJackpot ? 760 : 520, 0.04, 0.22);
+            btn.disabled = false;
+            render(); save();
           }
-        }, 1000);
-        document.getElementById("sponsorCancel").onclick = () => { clearInterval(iv); modal.classList.add("hidden"); };
-      }
+        }, 70);
+      });
 
-      document.getElementById("adBtn").addEventListener("click", () => openSponsor("boost"));
-      document.getElementById("turboBtn").addEventListener("click", () => { if (!state.mutDry) { state.turboUntil = now() + 25000; playChime(500, 0.22); render(true); save(); } });
+      document.getElementById("turboBtn").addEventListener("click", () => {
+        state.turboUntil = now() + 20000;
+        beep(540, 0.03, 0.16);
+        render(); save();
+      });
+
       document.getElementById("boxBtn").addEventListener("click", () => {
-        if (state.boxCooldownUntil > now()) return;
-        const r = Math.max(140, Math.round(dpsPower() * 28 + tapPower() * 12));
-        addMoney(r); state.boxCooldownUntil = now() + 22000; playChime(660, 0.2); spawnFloat(`+$${r}`, true); render(true); save();
-      });
-      document.getElementById("dynoBtn").addEventListener("click", () => { if (dynoUntil <= now()) { dynoUntil = now() + 6000; dynoPeak = 0; showBanner("¡TOCA RÁPIDO POR 6 SEGUNDOS!"); } });
-      document.getElementById("calBtn").addEventListener("click", () => startMinigame(Math.random() < 0.65 ? "bolt" : "leak", false));
-      document.getElementById("purgeBtn").addEventListener("click", () => {
-        if (state.purgeCooldownUntil > now()) return;
-        state.purgeCooldownUntil = now() + 18000; heat = 0; feverUntil = now() + 4500;
-        spawnShock(canvas.clientWidth * 0.5, canvas.clientHeight * 0.55, "#ff4d4d"); playChime(600, 0.22); render(true);
+        if (state.boxUntil > now()) return;
+        state.boxUntil = now() + 18000;
+        const r = Math.max(100, Math.round(tapGain() * 8 + dpsGain() * 12));
+        earn(r, true);
+        beep(640, 0.035, 0.18);
+        render(); save();
       });
 
-      const upgradesPanel = document.getElementById("upgradesPanel");
-      const tuningPanel = document.getElementById("tuningPanel");
-      document.getElementById("tabUpgrades").addEventListener("click", () => { upgradesPanel.classList.remove("hidden"); tuningPanel.classList.add("hidden"); document.getElementById("tabUpgrades").classList.add("active"); document.getElementById("tabTuning").classList.remove("active"); });
-      document.getElementById("tabTuning").addEventListener("click", () => { tuningPanel.classList.remove("hidden"); upgradesPanel.classList.add("hidden"); document.getElementById("tabTuning").classList.add("active"); document.getElementById("tabUpgrades").classList.remove("active"); });
-
-      for (const r of ["torque", "flow", "chaos"]) document.getElementById("route" + r[0].toUpperCase() + r.slice(1)).addEventListener("click", () => { state.route = r; render(true); save(); });
-      document.getElementById("mutSparkBtn").addEventListener("click", () => { state.mutSpark = !state.mutSpark; render(true); save(); });
-      document.getElementById("mutDryBtn").addEventListener("click", () => { state.mutDry = !state.mutDry; render(true); save(); });
-      document.getElementById("doPrestigeBtn").addEventListener("click", () => {
-        const g = pendingPrestige(); if (g <= 0) return;
-        state.prestige += g; state.money = 0; state.totalEarned = 0; state.stage = 1;
-        state.levels = { wrench: 0, helper: 0, pneumatic: 0, compressor: 0, dyno: 0, bay: 0 };
-        state.trophies.push(`Estrella #${state.prestige}`); playChime(580, 0.34); render(true); save();
+      document.getElementById("nextRoundBtn").addEventListener("click", () => {
+        state.round += 1;
+        state.stars += 1;
+        state.money = 0;
+        state.debtPaid = 0;
+        state.activeShop = "cochera";
+        state.ownedShops = ["cochera"];
+        state.levels = { wrench: 0, helper: 0, gun: 0, tank: 0, screen: 0, robot: 0 };
+        state.claimedQuests = [];
+        beep(700, 0.04, 0.28);
+        render(); save();
       });
-      document.getElementById("recycleBtn").addEventListener("click", () => {
-        if (state.prestige <= 0) return;
-        state.prestige -= 1; state.tokens += 1; showBanner("+1 FICHA DORADA"); render(true); save();
-      });
-      document.getElementById("exportBtn").addEventListener("click", () => { document.getElementById("saveIO").value = btoa(JSON.stringify(state)); });
-      document.getElementById("importBtn").addEventListener("click", () => { try { Object.assign(state, JSON.parse(atob(document.getElementById("saveIO").value.trim()))); save(); render(true); } catch (_) {} });
-      document.getElementById("resetBtn").addEventListener("click", () => { if (confirm("¿Empezar de cero?")) { localStorage.removeItem(SAVE_KEY); location.reload(); } });
-      document.getElementById("langBtn").addEventListener("click", () => { state.lang = state.lang === "es" ? "en" : "es"; render(true); save(); });
-      document.getElementById("soundBtn").addEventListener("click", () => { state.sound = !state.sound; render(true); save(); });
-      document.getElementById("audioLayerBtn").addEventListener("click", () => { state.ambi = !state.ambi; render(true); save(); });
-      document.getElementById("juiceBtn").addEventListener("click", () => { state.juiceHigh = !state.juiceHigh; resizeCanvas(); render(true); save(); });
-      document.getElementById("photoBtn").addEventListener("click", () => document.body.classList.toggle("photo-mode"));
 
-      function applyLowPolyPalette(stageNum, hot = false) {
-        const pal = hot ? FEVER_PALETTE : (PALETTES[stageNum] || PALETTES[1]);
-        document.querySelectorAll("#engineBlockLowPoly [data-facet]").forEach((el) => {
-          const key = el.getAttribute("data-facet");
-          if (pal[key]) el.setAttribute("fill", pal[key]);
-        });
+      // Pestañas
+      const panels = {
+        up: document.getElementById("upgradesPanel"),
+        sh: document.getElementById("shopsPanel"),
+        q: document.getElementById("questsPanel")
+      };
+      const tabBtns = {
+        up: document.getElementById("tabUpgrades"),
+        sh: document.getElementById("tabShops"),
+        q: document.getElementById("tabQuests")
+      };
+      function setTab(k) {
+        Object.keys(panels).forEach(id => panels[id].classList.toggle("hidden", id !== k));
+        Object.keys(tabBtns).forEach(id => tabBtns[id].classList.toggle("active", id === k));
       }
+      tabBtns.up.addEventListener("click", () => setTab("up"));
+      tabBtns.sh.addEventListener("click", () => setTab("sh"));
+      tabBtns.q.addEventListener("click", () => setTab("q"));
 
-      function buildUpgrades() {
-        upgradesPanel.innerHTML = UPGRADE_DEFS.map((d) => `
-          <div class="upgrade-item" data-id="${d.id}">
-            <div><div class="upgrade-title" data-title></div><div class="upgrade-sub" data-sub></div></div>
-            <button class="buy-btn" type="button" data-buy="${d.id}"></button>
-          </div>`).join("");
-        upgradesPanel.querySelectorAll("[data-buy]").forEach((btn) => {
+      document.getElementById("soundBtn").addEventListener("click", () => { state.sound = !state.sound; render(); save(); });
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        if (confirm("¿Empezar de cero?")) { localStorage.removeItem(SAVE_KEY); location.reload(); }
+      });
+
+      function renderLists() {
+        panels.up.innerHTML = UPGRADES.map(u => {
+          const lv = state.levels[u.id] || 0;
+          const c = costOf(u);
+          return `
+            <div class="item-card">
+              <div>
+                <div class="item-title">${u.title} (Nv.${lv})</div>
+                <div class="item-sub">${u.sub}</div>
+              </div>
+              <button class="buy-btn" type="button" data-buy="${u.id}" ${state.money < c ? "disabled" : ""}>$${c}</button>
+            </div>`;
+        }).join("");
+        panels.up.querySelectorAll("[data-buy]").forEach(btn => {
           btn.addEventListener("click", () => {
-            const def = UPGRADE_DEFS.find((x) => x.id === btn.dataset.buy);
-            const c = costOf(def); if (state.money < c) return;
-            state.money -= c; state.levels[def.id] += 1; state.buys += 1;
-            const row = upgradesPanel.querySelector(`[data-id="${def.id}"]`);
-            row.classList.add("flash"); setTimeout(() => row.classList.remove("flash"), 240);
-            showBanner(`¡COMPRADO: ${state.lang === "es" ? def.es.toUpperCase() : def.en.toUpperCase()}!`);
-            playChime(460, 0.14); render(true); save();
+            const u = UPGRADES.find(x => x.id === btn.dataset.buy);
+            const c = costOf(u);
+            if (state.money < c) return;
+            state.money -= c;
+            state.levels[u.id] += 1;
+            beep(460, 0.03, 0.14);
+            render(); save();
+          });
+        });
+
+        panels.sh.innerHTML = SHOPS.map(s => {
+          const owned = state.ownedShops.includes(s.id);
+          const active = state.activeShop === s.id;
+          return `
+            <div class="item-card ${active ? "active-shop" : ""}">
+              <div>
+                <div class="item-title">${s.name} · ${s.cars}</div>
+                <div class="item-sub">Suma +$${s.dps}/seg al total${active ? " · Viendo ahora" : ""}</div>
+              </div>
+              ${owned
+                ? `<button class="use-btn" type="button" data-use="${s.id}">${active ? "Activo" : "Entrar"}</button>`
+                : `<button class="buy-btn" type="button" data-shop="${s.id}" ${state.money < s.cost ? "disabled" : ""}>$${s.cost}</button>`
+              }
+            </div>`;
+        }).join("");
+        panels.sh.querySelectorAll("[data-shop]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const s = SHOPS.find(x => x.id === btn.dataset.shop);
+            if (!s || state.money < s.cost) return;
+            state.money -= s.cost;
+            state.ownedShops.push(s.id);
+            state.activeShop = s.id;
+            beep(620, 0.035, 0.2);
+            render(); save();
+          });
+        });
+        panels.sh.querySelectorAll("[data-use]").forEach(btn => {
+          btn.addEventListener("click", () => { state.activeShop = btn.dataset.use; render(); save(); });
+        });
+
+        const totalDebt = debtTotal();
+        const pctDebt = Math.min(100, Math.round((state.debtPaid / totalDebt) * 100));
+        panels.q.innerHTML = QUESTS.map(q => {
+          const claimed = state.claimedQuests.includes(q.id);
+          const val = q.metric === "shopsBought" ? state.ownedShops.length : (q.metric === "debtPaidPct" ? pctDebt : (state[q.metric] || 0));
+          const done = val >= q.target;
+          return `
+            <div class="item-card">
+              <div>
+                <div class="item-title">${q.title}</div>
+                <div class="item-sub">${Math.min(q.target, val)}/${q.target} · Premio: $${q.reward}</div>
+              </div>
+              <button class="use-btn" type="button" data-q="${q.id}" ${claimed || !done ? "disabled" : ""}>${claimed ? "Listo" : (done ? "Cobrar" : "Falta")}</button>
+            </div>`;
+        }).join("");
+        panels.q.querySelectorAll("[data-q]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const q = QUESTS.find(x => x.id === btn.dataset.q);
+            if (!q || state.claimedQuests.includes(q.id)) return;
+            state.claimedQuests.push(q.id);
+            earn(q.reward, true);
+            beep(780, 0.04, 0.22);
+            render(); save();
           });
         });
       }
 
-      function updateGuide() {
-        const bar = document.getElementById("guideBar");
-        const txt = document.getElementById("radioText");
-        const hint = document.getElementById("tapHint");
-        hint.classList.toggle("hidden", state.taps >= 4);
+      function render() {
+        const totalDebt = debtTotal();
+        const remDebt = Math.max(0, totalDebt - state.debtPaid);
+        const pct = Math.min(100, Math.round((state.debtPaid / totalDebt) * 100));
+        const shop = SHOPS.find(x => x.id === state.activeShop) || SHOPS[0];
 
-        let focusId = null;
-        bar.classList.remove("done");
-        if (state.taps < 5) {
-          txt.textContent = "PASO 1: ¡Toca el motor para ganar monedas!";
-        } else if (state.levels.wrench === 0 && state.money < 30) {
-          txt.textContent = "PASO 2: Junta $30 tocando el motor para tu primera Llave";
-        } else if (state.levels.wrench === 0 && state.money >= 30) {
-          txt.textContent = "PASO 2: ¡Compra la LLAVE RÁPIDA abajo para cambiar tu martillo!";
-          focusId = "wrench";
-        } else if (state.levels.helper === 0 && state.money < 50) {
-          txt.textContent = "PASO 3: Junta $50 para contratar un AYUDANTE que trabaje solo";
-        } else if (state.levels.helper === 0 && state.money >= 50) {
-          txt.textContent = "PASO 3: ¡Compra el AYUDANTE abajo y míralo aparecer en el taller!";
-          focusId = "helper";
-        } else if (state.stage === 1) {
-          txt.textContent = "PASO 4: Compra mejoras para llenar la barra de Poder y mejorar el motor";
-        } else {
-          bar.classList.add("done");
-          txt.textContent = "¡Taller activo! Cada compra aparece en el escenario.";
-        }
+        document.getElementById("moneyEl").textContent = `$${Math.floor(state.money).toLocaleString()}`;
+        document.getElementById("tapEl").textContent = `+$${tapGain()} / toque`;
+        document.getElementById("dpsEl").textContent = `+$${dpsGain()} / seg`;
+        document.getElementById("debtLabel").textContent = remDebt > 0 ? `DEUDA POR PAGAR: $${remDebt.toLocaleString()}` : "¡DEUDA PAGADA ($0)!";
+        document.getElementById("debtPct").textContent = `${pct}%`;
+        document.getElementById("debtFill").style.width = `${pct}%`;
+        document.getElementById("roundTag").textContent = `VUELTA ${state.round} · ★${state.stars}`;
+        document.getElementById("winBanner").classList.toggle("hidden", remDebt > 0);
+        document.getElementById("soundBtn").textContent = state.sound ? "🔊 ON" : "🔇 OFF";
 
-        upgradesPanel.querySelectorAll(".upgrade-item").forEach((el) => {
-          el.classList.toggle("guide-focus", el.dataset.id === focusId);
-        });
-      }
+        document.getElementById("wallBg").setAttribute("fill", shop.wall);
+        document.getElementById("stageBadge").textContent = shop.name;
+        document.getElementById("carsBadge").textContent = `🚗 ${shop.cars}`;
+        document.getElementById("extraCars").style.opacity = state.ownedShops.length > 1 ? "1" : "0";
+        document.getElementById("tapHint").classList.toggle("hidden", state.taps >= 4);
 
-      function render(rebuild = false) {
-        if (rebuild || !upgradesPanel.children.length) buildUpgrades();
-        const dps = dpsPower(), pwr = powerScore(), goal = STAGE_POWER_GOALS[state.stage] || STAGE_POWER_GOALS[3];
-        const pct = state.stage >= 4 ? 100 : Math.min(100, Math.round((pwr / goal) * 100));
-        const feverLeft = Math.max(0, Math.ceil((feverUntil - now()) / 1000));
-
-        document.getElementById("moneyEl").textContent = `$${Math.floor(state.money)}`;
-        document.getElementById("dpsEl").textContent = `${dps}/seg solo`;
-        document.getElementById("tapEl").textContent = `+${tapPower()} por toque`;
-        document.getElementById("powerEl").textContent = `Poder ${pwr}/${goal}`;
-        document.getElementById("recordEl").textContent = `Récord ${state.maxHp} HP`;
-        document.getElementById("comboPill").textContent = `Ritmo ${comboMult().toFixed(1)}x`;
-        const fp = document.getElementById("feverPill");
-        fp.textContent = feverLeft > 0 ? `Fiebre x2 (${feverLeft}s)` : `Fiebre ${Math.floor(heat)}%`;
-        fp.classList.toggle("active", feverLeft > 0);
-        document.getElementById("prestigePill").textContent = `Estrellas ${state.prestige}`;
-        document.getElementById("orderPill").textContent = `Meta ${state.orderProgress}/${state.orderGoal}`;
-        document.getElementById("heatFill").style.width = `${feverLeft > 0 ? 100 : heat}%`;
-        document.getElementById("stageGoalPct").textContent = `${pct}%`;
-        document.getElementById("stageGoalFill").style.width = `${pct}%`;
-        document.getElementById("soundBtn").textContent = state.sound ? "AUDIO ON" : "SILENCIO";
-        document.getElementById("audioLayerBtn").textContent = state.ambi ? "SONIDO SUAVE" : "SONIDO NORMAL";
-        document.getElementById("juiceBtn").textContent = state.juiceHigh ? "EFECTOS: ALTO" : "EFECTOS: BAJO";
-        document.getElementById("streakTag").textContent = `DÍA ${state.dayStreak}`;
-        document.getElementById("greaseOverlay").style.opacity = Math.min(0.85, combo * 0.04) * (state.juiceHigh ? 1 : 0.3);
-
-        // Visibilidad real de cada mejora en el taller
-        const hasWrench = (state.levels.wrench || 0) > 0;
+        const hasWrench = state.levels.wrench > 0;
         document.getElementById("toolHammer").style.opacity = hasWrench ? "0" : "1";
         document.getElementById("toolWrench").style.opacity = hasWrench ? "1" : "0";
-        document.getElementById("visHelper").style.opacity = (state.levels.helper || 0) > 0 ? "1" : "0";
-        document.getElementById("visPneumatic").style.opacity = (state.levels.pneumatic || 0) > 0 ? "1" : "0";
-        document.getElementById("visCompressor").style.opacity = (state.levels.compressor || 0) > 0 ? "1" : "0";
-        document.getElementById("visDyno").style.opacity = (state.levels.dyno || 0) > 0 ? "1" : "0";
-        document.getElementById("visBay").style.opacity = (state.levels.bay || 0) > 0 ? "1" : "0";
+        document.getElementById("visHelper").style.opacity = state.levels.helper > 0 ? "1" : "0";
+        document.getElementById("visGun").style.opacity = state.levels.gun > 0 ? "1" : "0";
+        document.getElementById("visTank").style.opacity = state.levels.tank > 0 ? "1" : "0";
+        document.getElementById("visScreen").style.opacity = state.levels.screen > 0 ? "1" : "0";
+        document.getElementById("visRobot").style.opacity = state.levels.robot > 0 ? "1" : "0";
 
-        const adBtn = document.getElementById("adBtn");
-        adBtn.textContent = isAdBoost() ? `Premio (${Math.ceil((state.adBoostUntil - now()) / 1000)}s)` : "Premio x3";
-        adBtn.classList.toggle("hot", pct >= 70 && state.stage < 4 && !isAdBoost());
         const tBtn = document.getElementById("turboBtn");
-        tBtn.textContent = state.mutDry ? "Turbo OFF" : (isTurbo() ? `Turbo (${Math.ceil((state.turboUntil - now()) / 1000)}s)` : "Turbo x2");
-        tBtn.disabled = state.mutDry;
+        tBtn.textContent = isTurbo() ? `⚡ ${Math.ceil((state.turboUntil - now()) / 1000)}s` : "⚡ Turbo x2";
         const bBtn = document.getElementById("boxBtn");
-        bBtn.textContent = state.boxCooldownUntil > now() ? `Caja (${Math.ceil((state.boxCooldownUntil - now()) / 1000)}s)` : "Caja Gratis";
-        bBtn.disabled = state.boxCooldownUntil > now();
-        const pBtn = document.getElementById("purgeBtn");
-        pBtn.textContent = state.purgeCooldownUntil > now() ? `Nitro (${Math.ceil((state.purgeCooldownUntil - now()) / 1000)}s)` : "Nitro";
-        pBtn.disabled = state.purgeCooldownUntil > now();
+        bBtn.textContent = state.boxUntil > now() ? `🎁 ${Math.ceil((state.boxUntil - now()) / 1000)}s` : "🎁 Caja";
+        bBtn.disabled = state.boxUntil > now();
 
-        for (const d of UPGRADE_DEFS) {
-          const row = upgradesPanel.querySelector(`[data-id="${d.id}"]`); if (!row) continue;
-          const lv = state.levels[d.id] || 0, c = costOf(d);
-          const mTag = lv >= 50 ? "MAX" : lv >= 25 ? "PRO" : lv >= 10 ? "NV.10" : "";
-          const gainText = `+${(d.power * masteryMult(lv) * mult()).toFixed(1)} ${d.type === "tap" ? "por toque" : "/seg solo"}`;
-          row.querySelector("[data-title]").innerHTML = `${state.lang === "es" ? d.es : d.en} (${lv})${mTag ? `<span class="badge-m">${mTag}</span>` : ""}`;
-          row.querySelector("[data-sub]").textContent = `${state.lang === "es" ? d.descEs : d.descEn} · ${gainText}`;
-          const buy = row.querySelector("[data-buy]"); buy.textContent = `$${c}`; buy.disabled = state.money < c;
-        }
+        const gText = document.getElementById("guideText");
+        if (state.taps < 5) gText.textContent = "1. ¡Toca el motor para ganar billetes!";
+        else if (state.levels.wrench === 0 && state.money >= 35) gText.textContent = "2. ¡Compra la LLAVE GRANDE en Mejoras!";
+        else if (state.ownedShops.length === 1 && state.money >= 1200) gText.textContent = "3. ¡Abre el TALLER DE BARRIO en Talleres!";
+        else gText.textContent = "4. Suma talleres, gira 777 y paga la deuda.";
 
-        const gain = pendingPrestige();
-        document.getElementById("tuningDesc").textContent = `Estrellas: ${state.prestige} · Fichas Doradas: ${state.tokens}`;
-        const doP = document.getElementById("doPrestigeBtn");
-        doP.textContent = gain > 0 ? `Ganar +${gain} Estrellas` : `Junta $${Math.round(12000 * Math.pow(1.55, state.prestige))}`;
-        doP.disabled = gain <= 0;
-        document.getElementById("recycleBtn").disabled = state.prestige <= 0;
-        document.getElementById("trophyGrid").innerHTML = state.trophies.map((x) => `<span class="trophy">★ ${x}</span>`).join("");
-
-        const s = state.stage;
-        const names = ["ETAPA 1 · CHATARRA", "ETAPA 2 · TALLER", "ETAPA 3 · GARAGE TUNING", "ETAPA 4 · DYNO LAB"];
-        document.getElementById("hudStage").textContent = names[s - 1];
-        document.getElementById("hudRpm").textContent = `${Math.round(1100 + comboMult() * 2500 + dps * 18 + (feverLeft ? 3400 : 0))} RPM`;
-        document.getElementById("hudWeather").textContent = `CLIMA: ${WEATHERS[weatherIdx]}`;
-        document.getElementById("hudDyno").textContent = dynoUntil > now() ? `FUERZA: ${dynoPeak} HP` : `RÉCORD: ${state.maxHp} HP`;
-        document.getElementById("envStage1").style.opacity = s === 1 ? "1" : "0.22";
-        document.getElementById("envStage2").style.opacity = s >= 2 ? "1" : "0";
-        document.getElementById("envStage3").style.opacity = s >= 3 ? "1" : "0";
-        document.getElementById("envStage4").style.opacity = s >= 4 ? "1" : "0";
-        applyLowPolyPalette(s, feverLeft > 0);
-        document.getElementById("rustDetails").style.opacity = s === 1 ? "1" : "0.15";
-        document.getElementById("stage2Parts").style.opacity = s >= 2 ? "1" : "0";
-        document.getElementById("stage3Parts").style.opacity = s >= 3 ? "1" : "0";
-        document.getElementById("stage4Parts").style.opacity = s >= 4 ? "1" : "0";
-        document.getElementById("ledSponsor").style.opacity = adBtn.classList.contains("hot") ? "1" : "0.25";
-        const angle = -45 + Math.min(90, (heat / 100) * 90 + (feverLeft ? 45 : 0));
-        document.getElementById("gaugeNeedle").setAttribute("transform", `rotate(${angle} 48 117)`);
-        stage.classList.toggle("is-turbo", isTurbo() || isAdBoost()); stage.classList.toggle("is-fever", isFever());
-        if (state.prestige > 0) { document.getElementById("tuningBadge").style.opacity = "1"; document.getElementById("tuningBadgeText").textContent = `★ ${state.prestige}`; }
-        updateGuide();
+        renderLists();
       }
 
       function loop() {
-        const rect = canvas.getBoundingClientRect();
-        ctx.clearRect(0, 0, rect.width, rect.height);
-        if (WEATHERS[weatherIdx] === "LLUVIA" || WEATHERS[weatherIdx] === "TORMENTA") {
-          ctx.strokeStyle = "rgba(186,230,253,0.25)"; ctx.lineWidth = 1;
-          for (let i = 0; i < (state.juiceHigh ? 14 : 6); i++) {
-            const rx = Math.random() * rect.width, ry = Math.random() * rect.height;
-            ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 4, ry + 14); ctx.stroke();
-          }
-        }
-        if (WEATHERS[weatherIdx] === "TORMENTA" && boltAlpha <= 0.02 && Math.random() < 0.015) {
-          let x = 90 + Math.random() * 220, y = 0;
-          boltPts = [[x, y]];
-          while (y < 215) { x += (Math.random() - 0.5) * 42; y += 26 + Math.random() * 24; boltPts.push([x, y]); }
-          boltAlpha = 0.95;
-        }
-        if (boltAlpha > 0) {
-          ctx.save(); ctx.globalAlpha = boltAlpha; ctx.strokeStyle = "#e0f2fe"; ctx.lineWidth = 3;
-          ctx.beginPath(); boltPts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
-          ctx.restore(); boltAlpha -= 0.08;
-        }
-        for (let i = shockwaves.length - 1; i >= 0; i--) {
-          const s = shockwaves[i]; s.r += 3.5; s.alpha -= 0.045;
-          if (s.alpha <= 0) { shockwaves.splice(i, 1); continue; }
-          ctx.save(); ctx.globalAlpha = s.alpha; ctx.strokeStyle = s.color; ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
-        }
-        for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i]; p.x += p.vx; p.y += p.vy; if (p.coin) p.vy += 0.14; p.life -= p.decay;
-          if (p.life <= 0) { particles.splice(i, 1); continue; }
-          ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.color;
-          ctx.beginPath();
-          if (p.coin) {
-            const r = p.size;
-            for (let k = 0; k < 6; k++) {
-              const ang = (k * Math.PI) / 3;
-              const px = p.x + Math.cos(ang) * r, py = p.y + Math.sin(ang) * r * 0.72;
-              if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-            }
-            ctx.closePath();
-          } else {
-            const ang = Math.atan2(p.vy, p.vx), len = p.size * 2.2;
-            ctx.moveTo(p.x + Math.cos(ang) * len, p.y + Math.sin(ang) * len);
-            ctx.lineTo(p.x + Math.cos(ang + 2.35) * p.size, p.y + Math.sin(ang + 2.35) * p.size);
-            ctx.lineTo(p.x + Math.cos(ang - 2.35) * p.size, p.y + Math.sin(ang - 2.35) * p.size);
-            ctx.closePath();
-          }
-          ctx.fill(); ctx.restore();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const p = sparks[i];
+          p.x += p.vx; p.y += p.vy; p.life -= 0.035;
+          if (p.life <= 0) { sparks.splice(i, 1); continue; }
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(p.x, p.y, 6, 4);
         }
         requestAnimationFrame(loop);
       }
 
       load();
-      if (state.lastSeen) {
-        const secs = Math.min(14400, Math.max(0, (now() - state.lastSeen) / 1000));
-        const earned = Math.round(dpsPower() * secs * 0.35);
-        if (earned >= 25) {
-          offlineReward = earned;
-          document.getElementById("offlineBody").textContent = `Mientras no estabas juntaron: +$${earned}`;
-          document.getElementById("offlineModal").classList.remove("hidden");
-        }
-      }
-      document.getElementById("offlineClaim").onclick = () => { addMoney(offlineReward); offlineReward = 0; document.getElementById("offlineModal").classList.add("hidden"); render(true); };
-      document.getElementById("offlineAd").onclick = () => { document.getElementById("offlineModal").classList.add("hidden"); openSponsor("offline"); };
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+      render();
+      loop();
 
-      window.addEventListener("resize", resizeCanvas); resizeCanvas(); render(true); loop();
       setInterval(() => {
-        const dps = dpsPower(); if (dps > 0) { addMoney(dps / 10); tryAscendStage(false); }
-        if (mgActive) {
-          const left = Math.max(0, (mgDeadline - now()) / (mgActive === "bolt" ? 7000 : 5500));
-          document.getElementById("mgTimerFill").style.width = `${left * 100}%`;
-          if (left <= 0) finishMinigame(false);
+        const dps = dpsGain();
+        if (dps > 0) {
+          state.money += dps / 10;
+          const rem = Math.max(0, debtTotal() - state.debtPaid);
+          state.debtPaid += Math.min(rem, (dps / 10) * 0.45);
         }
-        if (dynoUntil && now() > dynoUntil) {
-          if (dynoPeak > 0) { const r = Math.round(dynoPeak * 2.5); addMoney(r); showBanner(`¡GANASTE +$${r}!`); }
-          else { state.discountUntil = now() + 10000; showBanner("DESCUENTO -25% EN TIENDA"); }
-          dynoPeak = 0; dynoUntil = 0;
-        }
-        if (!isFever() && now() - lastTapAt > 900) heat = Math.max(0, heat - 1.3);
-        render(false);
+        render();
       }, 100);
-      setInterval(() => { if (!mgActive && Math.random() < 0.25) startMinigame(Math.random() < 0.55 ? "bolt" : "leak", false); }, 28000);
-      setInterval(() => { weatherIdx = (weatherIdx + 1) % WEATHERS.length; render(false); }, 25000);
       setInterval(save, 5000);
     })();
   </script>
