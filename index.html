@@ -2,14 +2,14 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#111318" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0d12" />
   <title>Scrapyard Turbo</title>
   <style>
     :root {
       --bg: #0b0d12;
       --panel: #151923;
-      --panel-2: #1f2634;
+      --panel-2: #1e2533;
       --accent: #ff9f1c;
       --accent-2: #ffd166;
       --green: #2ec4b6;
@@ -30,41 +30,41 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 12px 12px 42px;
+      padding: 10px 10px 44px;
     }
 
     .app {
       width: 100%;
-      max-width: 456px;
+      max-width: 468px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .brand {
       font-weight: 950;
       letter-spacing: 0.06em;
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--accent-2);
     }
 
-    .controls { display: flex; gap: 6px; }
+    .controls { display: flex; gap: 5px; flex-wrap: wrap; }
 
     button {
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: var(--panel-2);
       color: var(--text);
       border-radius: 10px;
-      padding: 7px 11px;
+      padding: 6px 9px;
       font-weight: 800;
-      font-size: 12px;
+      font-size: 11.5px;
       cursor: pointer;
       touch-action: manipulation;
     }
@@ -74,21 +74,34 @@
     .card {
       background: var(--panel);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      padding: 12px 13px;
+      border-radius: 15px;
+      padding: 11px 12px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .stats { text-align: center; position: relative; overflow: hidden; }
+    .grease-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 280ms ease;
+      background:
+        radial-gradient(circle at 6% 10%, rgba(28, 18, 12, 0.65), transparent 28%),
+        radial-gradient(circle at 95% 92%, rgba(22, 16, 12, 0.6), transparent 30%);
+    }
+
+    .stats { text-align: center; }
 
     .money {
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 950;
       color: var(--accent-2);
       line-height: 1.05;
       text-shadow: 0 2px 18px rgba(255, 159, 28, 0.28);
     }
 
-    .money.is-pop { animation: moneyPop 180ms ease-out; }
+    .money.is-pop { animation: moneyPop 170ms ease-out; }
     @keyframes moneyPop {
       0% { transform: scale(1); }
       45% { transform: scale(1.08); color: #fff3b0; }
@@ -96,12 +109,12 @@
     }
 
     .substats {
-      margin-top: 6px;
+      margin-top: 5px;
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12px;
+      gap: 9px;
+      font-size: 11.5px;
       color: var(--muted);
     }
 
@@ -109,50 +122,31 @@
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 8px;
+      gap: 5px;
+      margin-top: 7px;
     }
 
-    .combo-pill, .fever-pill, .prestige-pill {
-      padding: 3px 10px;
+    .pill {
+      padding: 2.5px 8.5px;
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 900;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06);
     }
+    .pill-combo { border-color: rgba(255,159,28,0.5); color: var(--accent-2); background: rgba(255,159,28,0.15); }
+    .pill-fever { border-color: rgba(255,77,77,0.55); color: #ff9e9e; background: rgba(255,77,77,0.18); }
+    .pill-fever.active { background: linear-gradient(90deg,#ff4d4d,#ff9f1c); color: #0c0e13; animation: pulseFast .4s infinite alternate; }
+    .pill-prestige { border-color: rgba(155,93,229,0.55); color: #ebdfff; background: rgba(155,93,229,0.22); }
+    .pill-order { border-color: rgba(56,189,248,0.45); color: #bae6fd; background: rgba(56,189,248,0.14); }
+    .pill-vip { border-color: rgba(46,196,182,0.55); color: #b8fff8; background: rgba(46,196,182,0.16); }
 
-    .combo-pill {
-      background: rgba(255, 159, 28, 0.16);
-      border: 1px solid rgba(255, 159, 28, 0.5);
-      color: var(--accent-2);
-    }
+    @keyframes pulseFast { from { transform: scale(1); } to { transform: scale(1.06); } }
 
-    .fever-pill {
-      background: rgba(255, 77, 77, 0.18);
-      border: 1px solid rgba(255, 77, 77, 0.55);
-      color: #ff9e9e;
-    }
-
-    .fever-pill.active {
-      background: linear-gradient(90deg, #ff4d4d, #ff9f1c);
-      color: #0d0f14;
-      animation: feverPulse 0.45s infinite alternate;
-    }
-
-    @keyframes feverPulse {
-      from { transform: scale(1); }
-      to { transform: scale(1.06); }
-    }
-
-    .prestige-pill {
-      background: rgba(155, 93, 229, 0.22);
-      border: 1px solid rgba(155, 93, 229, 0.5);
-      color: #ebdfff;
-    }
-
-    .heat-wrap { margin-top: 9px; }
-    .heat-bar {
+    .heat-wrap { margin-top: 8px; }
+    .heat-bar, .progress-bar {
       height: 6px;
-      background: #0a0d12;
+      background: #090c11;
       border-radius: 999px;
       overflow: hidden;
     }
@@ -162,20 +156,13 @@
       background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--danger));
       transition: width 90ms linear;
     }
-
-    .progress-wrap { margin-top: 10px; text-align: left; }
+    .progress-wrap { margin-top: 8px; text-align: left; }
     .progress-head {
       display: flex;
       justify-content: space-between;
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--muted);
-      margin-bottom: 4px;
-    }
-    .progress-bar {
-      height: 7px;
-      background: #0a0d12;
-      border-radius: 999px;
-      overflow: hidden;
+      margin-bottom: 3px;
     }
     .progress-fill {
       height: 100%;
@@ -184,29 +171,36 @@
       transition: width 180ms ease;
     }
 
+    .radio-bar {
+      font-size: 11px;
+      color: #cbd5e1;
+      background: rgba(10, 13, 19, 0.72);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .radio-tag { color: var(--green); font-weight: 900; white-space: nowrap; }
+
     .workshop-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 16 / 12.2;
+      aspect-ratio: 16 / 12.6;
       border-radius: 18px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #111520;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62);
+      background: #10141e;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
       user-select: none;
       -webkit-tap-highlight-color: transparent;
       cursor: pointer;
     }
 
     .workshop-svg { width: 100%; height: 100%; display: block; }
-
-    .workshop-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-    }
+    .workshop-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
     .speed-lines {
       position: absolute;
@@ -222,19 +216,12 @@
       mask-image: radial-gradient(circle, transparent 40%, black 88%);
       -webkit-mask-image: radial-gradient(circle, transparent 40%, black 88%);
     }
-
     .workshop-stage.is-fever .speed-lines,
-    .workshop-stage.is-turbo .speed-lines {
-      opacity: 1;
-      animation: speedSpin 1.25s linear infinite;
-    }
-
-    @keyframes speedSpin {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
+    .workshop-stage.is-turbo .speed-lines { opacity: 1; animation: speedSpin 1.15s linear infinite; }
+    @keyframes speedSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
     .workshop-stage.is-shake { animation: stageShake 170ms ease-out; }
+    .workshop-stage.is-shelf-shake .shelf-rattle { animation: shelfRattle 260ms ease-in-out; }
     @keyframes stageShake {
       0% { transform: translate(0, 0); }
       25% { transform: translate(-4px, 2px); }
@@ -242,90 +229,95 @@
       80% { transform: translate(-2px, -1px); }
       100% { transform: translate(0, 0); }
     }
-
-    .engine-hit {
-      transform-origin: 200px 172px;
-      transition: transform 110ms cubic-bezier(0.2, 1.55, 0.35, 1);
+    @keyframes shelfRattle {
+      0%,100% { transform: translateX(0); }
+      25% { transform: translateX(-2px) rotate(-0.8deg); }
+      75% { transform: translateX(2px) rotate(0.8deg); }
     }
-    .workshop-stage.is-hit .engine-hit { transform: scale(0.94, 1.05); }
+
+    .engine-idle { transform-origin: 200px 175px; animation: engineIdle 1.35s ease-in-out infinite; }
+    .workshop-stage.is-turbo .engine-idle,
+    .workshop-stage.is-fever .engine-idle { animation-duration: 0.34s; }
+    @keyframes engineIdle {
+      0%,100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(-1.8px) scaleY(1.016); }
+    }
+
+    .engine-hit { transform-origin: 200px 175px; transition: transform 100ms cubic-bezier(0.2,1.55,0.35,1); }
+    .workshop-stage.is-hit .engine-hit { transform: scale(0.93, 1.06); }
+
+    .tool-strike { opacity: 0; transform-origin: 280px 100px; transition: opacity 90ms ease, transform 110ms ease-out; }
+    .workshop-stage.is-hit .tool-strike { opacity: 1; transform: translate(-38px, 28px) rotate(-28deg); }
 
     .workshop-stage.is-turbo .lamp-cone,
-    .workshop-stage.is-fever .lamp-cone { opacity: 0.82; }
+    .workshop-stage.is-fever .lamp-cone { opacity: 0.85; }
     .workshop-stage.is-turbo .turbo-flame,
     .workshop-stage.is-fever .turbo-flame { opacity: 1; }
 
-    .weld-flash {
-      opacity: 0;
-      transition: opacity 90ms ease;
-    }
+    .weld-flash { opacity: 0; transition: opacity 90ms ease; }
     .workshop-stage.is-hit .weld-flash { opacity: 0.95; }
 
-    .spin-slow {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: spinGear 2.6s linear infinite;
-    }
-    .spin-fast {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: spinGear 0.45s linear infinite;
-    }
+    .spin-slow { transform-box: fill-box; transform-origin: center; animation: spinGear 2.6s linear infinite; }
+    .spin-fast { transform-box: fill-box; transform-origin: center; animation: spinGear 0.4s linear infinite; }
     .workshop-stage.is-turbo .spin-slow,
-    .workshop-stage.is-fever .spin-slow { animation-duration: 0.6s; }
+    .workshop-stage.is-fever .spin-slow { animation-duration: 0.55s; }
+    @keyframes spinGear { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-    @keyframes spinGear {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .workshop-hud-badge, .rpm-hud {
+    .hud-tag {
       position: absolute;
-      top: 10px;
+      top: 9px;
       z-index: 3;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 900;
-      padding: 4px 9px;
+      padding: 3.5px 8.5px;
       border-radius: 999px;
       pointer-events: none;
-      background: rgba(11, 14, 20, 0.86);
+      background: rgba(10, 13, 19, 0.86);
     }
-    .workshop-hud-badge { left: 10px; color: var(--accent-2); border: 1px solid rgba(255, 209, 102, 0.42); }
-    .rpm-hud { right: 10px; color: #d8f3dc; border: 1px solid rgba(46, 196, 182, 0.45); }
+    .hud-stage { left: 9px; color: var(--accent-2); border: 1px solid rgba(255,209,102,0.42); }
+    .hud-rpm { right: 9px; color: #d8f3dc; border: 1px solid rgba(46,196,182,0.45); }
+    .hud-weather { left: 9px; top: 34px; color: #bae6fd; border: 1px solid rgba(56,189,248,0.35); }
+    .hud-dyno { right: 9px; top: 34px; color: #fde68a; border: 1px solid rgba(255,159,28,0.35); }
 
-    .event-drop {
+    .event-drop, .spark-hazard {
       position: absolute;
       z-index: 6;
       border-radius: 999px;
       padding: 6px 11px;
       font-size: 11px;
       font-weight: 950;
-      color: #0e1015;
-      background: linear-gradient(135deg, #ffd166, #ff4d4d);
-      border: 2px solid #fff7d6;
-      box-shadow: 0 6px 18px rgba(255, 77, 77, 0.55);
-      animation: dropBob 0.5s infinite alternate;
       cursor: pointer;
+      animation: dropBob .45s infinite alternate;
     }
-    @keyframes dropBob {
-      from { transform: scale(1); }
-      to { transform: scale(1.1); }
+    .event-drop {
+      color: #0e1015;
+      background: linear-gradient(135deg,#ffd166,#ff4d4d);
+      border: 2px solid #fff7d6;
+      box-shadow: 0 6px 18px rgba(255,77,77,0.55);
     }
+    .spark-hazard {
+      color: #fff;
+      background: radial-gradient(circle,#ff4d4d,#8b0000);
+      border: 2px solid #ffd166;
+      box-shadow: 0 0 18px rgba(255,77,77,0.9);
+    }
+    @keyframes dropBob { from { transform: scale(1); } to { transform: scale(1.12); } }
 
     .stage-banner {
       position: absolute;
-      inset: auto 16px 16px;
+      inset: auto 14px 14px;
       z-index: 7;
       text-align: center;
-      padding: 9px 12px;
+      padding: 8px 11px;
       border-radius: 12px;
-      background: linear-gradient(90deg, rgba(255, 159, 28, 0.96), rgba(255, 77, 77, 0.96));
-      color: #0e1015;
+      background: linear-gradient(90deg, rgba(255,159,28,0.96), rgba(255,77,77,0.96));
+      color: #0c0e13;
       font-weight: 950;
-      font-size: 12.5px;
+      font-size: 12px;
       opacity: 0;
       transform: translateY(10px) scale(0.95);
       pointer-events: none;
-      transition: all 220ms ease;
+      transition: all 210ms ease;
     }
     .stage-banner.show { opacity: 1; transform: translateY(0) scale(1); }
 
@@ -333,61 +325,77 @@
       position: absolute;
       z-index: 5;
       font-weight: 950;
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--accent-2);
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+      text-shadow: 0 2px 10px rgba(0,0,0,0.95);
       pointer-events: none;
       transform: translate(-50%, 0);
-      animation: floatUp 760ms ease-out forwards;
+      animation: floatUp 740ms ease-out forwards;
     }
-    .floating-gain.is-crit { color: #ff6b6b; font-size: 19px; }
+    .floating-gain.is-crit { color: #ff6b6b; font-size: 18.5px; }
     @keyframes floatUp {
       0% { opacity: 1; transform: translate(-50%, 0) scale(0.92); }
-      100% { opacity: 0; transform: translate(-50%, -54px) scale(1.18); }
+      100% { opacity: 0; transform: translate(-50%, -52px) scale(1.16); }
     }
 
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .btn-turbo { background: linear-gradient(135deg, #ff9f1c, #f48c06); color: #14161b; }
-    .btn-box { background: linear-gradient(135deg, #2ec4b6, #1b9aaa); color: #0b1417; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .btn-turbo { background: linear-gradient(135deg,#ff9f1c,#f48c06); color: #14161b; }
+    .btn-box { background: linear-gradient(135deg,#2ec4b6,#1b9aaa); color: #0b1417; }
+    .btn-dyno { background: linear-gradient(135deg,#38bdf8,#0284c7); color: #07131d; }
+    .btn-purge { background: linear-gradient(135deg,#ff4d4d,#c9184a); color: #fff; }
+    .btn-cal { background: linear-gradient(135deg,#ffd166,#e9c46a); color: #14161b; }
     .btn-tab.active { border-color: var(--accent-2); box-shadow: inset 0 0 0 1px var(--accent-2); }
 
-    .upgrade-list { display: flex; flex-direction: column; gap: 7px; }
+    .upgrade-list { display: flex; flex-direction: column; gap: 6px; }
     .upgrade-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       background: var(--panel-2);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 11px;
+      padding: 9px 11px;
       transition: background 180ms ease;
     }
-    .upgrade-item.flash { background: rgba(255, 209, 102, 0.25); }
-    .upgrade-title { font-weight: 850; font-size: 13.5px; }
-    .upgrade-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-    .buy-btn { background: var(--accent); color: #14161b; min-width: 84px; }
+    .upgrade-item.flash { background: rgba(255,209,102,0.25); }
+    .upgrade-title { font-weight: 850; font-size: 13px; }
+    .upgrade-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .buy-btn { background: var(--accent); color: #14161b; min-width: 78px; }
     .buy-btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
-    .danger-btn {
-      background: rgba(255, 77, 77, 0.16);
-      border-color: rgba(255, 77, 77, 0.5);
-      color: #ff9b9b;
-      width: 100%;
-      margin-top: 10px;
-    }
-
-    .ach-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .ach-chip {
+    .route-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    .trophy-grid { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .trophy {
       font-size: 10.5px;
       font-weight: 800;
       padding: 4px 8px;
       border-radius: 8px;
-      background: rgba(46, 196, 182, 0.16);
-      border: 1px solid rgba(46, 196, 182, 0.4);
-      color: #b8fff8;
+      background: rgba(155,93,229,0.18);
+      border: 1px solid rgba(155,93,229,0.45);
+      color: #f3e8ff;
     }
-
+    .io-box {
+      width: 100%;
+      min-height: 62px;
+      margin-top: 8px;
+      background: #0c0f16;
+      color: #cbd5e1;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 11px;
+      font-family: monospace;
+    }
+    .danger-btn {
+      background: rgba(255,77,77,0.16);
+      border-color: rgba(255,77,77,0.5);
+      color: #ff9b9b;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .photo-mode .app > :not(#workshopStage) { display: none !important; }
     .hidden { display: none; }
   </style>
 </head>
@@ -396,40 +404,49 @@
     <header class="topbar">
       <div class="brand">SCRAPYARD TURBO</div>
       <div class="controls">
+        <button id="juiceBtn" type="button">JUICE: ALTO</button>
+        <button id="photoBtn" type="button">FOTO</button>
         <button id="langBtn" type="button">ES / EN</button>
         <button id="soundBtn" type="button">ON</button>
       </div>
     </header>
 
     <section class="card stats">
+      <div id="greaseOverlay" class="grease-overlay"></div>
       <div id="moneyEl" class="money">$0</div>
       <div class="substats">
         <span id="dpsEl">0/s</span>
         <span id="tapEl">+1/ toque</span>
         <span id="critEl">12% x5</span>
+        <span id="recordEl">MAX 0 HP</span>
       </div>
       <div class="pills-row">
-        <span id="comboPill" class="combo-pill">RPM 1.0x</span>
-        <span id="feverPill" class="fever-pill">FIEBRE 0%</span>
-        <span id="prestigePill" class="prestige-pill">0 (+0%)</span>
+        <span id="comboPill" class="pill pill-combo">RPM 1.0x</span>
+        <span id="feverPill" class="pill pill-fever">FIEBRE 0%</span>
+        <span id="prestigePill" class="pill pill-prestige">0 (+0%)</span>
+        <span id="orderPill" class="pill pill-order">ORDEN 0/80</span>
+        <span id="vipPill" class="pill pill-vip">VIP: TURBO</span>
       </div>
-      <div class="heat-wrap">
-        <div class="heat-bar"><div id="heatFill" class="heat-fill"></div></div>
-      </div>
+      <div class="heat-wrap"><div class="heat-bar"><div id="heatFill" class="heat-fill"></div></div></div>
       <div class="progress-wrap">
         <div class="progress-head">
-          <span id="tuningLabel">Meta de Tuning</span>
-          <span id="tuningPct">0%</span>
+          <span id="stageGoalLabel">Ascenso</span>
+          <span id="stageGoalPct">0%</span>
         </div>
-        <div class="progress-bar">
-          <div id="tuningFill" class="progress-fill"></div>
-        </div>
+        <div class="progress-bar"><div id="stageGoalFill" class="progress-fill"></div></div>
       </div>
     </section>
 
+    <div class="radio-bar">
+      <span id="radioText">Taller listo. Aprieta pernos y caza chispas.</span>
+      <span id="streakTag" class="radio-tag">DÍA 1</span>
+    </div>
+
     <div id="workshopStage" class="workshop-stage" role="button" tabindex="0" aria-label="Reparar motor">
-      <div id="stageBadge" class="workshop-hud-badge">ETAPA 1 · CHATARRA</div>
-      <div id="rpmHud" class="rpm-hud">1,200 RPM</div>
+      <div id="hudStage" class="hud-tag hud-stage">ETAPA 1 · CHATARRA</div>
+      <div id="hudRpm" class="hud-tag hud-rpm">1,200 RPM</div>
+      <div id="hudWeather" class="hud-tag hud-weather">CLIMA: SECO</div>
+      <div id="hudDyno" class="hud-tag hud-dyno">DYNO: 0 HP</div>
       <div class="speed-lines"></div>
       <div id="stageBanner" class="stage-banner">¡PIEZA INSTALADA!</div>
 
@@ -441,7 +458,7 @@
           </radialGradient>
           <linearGradient id="rustGrad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#c46d3b" />
-            <stop offset="50%" stop-color="#7c4121" />
+            <stop offset="55%" stop-color="#7c4121" />
             <stop offset="100%" stop-color="#3b1d0e" />
           </linearGradient>
           <linearGradient id="blockClean" x1="0" y1="0" x2="0" y2="1">
@@ -470,130 +487,88 @@
           </linearGradient>
         </defs>
 
-        
-        <rect width="400" height="305" fill="#121722" />
-        <g opacity="0.14" stroke="#94a3b8" stroke-width="1">
-          <path d="M0 44H400M0 88H400M0 132H400M0 176H400M0 220H400M50 0V228M100 0V228M150 0V228M200 0V228M250 0V228M300 0V228M350 0V228" />
+        <rect id="bgWall" width="400" height="305" fill="#121722" />
+
+        <g class="shelf-rattle">
+          <g id="envStage1">
+            <g opacity="0.14" stroke="#94a3b8" stroke-width="1">
+              <path d="M0 44H400M0 88H400M0 132H400M0 176H400M0 220H400M50 0V228M100 0V228M150 0V228M200 0V228M250 0V228M300 0V228M350 0V228" />
+            </g>
+            <circle cx="52" cy="196" r="22" fill="#1c222d" stroke="#334155" stroke-width="6" />
+            <circle cx="348" cy="198" r="20" fill="#1c222d" stroke="#334155" stroke-width="5" />
+          </g>
+          <g id="envStage2" opacity="0">
+            <path d="M16 70 H114 V78 H16 Z" fill="#2c3545" />
+            <path d="M26 40 H44 V70 H26 Z" fill="#ff9f1c" stroke="#0d1016" stroke-width="1.5" />
+            <path d="M50 46 H66 V70 H50 Z" fill="#2ec4b6" stroke="#0d1016" stroke-width="1.5" />
+            <path d="M286 70 H384 V78 H286 Z" fill="#2c3545" />
+          </g>
+          <g id="envStage3" opacity="0">
+            <rect x="20" y="34" width="84" height="54" rx="6" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.8" />
+            <rect x="296" y="34" width="84" height="54" rx="6" fill="#312e81" stroke="#c084fc" stroke-width="1.8" />
+          </g>
+          <g id="envStage4" opacity="0">
+            <rect x="0" y="0" width="400" height="226" fill="#09101d" opacity="0.55" />
+            <path d="M24 46 H120 M280 46 H376" stroke="#2ec4b6" stroke-width="3" />
+          </g>
         </g>
 
         
-        <path d="M16 70 H114 V78 H16 Z" fill="#2c3545" />
-        <path d="M26 40 H44 V70 H26 Z" fill="#ff9f1c" stroke="#0d1016" stroke-width="1.5" />
-        <rect x="29" y="50" width="12" height="8" rx="1.5" fill="#141820" />
-        <path d="M50 46 H66 V70 H50 Z" fill="#2ec4b6" stroke="#0d1016" stroke-width="1.5" />
-        <path d="M72 52 H86 V70 H72 Z" fill="#ef4444" stroke="#0d1016" stroke-width="1.5" />
-        <path d="M92 48 H108 V70 H92 Z" fill="#eab308" stroke="#0d1016" stroke-width="1.5" />
+        <circle cx="48" cy="118" r="14" fill="#0f172a" stroke="#64748b" stroke-width="2" />
+        <line id="gaugeNeedle" x1="48" y1="118" x2="58" y2="110" stroke="#ff4d4d" stroke-width="2.2" />
+        <circle cx="352" cy="118" r="14" fill="#0f172a" stroke="#64748b" stroke-width="2" />
+        <circle id="ledFever" cx="346" cy="118" r="4" fill="#2ec4b6" />
+        <circle id="ledTuning" cx="358" cy="118" r="4" fill="#9b5de5" opacity="0.35" />
 
-        <path d="M286 70 H384 V78 H286 Z" fill="#2c3545" />
-        <path d="M294 42 H318 V70 H294 Z" fill="#9b5de5" stroke="#0d1016" stroke-width="1.5" />
-        <path d="M324 46 H356 V70 H324 Z" fill="#475569" stroke="#0d1016" stroke-width="1.5" />
-        <circle cx="370" cy="59" r="9" fill="#334155" stroke="#94a3b8" stroke-width="1.5" />
-
-        
         <line x1="200" y1="0" x2="200" y2="20" stroke="#64748b" stroke-width="3" />
         <path d="M168 35 Q200 14 232 35 Z" fill="#ffd166" stroke="#0d1016" stroke-width="1.5" />
         <polygon class="lamp-cone" points="172,35 228,35 344,225 56,225" fill="#ffd166" opacity="0.16" />
         <rect width="400" height="305" fill="url(#lampGlow)" />
 
-        
         <rect x="12" y="226" width="376" height="68" rx="9" fill="url(#benchGrad)" stroke="#475569" stroke-width="1.5" />
         <rect x="22" y="218" width="356" height="10" rx="3" fill="#475569" />
-        <ellipse cx="200" cy="228" rx="115" ry="6" fill="#07090e" opacity="0.8" />
 
-        
-        <g id="engineGroup" class="engine-hit">
-          
-          <g class="turbo-flame" opacity="0">
-            <path d="M332 184 Q374 172 396 186 Q368 199 336 194 Z" fill="#ff9f1c" />
-            <path d="M336 186 Q364 180 378 187 Q360 193 338 191 Z" fill="#38bdf8" />
-          </g>
-
-          
-          <path d="M132 198 H268 L258 220 H142 Z" fill="#0f172a" stroke="#334155" stroke-width="2" />
-          <path d="M156 206 H244 M164 213 H236" stroke="#475569" stroke-width="2" />
-
-          
-          <rect id="engineBlock" x="140" y="122" width="120" height="78" rx="14" fill="url(#rustGrad)" stroke="#0b0e14" stroke-width="3.4" />
-          
-          <path d="M148 134 H252 V142 H148 Z" fill="#ffffff" opacity="0.12" />
-          <path d="M152 156 H248 M152 172 H248" stroke="#0b0e14" stroke-width="2" opacity="0.45" />
-
-          
-          <g id="rustDetails">
-            <path d="M150 132 Q168 126 176 146 Q162 162 146 154 Z" fill="#3b1d0f" opacity="0.65" />
-            <path d="M214 164 Q238 156 250 180 Q232 194 212 184 Z" fill="#2c1409" opacity="0.65" />
-            <path d="M174 176 L202 192 M224 128 L248 146" stroke="#1d0d06" stroke-width="2.6" stroke-linecap="round" />
-            <path d="M245 196 Q252 212 246 226" fill="none" stroke="#854d27" stroke-width="3.2" opacity="0.78" />
-            
-            <circle cx="154" cy="186" r="3" fill="#94a3b8" />
-            <circle cx="236" cy="134" r="3" fill="#94a3b8" />
-          </g>
-
-          
-          <g id="gearMain" class="spin-slow">
-            <circle cx="160" cy="172" r="18" fill="#1e293b" stroke="#cbd5e1" stroke-width="2.8" stroke-dasharray="5 3.5" />
-            <circle cx="160" cy="172" r="10" fill="#0f172a" stroke="#ffd166" stroke-width="1.8" />
-            <path d="M160 156 V188 M144 172 H176" stroke="#94a3b8" stroke-width="2.2" />
-          </g>
-
-          
-          <g id="stage2Parts" opacity="0">
-            <path d="M144 102 H256 L252 126 H148 Z" fill="url(#blockClean)" stroke="#0b0e14" stroke-width="2.8" />
-            <path d="M160 104 V124 M180 104 V124 M200 104 V124 M220 104 V124 M240 104 V124" stroke="#cbd5e1" stroke-width="2.2" />
-            
-            <circle cx="154" cy="110" r="2.6" fill="#ffd166" />
-            <circle cx="200" cy="110" r="2.6" fill="#ffd166" />
-            <circle cx="246" cy="110" r="2.6" fill="#ffd166" />
-            
-            <path d="M166 102 Q166 78 188 78 M194 102 Q194 74 214 74 M224 102 Q224 78 242 78 M246 102 Q246 84 260 84" fill="none" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" />
-            <rect x="184" y="72" width="12" height="10" rx="2" fill="#f8fafc" stroke="#0b0e14" stroke-width="1.4" />
-            <rect x="210" y="68" width="12" height="10" rx="2" fill="#f8fafc" stroke="#0b0e14" stroke-width="1.4" />
-            <rect x="238" y="72" width="12" height="10" rx="2" fill="#f8fafc" stroke="#0b0e14" stroke-width="1.4" />
-          </g>
-
-          
-          <g id="stage3Parts" opacity="0">
-            
-            <rect x="156" y="136" width="88" height="44" rx="9" fill="#0f172a" stroke="#38bdf8" stroke-width="2.4" />
-            <path d="M164 146 H236 M164 158 H236 M164 170 H236" stroke="#0284c7" stroke-width="2" opacity="0.7" />
-            
-            <path d="M258 138 C298 138 300 184 336 184" fill="none" stroke="url(#chromeGrad)" stroke-width="11" stroke-linecap="round" />
-            <path d="M258 154 C290 154 292 190 336 190" fill="none" stroke="#64748b" stroke-width="8" stroke-linecap="round" />
-            <path d="M258 170 C282 170 284 196 336 196" fill="none" stroke="#475569" stroke-width="6" stroke-linecap="round" />
-            
-            <path d="M140 156 H106 V202" fill="none" stroke="#2ec4b6" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
-            <rect x="100" y="168" width="12" height="6" rx="1.5" fill="#ffd166" />
-          </g>
-
-          
-          <g id="stage4Parts" opacity="0">
-            
-            <rect x="150" y="194" width="100" height="20" rx="5" fill="#0b1324" stroke="#38bdf8" stroke-width="2.2" />
-            <path d="M162 194 V214 M174 194 V214 M186 194 V214 M198 194 V214 M210 194 V214 M222 194 V214 M234 194 V214" stroke="#94a3b8" stroke-width="1.6" />
-            
-            <circle cx="110" cy="158" r="27" fill="url(#turboGold)" stroke="#0b0e14" stroke-width="3.2" />
-            <circle cx="110" cy="158" r="19" fill="#1e293b" stroke="#fde047" stroke-width="1.5" />
-            <g class="spin-fast">
-              <circle cx="110" cy="158" r="13" fill="#0f172a" stroke="#fef08a" stroke-width="2.4" stroke-dasharray="4.5 3" />
-              <circle cx="110" cy="158" r="4" fill="#ff9f1c" />
+        <g class="engine-idle">
+          <g id="engineGroup" class="engine-hit">
+            <g class="turbo-flame" opacity="0">
+              <path d="M332 184 Q374 172 396 186 Q368 199 336 194 Z" fill="#ff9f1c" />
+              <path d="M336 186 Q364 180 378 187 Q360 193 338 191 Z" fill="#38bdf8" />
             </g>
-            
-            <circle cx="290" cy="158" r="27" fill="url(#turboGold)" stroke="#0b0e14" stroke-width="3.2" />
-            <circle cx="290" cy="158" r="19" fill="#1e293b" stroke="#fde047" stroke-width="1.5" />
-            <g class="spin-fast">
-              <circle cx="290" cy="158" r="13" fill="#0f172a" stroke="#fef08a" stroke-width="2.4" stroke-dasharray="4.5 3" />
-              <circle cx="290" cy="158" r="4" fill="#ff9f1c" />
+            <path d="M132 198 H268 L258 220 H142 Z" fill="#0f172a" stroke="#334155" stroke-width="2" />
+            <rect id="engineBlock" x="140" y="122" width="120" height="78" rx="14" fill="url(#rustGrad)" stroke="#0b0e14" stroke-width="3.4" />
+            <g id="rustDetails">
+              <path d="M150 132 Q168 126 176 146 Q162 162 146 154 Z" fill="#3b1d0f" opacity="0.65" />
+              <path d="M214 164 Q238 156 250 180 Q232 194 212 184 Z" fill="#2c1409" opacity="0.65" />
             </g>
-          </g>
-
-          
-          <g class="weld-flash">
-            <circle cx="200" cy="158" r="34" fill="#fff7d6" opacity="0.22" />
-            <path d="M168 158 L232 158 M200 126 L200 190" stroke="#ffffff" stroke-width="2.2" />
+            <g id="gearMain" class="spin-slow">
+              <circle cx="160" cy="172" r="18" fill="#1e293b" stroke="#cbd5e1" stroke-width="2.8" stroke-dasharray="5 3.5" />
+              <circle cx="160" cy="172" r="6" fill="#ffd166" />
+            </g>
+            <g id="stage2Parts" opacity="0">
+              <path d="M144 102 H256 L252 126 H148 Z" fill="url(#blockClean)" stroke="#0b0e14" stroke-width="2.8" />
+              <path d="M166 102 Q166 78 188 78 M194 102 Q194 74 214 74 M224 102 Q224 78 242 78" fill="none" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" />
+            </g>
+            <g id="stage3Parts" opacity="0">
+              <rect x="156" y="136" width="88" height="44" rx="9" fill="#0f172a" stroke="#38bdf8" stroke-width="2.4" />
+              <path d="M258 138 C298 138 300 184 336 184" fill="none" stroke="url(#chromeGrad)" stroke-width="11" stroke-linecap="round" />
+            </g>
+            <g id="stage4Parts" opacity="0">
+              <rect x="150" y="194" width="100" height="20" rx="5" fill="#0b1324" stroke="#38bdf8" stroke-width="2.2" />
+              <circle cx="110" cy="158" r="27" fill="url(#turboGold)" stroke="#0b0e14" stroke-width="3.2" />
+              <g class="spin-fast"><circle cx="110" cy="158" r="13" fill="#0f172a" stroke="#fef08a" stroke-width="2.4" stroke-dasharray="4.5 3" /></g>
+              <circle cx="290" cy="158" r="27" fill="url(#turboGold)" stroke="#0b0e14" stroke-width="3.2" />
+              <g class="spin-fast"><circle cx="290" cy="158" r="13" fill="#0f172a" stroke="#fef08a" stroke-width="2.4" stroke-dasharray="4.5 3" /></g>
+            </g>
+            <g class="tool-strike">
+              <rect x="272" y="86" width="54" height="10" rx="3" fill="#94a3b8" stroke="#0b0e14" stroke-width="1.6" />
+              <rect x="262" y="78" width="22" height="26" rx="4" fill="#ff9f1c" stroke="#0b0e14" stroke-width="1.6" />
+            </g>
+            <g class="weld-flash">
+              <circle cx="200" cy="158" r="34" fill="#fff7d6" opacity="0.22" />
+            </g>
           </g>
         </g>
 
-        
         <g id="tuningBadge" opacity="0" transform="translate(306, 192)">
           <rect x="0" y="0" width="76" height="24" rx="7" fill="#2a1f3d" stroke="#b57edc" stroke-width="1.6" />
           <text id="tuningBadgeText" x="38" y="16" text-anchor="middle" fill="#f3e8ff" font-size="10.5" font-weight="800">T-LVL 0</text>
@@ -603,83 +578,102 @@
       <canvas id="workshopCanvas" class="workshop-canvas"></canvas>
     </div>
 
+    <div class="grid-3">
+      <button id="turboBtn" class="btn-turbo" type="button">Turbo x3</button>
+      <button id="boxBtn" class="btn-box" type="button">Caja</button>
+      <button id="dynoBtn" class="btn-dyno" type="button">Pull Dyno</button>
+      <button id="calBtn" class="btn-cal" type="button">Calibrar</button>
+      <button id="purgeBtn" class="btn-purge" type="button">Purga Nitro</button>
+      <button id="sprintBtn" type="button">60s Sprint</button>
+    </div>
+
     <div class="grid-2">
-      <button id="turboBtn" class="btn-turbo" type="button">Turbo x3 (30s)</button>
-      <button id="boxBtn" class="btn-box" type="button">Caja Sorpresa</button>
       <button id="tabUpgrades" class="btn-tab active" type="button">Mejoras</button>
-      <button id="tabPrestige" class="btn-tab" type="button">Tuning / Prestigio</button>
+      <button id="tabTuning" class="btn-tab" type="button">Tuning / Vitrina</button>
     </div>
 
     <section id="upgradesPanel" class="card upgrade-list"></section>
 
-    <section id="prestigePanel" class="card hidden">
-      <div id="prestigeDesc" class="upgrade-sub"></div>
-      <div style="margin-top: 10px;">
+    <section id="tuningPanel" class="card hidden">
+      <div id="tuningDesc" class="upgrade-sub"></div>
+      <div class="route-row">
+        <button id="routeTorque" type="button">Ruta Torque</button>
+        <button id="routeFlow" type="button">Ruta Flujo</button>
+        <button id="routeChaos" type="button">Ruta Caos</button>
+      </div>
+      <div style="margin-top: 8px;">
         <button id="doPrestigeBtn" class="buy-btn" style="width: 100%;" type="button"></button>
       </div>
-      <div id="achList" class="ach-list"></div>
-      <button id="resetBtn" class="danger-btn" type="button"></button>
+      <div id="trophyGrid" class="trophy-grid"></div>
+      <textarea id="saveIO" class="io-box" placeholder="Exportar / importar guardado JSON"></textarea>
+      <div class="grid-2" style="margin-top: 6px;">
+        <button id="exportBtn" type="button">Exportar</button>
+        <button id="importBtn" type="button">Importar</button>
+      </div>
+      <button id="resetBtn" class="danger-btn" type="button">Reiniciar partida</button>
     </section>
   </main>
 
   <script>
     (() => {
       const SAVE_KEY = "scrapyard_turbo_save_v1";
-      const TUNING_GOAL = 2500;
-
+      const STAGE_COSTS = [0, 900, 5200, 22000];
       const UPGRADE_DEFS = [
-        { id: "wrench", type: "tap", base: 25, mult: 1.42, power: 1, es: "Llave de Impacto", en: "Impact Wrench" },
-        { id: "helper", type: "dps", base: 40, mult: 1.40, power: 1.4, es: "Chalán del Taller", en: "Shop Helper" },
-        { id: "pneumatic", type: "tap", base: 260, mult: 1.48, power: 7, es: "Pistola Neumática", en: "Air Ratchet" },
-        { id: "compressor", type: "dps", base: 420, mult: 1.46, power: 12, es: "Compresor Industrial", en: "Air Compressor" },
-        { id: "dyno", type: "tap", base: 2200, mult: 1.54, power: 48, es: "Mapa de ECU / Dyno", en: "ECU Dyno Tune" },
-        { id: "bay", type: "dps", base: 3800, mult: 1.52, power: 85, es: "Bahía Robotizada", en: "Auto Bay" }
-      ];
-
-      const ACHIEVEMENTS = [
-        { id: "t100", need: () => state.taps >= 100, es: "100 Golpes", en: "100 Taps" },
-        { id: "b10", need: () => state.buys >= 10, es: "10 Mejoras", en: "10 Upgrades" },
-        { id: "e5", need: () => state.events >= 5, es: "5 Piezas Cazadas", en: "5 Drops Caught" },
-        { id: "m5k", need: () => state.money >= 5000, es: "$5k Taller", en: "$5k Shop" }
+        { id: "wrench", type: "tap", base: 30, mult: 1.48, power: 1, es: "Llave de Impacto", en: "Impact Wrench" },
+        { id: "helper", type: "dps", base: 50, mult: 1.46, power: 1.3, es: "Chalán del Taller", en: "Shop Helper" },
+        { id: "pneumatic", type: "tap", base: 380, mult: 1.54, power: 6, es: "Pistola Neumática", en: "Air Ratchet" },
+        { id: "compressor", type: "dps", base: 620, mult: 1.52, power: 10, es: "Compresor Industrial", en: "Air Compressor" },
+        { id: "dyno", type: "tap", base: 3400, mult: 1.60, power: 36, es: "Mapa de ECU / Dyno", en: "ECU Dyno Tune" },
+        { id: "bay", type: "dps", base: 5800, mult: 1.58, power: 68, es: "Bahía Robotizada", en: "Auto Bay" }
       ];
 
       const state = {
         money: 0,
+        stage: 1,
         taps: 0,
         buys: 0,
         events: 0,
+        maxHp: 0,
+        route: "torque",
+        dayStreak: 1,
+        lastDay: "",
+        orderGoal: 80,
+        orderProgress: 0,
+        ordersDone: 0,
         levels: { wrench: 1, helper: 0, pneumatic: 0, compressor: 0, dyno: 0, bay: 0 },
         prestige: 0,
+        trophies: [],
         turboUntil: 0,
         boxCooldownUntil: 0,
+        purgeCooldownUntil: 0,
+        calBoostUntil: 0,
+        discountUntil: 0,
         lang: "es",
-        sound: true
+        sound: true,
+        juiceHigh: true
       };
+
+      const WEATHERS = ["SECO", "LLUVIA", "TORMENTA", "DYNO HUMO"];
+      let weatherIdx = 0;
+      let dynoUntil = 0;
+      let dynoPeak = 0;
+      let sprintUntil = 0;
+      let sprintHp = 0;
+      let feverUntil = 0;
+      let heat = 0;
+      let combo = 0;
+      let lastTapAt = 0;
+      let bannerTimer = null;
+      const now = () => Date.now();
 
       const i18n = {
         es: {
-          tap: "toque", tuning: "Meta de Tuning", turbo: "Turbo x3 (30s)",
-          turboActive: (s) => `Turbo x3 (${s}s)`, box: "Caja Sorpresa",
-          upgrades: "Mejoras", prestigeTab: "Tuning / Prestigio",
-          prestigeDesc: (g, n) => `Reinicia dinero y mejoras por +${g} sello(s) (total: ${n}, +${n * 18}%).`,
-          prestigeBtn: (g) => (g > 0 ? `Aplicar Tuning (+${g})` : "Aún no alcanzas la meta"),
-          resetBtn: "Reiniciar partida", resetConfirm: "¿Borrar partida guardada?",
-          installed: (n) => `¡PIEZA INSTALADA: ${n}!`,
-          feverBanner: "¡MODO FIEBRE x2 ACTIVO!",
-          dropLabel: "⚡ PIEZA",
-          stages: ["ETAPA 1 · CHATARRA", "ETAPA 2 · ARMADO", "ETAPA 3 · CALLEJERO", "ETAPA 4 · BITURBO"]
+          tap: "toque", stages: ["ETAPA 1 · CHATARRA", "ETAPA 2 · TALLER", "ETAPA 3 · GARAGE TUNING", "ETAPA 4 · DYNO LAB"],
+          radio: ["Aprieta pernos y caza chispas.", "El último 5% exige un remate crítico o calibrado.", "Si falla el Pull, te cae descuento de resaca.", "La vitrina guarda tus sellos de Tuning."]
         },
         en: {
-          tap: "tap", tuning: "Tuning Goal", turbo: "Turbo x3 (30s)",
-          turboActive: (s) => `Turbo x3 (${s}s)`, box: "Mystery Box",
-          upgrades: "Upgrades", prestigeTab: "Tuning / Prestige",
-          prestigeDesc: (g, n) => `Reset money & upgrades for +${g} seal(s) (total: ${n}, +${n * 18}%).`,
-          prestigeBtn: (g) => (g > 0 ? `Apply Tuning (+${g})` : "Goal not reached yet"),
-          resetBtn: "Reset save", resetConfirm: "Wipe saved progress?",
-          installed: (n) => `PART INSTALLED: ${n}!`,
-          feverBanner: "FEVER MODE x2 ACTIVE!",
-          dropLabel: "⚡ PART",
-          stages: ["STAGE 1 · SCRAP", "STAGE 2 · BUILT", "STAGE 3 · STREET", "STAGE 4 · TWIN-TURBO"]
+          tap: "tap", stages: ["STAGE 1 · SCRAP", "STAGE 2 · SHOP", "STAGE 3 · TUNING GARAGE", "STAGE 4 · DYNO LAB"],
+          radio: ["Torque bolts and catch sparks.", "Final 5% needs a crit or calibrated hit.", "Missed pulls trigger a recovery discount.", "Display case keeps your Tuning seals."]
         }
       };
 
@@ -690,6 +684,9 @@
           const p = JSON.parse(raw);
           Object.assign(state, p, { levels: { ...state.levels, ...(p.levels || {}) } });
         } catch (_) {}
+        const today = new Date().toISOString().slice(0, 10);
+        if (state.lastDay && state.lastDay !== today) state.dayStreak += 1;
+        state.lastDay = today;
       }
       function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (_) {} }
 
@@ -702,481 +699,330 @@
           return audioCtx;
         } catch (_) { return null; }
       }
-
-      function playMetalHit(isCrit, comboCount) {
-        const ctxA = ensureAudio();
-        if (!ctxA) return;
+      function playHit(isCrit, c) {
+        const ctxA = ensureAudio(); if (!ctxA) return;
         const t = ctxA.currentTime;
-
-        const osc = ctxA.createOscillator();
-        const gain = ctxA.createGain();
+        const osc = ctxA.createOscillator(); const g = ctxA.createGain();
         osc.type = isCrit ? "sawtooth" : "triangle";
-        osc.frequency.setValueAtTime((isCrit ? 620 : 340) + comboCount * 16, t);
-        osc.frequency.exponentialRampToValueAtTime(isCrit ? 190 : 120, t + 0.09);
-        gain.gain.setValueAtTime(isCrit ? 0.065 : 0.04, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.095);
-        osc.connect(gain).connect(ctxA.destination);
-        osc.start(t);
-        osc.stop(t + 0.1);
-
-        const buf = ctxA.createBuffer(1, Math.floor(ctxA.sampleRate * 0.045), ctxA.sampleRate);
-        const data = buf.getChannelData(0);
-        for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
-        const noise = ctxA.createBufferSource();
-        const filter = ctxA.createBiquadFilter();
-        const nGain = ctxA.createGain();
-        filter.type = "bandpass";
-        filter.frequency.value = isCrit ? 2600 : 1500;
-        nGain.gain.value = isCrit ? 0.08 : 0.04;
-        noise.buffer = buf;
-        noise.connect(filter).connect(nGain).connect(ctxA.destination);
-        noise.start(t);
+        osc.frequency.setValueAtTime((isCrit ? 640 : 320) + c * 15, t);
+        osc.frequency.exponentialRampToValueAtTime(110, t + 0.09);
+        g.gain.setValueAtTime(isCrit ? 0.06 : 0.035, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.095);
+        osc.connect(g).connect(ctxA.destination); osc.start(t); osc.stop(t + 0.1);
       }
-
-      function playChime(freq = 640, dur = 0.14, type = "sine") {
-        const ctxA = ensureAudio();
-        if (!ctxA) return;
+      function playChime(freq = 620, dur = 0.2) {
+        const ctxA = ensureAudio(); if (!ctxA) return;
         const t = ctxA.currentTime;
-        const osc = ctxA.createOscillator();
-        const gain = ctxA.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, t);
-        osc.frequency.exponentialRampToValueAtTime(freq * 1.35, t + dur);
-        gain.gain.setValueAtTime(0.055, t);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-        osc.connect(gain).connect(ctxA.destination);
-        osc.start(t);
-        osc.stop(t + dur + 0.02);
+        const osc = ctxA.createOscillator(); const g = ctxA.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(freq, t); osc.frequency.exponentialRampToValueAtTime(freq * 1.35, t + dur);
+        g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(g).connect(ctxA.destination); osc.start(t); osc.stop(t + dur + 0.02);
       }
 
-      const now = () => Date.now();
       const isTurbo = () => state.turboUntil > now();
-      let feverUntil = 0;
-      let heat = 0;
-      let combo = 0;
-      let lastTapAt = 0;
       const isFever = () => feverUntil > now();
-
-      function comboMult() {
-        if (now() - lastTapAt > 1400) combo = 0;
-        return 1 + Math.min(0.75, combo * 0.035);
-      }
-
-      const mult = () => (1 + state.prestige * 0.18) * (isTurbo() ? 3 : 1) * (isFever() ? 2 : 1);
-      const costOf = (d) => Math.round(d.base * Math.pow(d.mult, state.levels[d.id] || 0));
-
-      function tapPower() {
-        let base = 0;
-        for (const d of UPGRADE_DEFS) if (d.type === "tap") base += (state.levels[d.id] || 0) * d.power;
-        return Math.max(1, Math.round(base * mult() * comboMult()));
-      }
-      function dpsPower() {
-        let base = 0;
-        for (const d of UPGRADE_DEFS) if (d.type === "dps") base += (state.levels[d.id] || 0) * d.power;
-        return +(base * mult()).toFixed(1);
-      }
-      const pendingPrestige = () => Math.floor(Math.sqrt(state.money / TUNING_GOAL));
+      const isCal = () => state.calBoostUntil > now();
+      const comboMult = () => { if (now() - lastTapAt > 1400) combo = 0; return 1 + Math.min(0.75, combo * 0.035); };
+      const routeMult = (type) => state.route === "torque" && type === "tap" ? 1.25 : state.route === "flow" && type === "dps" ? 1.25 : state.route === "chaos" ? 1.15 : 1;
+      const mult = () => (1 + state.prestige * 0.18) * (isTurbo() ? 3 : 1) * (isFever() ? 2 : 1) * (isCal() ? 1.4 : 1);
+      const costOf = (d) => Math.round(d.base * Math.pow(d.mult, state.levels[d.id] || 0) * (state.discountUntil > now() ? 0.75 : 1));
+      const tapPower = () => {
+        let b = 0; for (const d of UPGRADE_DEFS) if (d.type === "tap") b += (state.levels[d.id] || 0) * d.power;
+        return Math.max(1, Math.round(b * mult() * comboMult() * routeMult("tap")));
+      };
+      const dpsPower = () => {
+        let b = 0; for (const d of UPGRADE_DEFS) if (d.type === "dps") b += (state.levels[d.id] || 0) * d.power;
+        return +(b * mult() * routeMult("dps")).toFixed(1);
+      };
+      const pendingPrestige = () => Math.floor(Math.sqrt(state.money / 4500));
 
       const stage = document.getElementById("workshopStage");
       const canvas = document.getElementById("workshopCanvas");
       const ctx = canvas.getContext("2d");
-      const particles = [];
-      const shockwaves = [];
-      let currentStage = 1;
-      let bannerTimer = null;
+      const particles = []; const shockwaves = [];
 
       function resizeCanvas() {
         const rect = canvas.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const dpr = Math.min(window.devicePixelRatio || 1, state.juiceHigh ? 2 : 1.25);
         canvas.width = Math.max(1, Math.floor(rect.width * dpr));
         canvas.height = Math.max(1, Math.floor(rect.height * dpr));
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
-      function spawnSparks(x, y, count, isCrit, coinRain = false) {
-        for (let i = 0; i < count; i++) {
-          const angle = Math.random() * Math.PI * 2;
-          const speed = (isCrit ? 3.8 : 2.1) + Math.random() * 4.2;
-          particles.push({
-            x, y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - (coinRain ? 2.6 : 1.5),
-            life: 1,
-            decay: 0.024 + Math.random() * 0.03,
-            size: coinRain ? 5.8 : (isCrit ? 4.4 : 2.6),
-            color: coinRain ? "#ffd166" : (isCrit ? "#ff4d4d" : (Math.random() > 0.35 ? "#ffd166" : "#38bdf8")),
-            kind: coinRain ? "coin" : "spark"
-          });
+      function spawnSparks(x, y, count, isCrit, coin = false) {
+        const n = state.juiceHigh ? count : Math.ceil(count * 0.45);
+        for (let i = 0; i < n; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = (isCrit ? 3.5 : 2) + Math.random() * 3.8;
+          particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - (coin ? 2.4 : 1.4), life: 1, decay: 0.026 + Math.random() * 0.03, size: coin ? 5.2 : (isCrit ? 4 : 2.5), color: coin ? "#ffd166" : (isCrit ? "#ff4d4d" : "#38bdf8"), coin });
         }
       }
-
-      function spawnSmoke() {
-        const rect = canvas.getBoundingClientRect();
-        particles.push({
-          x: rect.width * (0.35 + Math.random() * 0.3),
-          y: rect.height * 0.54,
-          vx: (Math.random() - 0.5) * 0.9,
-          vy: -(0.9 + Math.random() * 1.2),
-          life: 0.55,
-          decay: 0.012,
-          size: 9 + Math.random() * 8,
-          color: isFever() ? "#ff9f1c" : "#cbd5e1",
-          kind: "smoke"
-        });
-      }
-
-      function spawnShockwave(x, y, color = "#ffd166") {
-        shockwaves.push({ x, y, r: 8, alpha: 0.9, color });
-      }
-
-      function spawnFloat(text, isCrit, clientX, clientY) {
+      function spawnShock(x, y, color = "#ffd166") { if (state.juiceHigh) shockwaves.push({ x, y, r: 8, alpha: 0.85, color }); }
+      function spawnFloat(text, isCrit, cx, cy) {
         const rect = stage.getBoundingClientRect();
         const el = document.createElement("div");
         el.className = "floating-gain" + (isCrit ? " is-crit" : "");
         el.textContent = text;
-        el.style.left = `${(clientX ?? rect.left + rect.width * (0.2 + Math.random() * 0.6)) - rect.left}px`;
-        el.style.top = `${(clientY ?? rect.top + rect.height * (0.25 + Math.random() * 0.45)) - rect.top}px`;
-        stage.appendChild(el);
-        setTimeout(() => el.remove(), 780);
+        el.style.left = `${(cx ?? rect.left + rect.width * (0.25 + Math.random() * 0.5)) - rect.left}px`;
+        el.style.top = `${(cy ?? rect.top + rect.height * (0.28 + Math.random() * 0.4)) - rect.top}px`;
+        stage.appendChild(el); setTimeout(() => el.remove(), 750);
       }
-
       function showBanner(msg) {
-        const b = document.getElementById("stageBanner");
-        b.textContent = msg;
-        b.classList.add("show");
-        clearTimeout(bannerTimer);
-        bannerTimer = setTimeout(() => b.classList.remove("show"), 1850);
+        const b = document.getElementById("stageBanner"); b.textContent = msg; b.classList.add("show");
+        clearTimeout(bannerTimer); bannerTimer = setTimeout(() => b.classList.remove("show"), 1850);
       }
 
-      function popMoney() {
-        const m = document.getElementById("moneyEl");
-        m.classList.remove("is-pop");
-        void m.offsetWidth;
-        m.classList.add("is-pop");
+      function tryAscendStage(isFinisher) {
+        if (state.stage >= 4) return;
+        const goal = STAGE_COSTS[state.stage];
+        const pct = (state.money / goal) * 100;
+        if (pct >= 100 || (pct >= 95 && isFinisher)) {
+          state.stage += 1;
+          const trophy = i18n[state.lang].stages[state.stage - 1];
+          if (!state.trophies.includes(trophy)) state.trophies.push(trophy);
+          state.turboUntil = Math.max(state.turboUntil, now() + 6000);
+          showBanner(`★ ${trophy}`);
+          playChime(520, 0.36);
+          spawnShock(canvas.clientWidth * 0.5, canvas.clientHeight * 0.55, "#ff9f1c");
+          spawnSparks(canvas.clientWidth * 0.5, canvas.clientHeight * 0.55, 50, true, true);
+        }
       }
 
       function handleTap(e) {
-        combo = Math.min(25, combo + 1);
-        lastTapAt = now();
-        state.taps += 1;
-
-        if (!isFever()) {
-          heat = Math.min(100, heat + 7.5);
-          if (heat >= 100) {
-            feverUntil = now() + 9000;
-            heat = 0;
-            showBanner(i18n[state.lang].feverBanner);
-            spawnSparks(canvas.clientWidth * 0.5, canvas.clientHeight * 0.55, 48, true, true);
-            playChime(520, 0.35, "sawtooth");
-          }
+        combo = Math.min(25, combo + 1); lastTapAt = now(); state.taps += 1; state.orderProgress += 1;
+        if (state.orderProgress >= state.orderGoal) {
+          state.ordersDone += 1; state.orderProgress = 0; state.orderGoal = Math.round(state.orderGoal * 1.4);
+          const bonus = Math.max(200, Math.round(dpsPower() * 35 + tapPower() * 14));
+          state.money += bonus; showBanner(`+$${bonus}`); playChime(820, 0.24);
         }
-
-        const isCrit = Math.random() < 0.12 || isFever();
+        if (!isFever()) {
+          heat = Math.min(100, heat + (state.route === "chaos" ? 10 : 7));
+          if (heat >= 100) { feverUntil = now() + 9000; heat = 0; showBanner("FEVER x2!"); playChime(920, 0.3); }
+        }
+        const isCrit = Math.random() < (isCal() ? 0.26 : 0.12) || isFever();
         const gain = tapPower() * (isCrit && !isFever() ? 5 : 1);
         state.money += gain;
-        playMetalHit(isCrit, combo);
-
-        stage.classList.remove("is-hit", "is-shake");
-        void stage.offsetWidth;
+        const hp = Math.round(gain * 1.8 + dpsPower() * 4);
+        if (hp > state.maxHp) state.maxHp = hp;
+        if (dynoUntil > now()) dynoPeak = Math.max(dynoPeak, hp);
+        if (sprintUntil > now()) sprintHp += hp;
+        tryAscendStage(isCrit || isCal());
+        playHit(isCrit, combo);
+        if (navigator.vibrate && state.sound && isCrit) navigator.vibrate(18);
+        stage.classList.remove("is-hit", "is-shake", "is-shelf-shake"); void stage.offsetWidth;
         stage.classList.add("is-hit");
-        if (isCrit || combo >= 8) stage.classList.add("is-shake");
-        setTimeout(() => stage.classList.remove("is-hit", "is-shake"), 175);
-
+        if (isCrit || combo >= 8) stage.classList.add("is-shake", "is-shelf-shake");
+        setTimeout(() => stage.classList.remove("is-hit", "is-shake", "is-shelf-shake"), 180);
         const rect = canvas.getBoundingClientRect();
-        const px = e && e.clientX ? e.clientX - rect.left : rect.width * 0.5;
-        const py = e && e.clientY ? e.clientY - rect.top : rect.height * 0.56;
-        spawnSparks(px, py, isCrit ? 28 : 13, isCrit, isFever());
-        spawnShockwave(px, py, isFever() ? "#ff4d4d" : "#ffd166");
+        const px = e?.clientX ? e.clientX - rect.left : rect.width * 0.5;
+        const py = e?.clientY ? e.clientY - rect.top : rect.height * 0.56;
+        spawnSparks(px, py, isCrit ? 24 : 11, isCrit, isFever());
+        spawnShock(px, py, isFever() ? "#ff4d4d" : "#ffd166");
         spawnFloat(isCrit && !isFever() ? `+$${gain} x5!` : `+$${gain}`, isCrit, e?.clientX, e?.clientY);
-        popMoney();
-        render(true);
-        save();
-      }
-
-      function spawnEventDrop() {
-        if (stage.querySelector(".event-drop")) return;
-        const drop = document.createElement("button");
-        drop.type = "button";
-        drop.className = "event-drop";
-        drop.textContent = i18n[state.lang].dropLabel;
-        drop.style.left = `${12 + Math.random() * 64}%`;
-        drop.style.top = `${22 + Math.random() * 44}%`;
-        drop.addEventListener("pointerdown", (ev) => {
-          ev.stopPropagation();
-          state.events += 1;
-          const bonus = Math.max(120, Math.round(dpsPower() * 35 + tapPower() * 14));
-          state.money += bonus;
-          playChime(780, 0.22, "triangle");
-          spawnSparks(ev.clientX - stage.getBoundingClientRect().left, ev.clientY - stage.getBoundingClientRect().top, 34, true, true);
-          spawnFloat(`+$${bonus} ⚡`, true, ev.clientX, ev.clientY);
-          drop.remove();
-          render(true);
-          save();
-        });
-        stage.appendChild(drop);
-        setTimeout(() => drop.remove(), 3400);
+        const m = document.getElementById("moneyEl"); m.classList.remove("is-pop"); void m.offsetWidth; m.classList.add("is-pop");
+        render(true); save();
       }
 
       stage.addEventListener("pointerdown", handleTap);
 
-      document.getElementById("turboBtn").addEventListener("click", () => {
-        state.turboUntil = now() + 30000;
-        playChime(460, 0.3, "sawtooth");
-        spawnSparks(canvas.clientWidth * 0.5, canvas.clientHeight * 0.55, 38, true, true);
-        render(true);
-        save();
-      });
+      function spawnEvent() {
+        if (stage.querySelector(".event-drop,.spark-hazard")) return;
+        const isSpark = Math.random() < 0.45;
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = isSpark ? "spark-hazard" : "event-drop";
+        el.textContent = isSpark ? "🔥 CHISPA" : "⚡ PIEZA";
+        el.style.left = `${12 + Math.random() * 62}%`;
+        el.style.top = `${24 + Math.random() * 42}%`;
+        el.addEventListener("pointerdown", (ev) => {
+          ev.stopPropagation(); state.events += 1;
+          const bonus = Math.max(160, Math.round(dpsPower() * 35 + tapPower() * 14));
+          state.money += bonus;
+          if (isSpark) { feverUntil = Math.max(feverUntil, now() + 5000); showBanner("CRÍTICOS x5!"); }
+          playChime(880, 0.2); spawnFloat(`+$${bonus}`, true, ev.clientX, ev.clientY); el.remove(); render(true); save();
+        });
+        stage.appendChild(el); setTimeout(() => el.remove(), 3400);
+      }
 
+      document.getElementById("turboBtn").addEventListener("click", () => { state.turboUntil = now() + 30000; playChime(540, 0.25); render(true); save(); });
       document.getElementById("boxBtn").addEventListener("click", () => {
         if (state.boxCooldownUntil > now()) return;
-        const reward = Math.max(100, Math.round(dpsPower() * 30 + tapPower() * 12));
-        state.money += reward;
-        state.boxCooldownUntil = now() + 20000;
-        playChime(680, 0.24, "triangle");
-        spawnSparks(canvas.clientWidth * 0.5, canvas.clientHeight * 0.5, 34, true, true);
-        spawnFloat(`+$${reward}`, true);
-        render(true);
-        save();
+        const r = Math.max(140, Math.round(dpsPower() * 30 + tapPower() * 12));
+        state.money += r; state.boxCooldownUntil = now() + 20000; playChime(760, 0.22); spawnFloat(`+$${r}`, true); render(true); save();
+      });
+      document.getElementById("dynoBtn").addEventListener("click", () => {
+        if (dynoUntil > now()) return;
+        dynoUntil = now() + 6000; dynoPeak = 0; showBanner("DYNO PULL 6s!"); playChime(440, 0.25);
+      });
+      document.getElementById("calBtn").addEventListener("click", () => {
+        state.calBoostUntil = now() + 8000; showBanner("BUJÍAS CALIBRADAS!"); playChime(940, 0.16); render(true);
+      });
+      document.getElementById("purgeBtn").addEventListener("click", () => {
+        if (state.purgeCooldownUntil > now()) return;
+        state.purgeCooldownUntil = now() + 15000; heat = 0; feverUntil = now() + 4500;
+        spawnShock(canvas.clientWidth * 0.5, canvas.clientHeight * 0.55, "#ff4d4d"); playChime(660, 0.24); render(true);
+      });
+      document.getElementById("sprintBtn").addEventListener("click", () => {
+        if (sprintUntil > now()) return;
+        sprintUntil = now() + 60000; sprintHp = 0; showBanner("SPRINT 60s!");
       });
 
       const upgradesPanel = document.getElementById("upgradesPanel");
-      const prestigePanel = document.getElementById("prestigePanel");
-      const tabUpgrades = document.getElementById("tabUpgrades");
-      const tabPrestige = document.getElementById("tabPrestige");
-
-      tabUpgrades.addEventListener("click", () => {
-        upgradesPanel.classList.remove("hidden");
-        prestigePanel.classList.add("hidden");
-        tabUpgrades.classList.add("active");
-        tabPrestige.classList.remove("active");
+      const tuningPanel = document.getElementById("tuningPanel");
+      document.getElementById("tabUpgrades").addEventListener("click", () => {
+        upgradesPanel.classList.remove("hidden"); tuningPanel.classList.add("hidden");
+        document.getElementById("tabUpgrades").classList.add("active"); document.getElementById("tabTuning").classList.remove("active");
+      });
+      document.getElementById("tabTuning").addEventListener("click", () => {
+        tuningPanel.classList.remove("hidden"); upgradesPanel.classList.add("hidden");
+        document.getElementById("tabTuning").classList.add("active"); document.getElementById("tabUpgrades").classList.remove("active");
       });
 
-      tabPrestige.addEventListener("click", () => {
-        prestigePanel.classList.remove("hidden");
-        upgradesPanel.classList.add("hidden");
-        tabPrestige.classList.add("active");
-        tabUpgrades.classList.remove("active");
-      });
-
+      for (const r of ["torque", "flow", "chaos"]) {
+        document.getElementById("route" + r[0].toUpperCase() + r.slice(1)).addEventListener("click", () => { state.route = r; render(true); save(); });
+      }
       document.getElementById("doPrestigeBtn").addEventListener("click", () => {
-        const gain = pendingPrestige();
-        if (gain <= 0) return;
-        state.prestige += gain;
-        state.money = 0;
+        const g = pendingPrestige(); if (g <= 0) return;
+        state.prestige += g; state.money = 0; state.stage = 1;
         state.levels = { wrench: 1, helper: 0, pneumatic: 0, compressor: 0, dyno: 0, bay: 0 };
-        currentStage = 1;
-        playChime(580, 0.42, "sine");
-        render(true);
-        save();
+        state.trophies.push(`Sello T-${state.prestige}`); playChime(620, 0.4); render(true); save();
       });
-
-      document.getElementById("resetBtn").addEventListener("click", () => {
-        if (!confirm(i18n[state.lang].resetConfirm)) return;
-        localStorage.removeItem(SAVE_KEY);
-        location.reload();
+      document.getElementById("exportBtn").addEventListener("click", () => { document.getElementById("saveIO").value = btoa(JSON.stringify(state)); });
+      document.getElementById("importBtn").addEventListener("click", () => {
+        try { Object.assign(state, JSON.parse(atob(document.getElementById("saveIO").value.trim()))); save(); render(true); } catch (_) {}
       });
+      document.getElementById("resetBtn").addEventListener("click", () => { if (confirm("¿Borrar partida?")) { localStorage.removeItem(SAVE_KEY); location.reload(); } });
+      document.getElementById("langBtn").addEventListener("click", () => { state.lang = state.lang === "es" ? "en" : "es"; render(true); save(); });
+      document.getElementById("soundBtn").addEventListener("click", () => { state.sound = !state.sound; render(true); save(); });
+      document.getElementById("juiceBtn").addEventListener("click", () => { state.juiceHigh = !state.juiceHigh; resizeCanvas(); render(true); save(); });
+      document.getElementById("photoBtn").addEventListener("click", () => { document.body.classList.toggle("photo-mode"); });
 
-      document.getElementById("langBtn").addEventListener("click", () => {
-        state.lang = state.lang === "es" ? "en" : "es";
-        render(true);
-        save();
-      });
-
-      document.getElementById("soundBtn").addEventListener("click", () => {
-        state.sound = !state.sound;
-        render(true);
-        save();
-      });
-
-      function buildUpgradesDom() {
-        const t = i18n[state.lang];
-        upgradesPanel.innerHTML = UPGRADE_DEFS.map((d) => {
-          const unit = d.type === "tap" ? t.tap : "s";
-          return `
-            <div class="upgrade-item" data-id="${d.id}">
-              <div>
-                <div class="upgrade-title" data-title></div>
-                <div class="upgrade-sub" data-sub data-unit="${unit}"></div>
-              </div>
-              <button class="buy-btn" type="button" data-buy="${d.id}"></button>
-            </div>
-          `;
-        }).join("");
-
+      function buildUpgrades() {
+        upgradesPanel.innerHTML = UPGRADE_DEFS.map((d) => `
+          <div class="upgrade-item" data-id="${d.id}">
+            <div><div class="upgrade-title" data-title></div><div class="upgrade-sub" data-sub></div></div>
+            <button class="buy-btn" type="button" data-buy="${d.id}"></button>
+          </div>`).join("");
         upgradesPanel.querySelectorAll("[data-buy]").forEach((btn) => {
           btn.addEventListener("click", () => {
             const def = UPGRADE_DEFS.find((x) => x.id === btn.dataset.buy);
-            if (!def) return;
-            const c = costOf(def);
-            if (state.money < c) return;
-            state.money -= c;
-            state.levels[def.id] = (state.levels[def.id] || 0) + 1;
-            state.buys += 1;
+            const c = costOf(def); if (state.money < c) return;
+            state.money -= c; state.levels[def.id] += 1; state.buys += 1;
             const row = upgradesPanel.querySelector(`[data-id="${def.id}"]`);
-            if (row) {
-              row.classList.add("flash");
-              setTimeout(() => row.classList.remove("flash"), 220);
-            }
-            playChime(440, 0.14, "triangle");
-            spawnSparks(canvas.clientWidth * 0.5, canvas.clientHeight * 0.55, 26, false, true);
-            spawnShockwave(canvas.clientWidth * 0.5, canvas.clientHeight * 0.55, "#2ec4b6");
-            render(true);
-            save();
+            row.classList.add("flash"); setTimeout(() => row.classList.remove("flash"), 220);
+            playChime(460, 0.14); render(true); save();
           });
         });
       }
 
-      function render(rebuildList = false) {
-        if (rebuildList || !upgradesPanel.children.length) buildUpgradesDom();
-
-        const t = i18n[state.lang];
-        const dps = dpsPower();
-        const pct = Math.min(100, Math.round((state.money / TUNING_GOAL) * 100));
-        const cMult = comboMult();
+      function render(rebuild = false) {
+        if (rebuild || !upgradesPanel.children.length) buildUpgrades();
+        const t = i18n[state.lang]; const dps = dpsPower();
+        const nextCost = STAGE_COSTS[state.stage] || STAGE_COSTS[3];
+        const pct = state.stage >= 4 ? 100 : Math.min(100, Math.round((state.money / nextCost) * 100));
         const feverLeft = Math.max(0, Math.ceil((feverUntil - now()) / 1000));
 
         document.getElementById("moneyEl").textContent = `$${Math.floor(state.money)}`;
         document.getElementById("dpsEl").textContent = `${dps}/s`;
         document.getElementById("tapEl").textContent = `+${tapPower()}/ ${t.tap}`;
-        document.getElementById("comboPill").textContent = `RPM ${cMult.toFixed(1)}x`;
-
-        const feverPill = document.getElementById("feverPill");
-        feverPill.textContent = feverLeft > 0 ? `FIEBRE x2 (${feverLeft}s)` : `FIEBRE ${Math.floor(heat)}%`;
-        feverPill.classList.toggle("active", feverLeft > 0);
-        document.getElementById("heatFill").style.width = `${feverLeft > 0 ? 100 : heat}%`;
-
-        document.getElementById("rpmHud").textContent = `${Math.round(1100 + cMult * 2600 + dps * 20 + (feverLeft ? 3500 : 0))} RPM`;
+        document.getElementById("recordEl").textContent = `MAX ${state.maxHp} HP`;
+        document.getElementById("comboPill").textContent = `RPM ${comboMult().toFixed(1)}x`;
+        const fp = document.getElementById("feverPill");
+        fp.textContent = feverLeft > 0 ? `FIEBRE x2 (${feverLeft}s)` : `FIEBRE ${Math.floor(heat)}%`;
+        fp.classList.toggle("active", feverLeft > 0);
         document.getElementById("prestigePill").textContent = `${state.prestige} (+${state.prestige * 18}%)`;
-        document.getElementById("tuningLabel").textContent = t.tuning;
-        document.getElementById("tuningPct").textContent = `${pct}%`;
-        document.getElementById("tuningFill").style.width = `${pct}%`;
+        document.getElementById("orderPill").textContent = `ORDEN ${state.orderProgress}/${state.orderGoal}`;
+        document.getElementById("vipPill").textContent = `RUTA: ${state.route.toUpperCase()}`;
+        document.getElementById("heatFill").style.width = `${feverLeft > 0 ? 100 : heat}%`;
+        document.getElementById("stageGoalPct").textContent = `${pct}%`;
+        document.getElementById("stageGoalFill").style.width = `${pct}%`;
         document.getElementById("soundBtn").textContent = state.sound ? "ON" : "OFF";
-        tabUpgrades.textContent = t.upgrades;
-        tabPrestige.textContent = t.prestigeTab;
+        document.getElementById("juiceBtn").textContent = state.juiceHigh ? "JUICE: ALTO" : "JUICE: MEDIO";
+        document.getElementById("streakTag").textContent = `DÍA ${state.dayStreak}`;
+        document.getElementById("radioText").textContent = t.radio[state.stage - 1] || t.radio[0];
+        document.getElementById("greaseOverlay").style.opacity = Math.min(0.85, combo * 0.04) * (state.juiceHigh ? 1 : 0.3);
 
         const turboLeft = Math.max(0, Math.ceil((state.turboUntil - now()) / 1000));
-        document.getElementById("turboBtn").textContent = turboLeft > 0 ? t.turboActive(turboLeft) : t.turbo;
-
+        document.getElementById("turboBtn").textContent = turboLeft > 0 ? `Turbo (${turboLeft}s)` : "Turbo x3";
         const boxLeft = Math.max(0, Math.ceil((state.boxCooldownUntil - now()) / 1000));
-        const boxBtn = document.getElementById("boxBtn");
-        boxBtn.textContent = boxLeft > 0 ? `${t.box} (${boxLeft}s)` : t.box;
-        boxBtn.disabled = boxLeft > 0;
+        const boxBtn = document.getElementById("boxBtn"); boxBtn.textContent = boxLeft > 0 ? `Caja (${boxLeft}s)` : "Caja"; boxBtn.disabled = boxLeft > 0;
+        const purgeLeft = Math.max(0, Math.ceil((state.purgeCooldownUntil - now()) / 1000));
+        const purgeBtn = document.getElementById("purgeBtn"); purgeBtn.textContent = purgeLeft > 0 ? `Purga (${purgeLeft}s)` : "Purga Nitro"; purgeBtn.disabled = purgeLeft > 0;
+        document.getElementById("sprintBtn").textContent = sprintUntil > now() ? `${Math.ceil((sprintUntil - now()) / 1000)}s · ${sprintHp}HP` : "60s Sprint";
 
         for (const d of UPGRADE_DEFS) {
-          const row = upgradesPanel.querySelector(`[data-id="${d.id}"]`);
-          if (!row) continue;
-          const lv = state.levels[d.id] || 0;
-          const c = costOf(d);
-          const name = state.lang === "es" ? d.es : d.en;
-          const unit = d.type === "tap" ? t.tap : "s";
-          row.querySelector("[data-title]").textContent = `${name} x${lv}`;
-          row.querySelector("[data-sub]").textContent = `+${(d.power * mult()).toFixed(d.type === "dps" ? 1 : 0)} / ${unit}`;
-          const btn = row.querySelector("[data-buy]");
-          btn.textContent = `$${c}`;
-          btn.disabled = state.money < c;
+          const row = upgradesPanel.querySelector(`[data-id="${d.id}"]`); if (!row) continue;
+          const lv = state.levels[d.id] || 0; const c = costOf(d);
+          row.querySelector("[data-title]").textContent = `${state.lang === "es" ? d.es : d.en} x${lv}`;
+          row.querySelector("[data-sub]").textContent = `+${(d.power * mult()).toFixed(1)} / ${d.type === "tap" ? t.tap : "s"}`;
+          const btn = row.querySelector("[data-buy]"); btn.textContent = `$${c}`; btn.disabled = state.money < c;
         }
 
         const gain = pendingPrestige();
-        document.getElementById("prestigeDesc").textContent = t.prestigeDesc(gain, state.prestige + gain);
-        const doPrestigeBtn = document.getElementById("doPrestigeBtn");
-        doPrestigeBtn.textContent = t.prestigeBtn(gain);
-        doPrestigeBtn.disabled = gain <= 0;
-        document.getElementById("resetBtn").textContent = t.resetBtn;
+        document.getElementById("tuningDesc").textContent = `Sello Tuning: +${gain} (total ${state.prestige}). Ruta activa: ${state.route}.`;
+        const pBtn = document.getElementById("doPrestigeBtn"); pBtn.textContent = gain > 0 ? `Aplicar Tuning (+${gain})` : "Meta Tuning: $4,500"; pBtn.disabled = gain <= 0;
+        document.getElementById("trophyGrid").innerHTML = state.trophies.map((x) => `<span class="trophy">★ ${x}</span>`).join("");
 
-        document.getElementById("achList").innerHTML = ACHIEVEMENTS
-          .filter((a) => a.need())
-          .map((a) => `<span class="ach-chip">★ ${state.lang === "es" ? a.es : a.en}</span>`)
-          .join("");
-
-        const totalLevels = Object.values(state.levels).reduce((a, b) => a + b, 0);
-        const score = totalLevels * 4 + Math.min(60, dps * 0.6) + state.prestige * 35;
-        let nextStage = 1, fill = "url(#rustGrad)";
-        if (score >= 120) { nextStage = 4; fill = "url(#streetPaint)"; }
-        else if (score >= 65) { nextStage = 3; fill = "url(#streetPaint)"; }
-        else if (score >= 25) { nextStage = 2; fill = "url(#blockClean)"; }
-
-        if (nextStage > currentStage) {
-          showBanner(t.installed(t.stages[nextStage - 1]));
-          spawnSparks(canvas.clientWidth * 0.5, canvas.clientHeight * 0.55, 52, true, true);
-          spawnShockwave(canvas.clientWidth * 0.5, canvas.clientHeight * 0.55, "#ff9f1c");
-          playChime(540, 0.32, "triangle");
-        }
-        currentStage = nextStage;
-
-        document.getElementById("stageBadge").textContent = t.stages[currentStage - 1];
-        document.getElementById("engineBlock").setAttribute("fill", fill);
-        document.getElementById("rustDetails").style.opacity = currentStage === 1 ? "1" : "0.18";
-        document.getElementById("stage2Parts").style.opacity = currentStage >= 2 ? "1" : "0";
-        document.getElementById("stage3Parts").style.opacity = currentStage >= 3 ? "1" : "0";
-        document.getElementById("stage4Parts").style.opacity = currentStage >= 4 ? "1" : "0";
-        stage.classList.toggle("is-turbo", isTurbo());
-        stage.classList.toggle("is-fever", isFever());
-
-        const tuningBadge = document.getElementById("tuningBadge");
-        if (state.prestige > 0) {
-          tuningBadge.style.opacity = "1";
-          document.getElementById("tuningBadgeText").textContent = `T-LVL ${state.prestige}`;
-        }
+        const s = state.stage;
+        document.getElementById("hudStage").textContent = t.stages[s - 1];
+        document.getElementById("hudRpm").textContent = `${Math.round(1100 + comboMult() * 2500 + dps * 18 + (feverLeft ? 3400 : 0))} RPM`;
+        document.getElementById("hudWeather").textContent = `CLIMA: ${WEATHERS[weatherIdx]}`;
+        document.getElementById("hudDyno").textContent = dynoUntil > now() ? `DYNO: ${dynoPeak} HP` : `MAX: ${state.maxHp} HP`;
+        document.getElementById("bgWall").setAttribute("fill", s === 4 ? "#09101d" : s === 3 ? "#111b30" : s === 2 ? "#161d2b" : "#121722");
+        document.getElementById("envStage1").style.opacity = s === 1 ? "1" : "0.22";
+        document.getElementById("envStage2").style.opacity = s >= 2 ? "1" : "0";
+        document.getElementById("envStage3").style.opacity = s >= 3 ? "1" : "0";
+        document.getElementById("envStage4").style.opacity = s >= 4 ? "1" : "0";
+        document.getElementById("engineBlock").setAttribute("fill", s >= 3 ? "url(#streetPaint)" : s === 2 ? "url(#blockClean)" : "url(#rustGrad)");
+        document.getElementById("rustDetails").style.opacity = s === 1 ? "1" : "0.15";
+        document.getElementById("stage2Parts").style.opacity = s >= 2 ? "1" : "0";
+        document.getElementById("stage3Parts").style.opacity = s >= 3 ? "1" : "0";
+        document.getElementById("stage4Parts").style.opacity = s >= 4 ? "1" : "0";
+        document.getElementById("ledTuning").style.opacity = gain > 0 ? "1" : "0.25";
+        const angle = -45 + Math.min(90, (heat / 100) * 90 + (feverLeft ? 45 : 0));
+        document.getElementById("gaugeNeedle").setAttribute("transform", `rotate(${angle} 48 118)`);
+        stage.classList.toggle("is-turbo", isTurbo()); stage.classList.toggle("is-fever", isFever());
+        if (state.prestige > 0) { document.getElementById("tuningBadge").style.opacity = "1"; document.getElementById("tuningBadgeText").textContent = `T-LVL ${state.prestige}`; }
       }
 
       function loop() {
         const rect = canvas.getBoundingClientRect();
         ctx.clearRect(0, 0, rect.width, rect.height);
-
-        if (dpsPower() > 0 && Math.random() < Math.min(0.4, 0.06 + dpsPower() * 0.005)) {
-          spawnSmoke();
+        if (WEATHERS[weatherIdx] === "LLUVIA" || WEATHERS[weatherIdx] === "TORMENTA") {
+          ctx.strokeStyle = "rgba(186,230,253,0.25)"; ctx.lineWidth = 1;
+          for (let i = 0; i < (state.juiceHigh ? 14 : 6); i++) {
+            const rx = Math.random() * rect.width, ry = Math.random() * rect.height;
+            ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 4, ry + 14); ctx.stroke();
+          }
         }
-
         for (let i = shockwaves.length - 1; i >= 0; i--) {
-          const s = shockwaves[i];
-          s.r += 3.4;
-          s.alpha -= 0.042;
+          const s = shockwaves[i]; s.r += 3.5; s.alpha -= 0.045;
           if (s.alpha <= 0) { shockwaves.splice(i, 1); continue; }
-          ctx.save();
-          ctx.globalAlpha = s.alpha;
-          ctx.strokeStyle = s.color;
-          ctx.lineWidth = 2.6;
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.restore();
+          ctx.save(); ctx.globalAlpha = s.alpha; ctx.strokeStyle = s.color; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
         }
-
         for (let i = particles.length - 1; i >= 0; i--) {
-          const p = particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          if (p.kind === "coin") p.vy += 0.14;
-          p.life -= p.decay;
-          if (p.kind === "smoke") p.size += 0.22;
+          const p = particles[i]; p.x += p.vx; p.y += p.vy; if (p.coin) p.vy += 0.14; p.life -= p.decay;
           if (p.life <= 0) { particles.splice(i, 1); continue; }
-
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, p.life * (p.kind === "smoke" ? 0.36 : 1));
-          ctx.fillStyle = p.color;
+          ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.color;
           ctx.beginPath();
-          if (p.kind === "coin") ctx.ellipse(p.x, p.y, p.size, p.size * 0.65, 0, 0, Math.PI * 2);
+          if (p.coin) ctx.ellipse(p.x, p.y, p.size, p.size * 0.65, 0, 0, Math.PI * 2);
           else ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+          ctx.fill(); ctx.restore();
         }
         requestAnimationFrame(loop);
       }
 
-      load();
-      window.addEventListener("resize", resizeCanvas);
-      resizeCanvas();
-      render(true);
-      loop();
-
+      load(); window.addEventListener("resize", resizeCanvas); resizeCanvas(); render(true); loop();
       setInterval(() => {
-        const dps = dpsPower();
-        if (dps > 0) state.money += dps / 10;
-        if (!isFever() && now() - lastTapAt > 900) heat = Math.max(0, heat - 1.2);
+        const dps = dpsPower(); if (dps > 0) { state.money += dps / 10; tryAscendStage(false); }
+        if (dynoUntil && now() > dynoUntil && dynoPeak > 0) {
+          const reward = Math.round(dynoPeak * 2.5); state.money += reward; dynoPeak = 0; dynoUntil = 0; showBanner(`DYNO +$${reward}!`);
+        }
+        if (!isFever() && now() - lastTapAt > 900) heat = Math.max(0, heat - 1.3);
         render(false);
       }, 100);
-
-      setInterval(() => { if (Math.random() < 0.78) spawnEventDrop(); }, 6500);
+      setInterval(() => { if (Math.random() < 0.78) spawnEvent(); }, 6800);
+      setInterval(() => { weatherIdx = (weatherIdx + 1) % WEATHERS.length; render(false); }, 25000);
       setInterval(save, 5000);
     })();
   </script>
