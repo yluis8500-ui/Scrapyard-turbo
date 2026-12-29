@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#111318" />
   <title>Scrapyard Turbo</title>
   <style>
@@ -15,640 +15,768 @@
       --green: #2ec4b6;
       --purple: #9b5de5;
       --danger: #ff4d4d;
-      --text: #f4f6f8;
-      --muted: #98a2b3;
+      --text: #f3f6fb;
+      --muted: #9aa6bc;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: system-ui, -apple-system, sans-serif; }
+
+    * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      background: radial-gradient(circle at top, #1b202c 0%, var(--bg) 60%);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      min-height: 100dvh;
+      min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 12px 12px 28px;
-      touch-action: manipulation;
+      padding: 14px 12px 32px;
     }
-    .app { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 12px; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .brand { font-weight: 900; letter-spacing: 0.8px; font-size: 0.95rem; color: var(--accent-2); }
-    .pill-row { display: flex; gap: 6px; }
-    .pill {
-      background: var(--panel);
-      border: 1px solid #2d3546;
-      color: var(--text);
-      border-radius: 999px;
-      padding: 6px 10px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .header {
-      background: var(--panel);
-      border: 1px solid #2b3242;
-      border-radius: 18px;
-      padding: 14px 16px;
-      text-align: center;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.35);
-    }
-    .cash { font-size: 2.3rem; font-weight: 900; color: var(--accent); line-height: 1.05; }
-    .stats { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 6px; font-size: 0.82rem; color: var(--muted); }
-    .badge-row { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-    .badge {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      display: none;
-    }
-    .badge.turbo { background: var(--danger); color: #fff; }
-    .badge.prestige { background: rgba(155,93,229,0.22); color: #d8b4fe; border: 1px solid rgba(155,93,229,0.5); display: inline-block; }
-    .goal-wrap { margin-top: 10px; text-align: left; }
-    .goal-label { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; }
-    .bar { height: 8px; background: #0c0e13; border-radius: 999px; overflow: hidden; border: 1px solid #2a3140; }
-    .bar > div { height: 100%; width: 0%; background: linear-gradient(90deg, var(--green), var(--accent)); transition: width 0.2s ease; }
 
-    .stage {
-      position: relative;
+    .app {
+      width: 100%;
+      max-width: 440px;
       display: flex;
       flex-direction: column;
+      gap: 12px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      padding: 14px 0 6px;
-      min-height: 205px;
+      gap: 8px;
     }
-    #workBtn {
-      width: 176px;
-      height: 176px;
-      border-radius: 50%;
-      border: 6px solid var(--accent);
-      background: radial-gradient(circle at 30% 25%, #343d50, #141821);
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 15px;
+      color: var(--accent-2);
+    }
+
+    .controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    button {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--panel-2);
       color: var(--text);
-      font-size: 4rem;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-weight: 700;
+      font-size: 12px;
       cursor: pointer;
-      box-shadow: 0 14px 34px rgba(0,0,0,0.55), 0 0 28px rgba(255,159,28,0.22);
-      transition: transform 0.06s ease;
-      user-select: none;
-      position: relative;
-      z-index: 2;
+      touch-action: manipulation;
     }
-    #workBtn:active { transform: scale(0.91); }
-    .ring {
-      position: absolute;
-      width: 176px;
-      height: 176px;
-      border-radius: 50%;
-      border: 3px solid var(--accent-2);
-      pointer-events: none;
-      animation: pulseRing 0.45s ease-out forwards;
-      z-index: 1;
+
+    button:active { transform: scale(0.98); }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 14px;
     }
-    @keyframes pulseRing {
-      from { opacity: 0.85; transform: scale(1); }
-      to { opacity: 0; transform: scale(1.36); }
+
+    .stats {
+      text-align: center;
     }
-    .float-text {
-      position: absolute;
+
+    .money {
+      font-size: 38px;
       font-weight: 900;
       color: var(--accent-2);
-      pointer-events: none;
-      animation: floatUp 0.72s ease-out forwards;
-      font-size: 1.15rem;
-      z-index: 4;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
-    }
-    .float-text.crit { color: #ff6b6b; font-size: 1.45rem; }
-    @keyframes floatUp {
-      from { opacity: 1; transform: translateY(0) scale(1); }
-      to { opacity: 0; transform: translateY(-68px) scale(1.12); }
+      line-height: 1.1;
     }
 
-    .ad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .ad-btn {
-      border: none;
-      border-radius: 14px;
-      padding: 12px 10px;
-      font-weight: 800;
-      font-size: 0.82rem;
-      cursor: pointer;
-      line-height: 1.2;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.25);
-    }
-    .ad-btn.gold { background: linear-gradient(135deg, #ffb703, #fb8500); color: #1b1100; }
-    .ad-btn.teal { background: linear-gradient(135deg, #2ec4b6, #1b998b); color: #061a18; }
-    .ad-btn:disabled { opacity: 0.48; cursor: not-allowed; }
-
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .tab {
-      background: var(--panel);
-      border: 1px solid #2b3242;
+    .substats {
+      margin-top: 6px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
       color: var(--muted);
-      border-radius: 12px;
-      padding: 10px;
-      font-weight: 800;
-      font-size: 0.86rem;
+    }
+
+    .prestige-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(155, 93, 229, 0.2);
+      border: 1px solid rgba(155, 93, 229, 0.45);
+      color: #e9dcff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .progress-wrap {
+      margin-top: 12px;
+      text-align: left;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #0d1016;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), var(--accent-2));
+      transition: width 200ms ease;
+    }
+
+    .workshop-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 11;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #141820;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
       cursor: pointer;
     }
-    .tab.active { background: var(--panel-2); color: var(--text); border-color: var(--accent); }
 
-    .panel {
-      background: var(--panel);
-      border: 1px solid #2b3242;
-      border-radius: 16px;
-      padding: 10px;
+    .workshop-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .workshop-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .engine-hit {
+      transform-origin: 200px 158px;
+      transition: transform 140ms cubic-bezier(0.2, 1.4, 0.4, 1);
+    }
+
+    .workshop-stage.is-hit .engine-hit {
+      transform: scale(0.94, 1.05);
+    }
+
+    .workshop-stage.is-turbo .turbo-lamp {
+      filter: drop-shadow(0 0 14px rgba(255, 180, 40, 0.95));
+    }
+
+    .workshop-hud-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 3;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--accent-2);
+      background: rgba(15, 17, 22, 0.8);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      padding: 4px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .workshop-stage.is-turbo .workshop-hud-badge {
+      color: #fff6d6;
+      border-color: var(--accent);
+      box-shadow: 0 0 16px rgba(255, 159, 28, 0.5);
+    }
+
+    .floating-gain {
+      position: absolute;
+      z-index: 4;
+      font-weight: 900;
+      font-size: 15px;
+      color: var(--accent-2);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+      pointer-events: none;
+      transform: translate(-50%, 0);
+      animation: floatUp 720ms ease-out forwards;
+    }
+
+    .floating-gain.is-crit {
+      color: var(--danger);
+      font-size: 18px;
+    }
+
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+      100% { opacity: 0; transform: translate(-50%, -46px) scale(1.12); }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-turbo {
+      background: linear-gradient(135deg, #ff9f1c, #f48c06);
+      color: #14161b;
+    }
+
+    .btn-box {
+      background: linear-gradient(135deg, #2ec4b6, #1b9aaa);
+      color: #0b1417;
+    }
+
+    .btn-tab.active {
+      border-color: var(--accent-2);
+      box-shadow: inset 0 0 0 1px var(--accent-2);
+    }
+
+    .upgrade-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    .item {
+
+    .upgrade-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       background: var(--panel-2);
-      padding: 11px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
       border-radius: 12px;
+      padding: 11px 12px;
     }
-    .item-info b { display: block; font-size: 0.92rem; }
-    .item-info span { font-size: 0.78rem; color: var(--muted); }
+
+    .upgrade-title {
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .upgrade-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     .buy-btn {
       background: var(--accent);
-      color: #141008;
-      border: none;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-weight: 900;
-      cursor: pointer;
-      min-width: 88px;
-      font-size: 0.84rem;
+      color: #14161b;
+      min-width: 84px;
     }
-    .buy-btn.purple { background: var(--purple); color: #fff; }
-    .buy-btn:disabled { background: #363e4f; color: #7c8699; cursor: not-allowed; }
 
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.82);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 30;
+    .buy-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
-    .modal-card {
-      background: var(--panel);
-      border: 1px solid var(--accent);
-      border-radius: 18px;
-      padding: 22px;
-      text-align: center;
-      max-width: 340px;
-      width: 100%;
-    }
-    .btn-row { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
-    .sub-btn {
-      border: none;
-      border-radius: 12px;
-      padding: 11px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .footer { text-align: center; font-size: 0.74rem; color: var(--muted); }
+
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="top-bar">
-      <div class="brand">🔧 SCRAPYARD TURBO</div>
-      <div class="pill-row">
-        <button class="pill" id="langBtn">ES / EN</button>
-        <button class="pill" id="soundBtn">🔊 ON</button>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">SCRAPYARD TURBO</div>
+      <div class="controls">
+        <button id="langBtn" type="button">ES / EN</button>
+        <button id="soundBtn" type="button">ON</button>
       </div>
-    </div>
+    </header>
 
-    <div class="header">
-      <div class="cash" id="cash">$0</div>
-      <div class="stats">
-        <span id="cpsTxt">0.0 / s</span>
-        <span id="clickTxt">+1 / tap</span>
-        <span id="critTxt">⚡ 10% x5</span>
+    <section class="card stats">
+      <div id="moneyEl" class="money">$0</div>
+      <div class="substats">
+        <span id="dpsEl">0/s</span>
+        <span id="tapEl">+1/ toque</span>
+        <span id="critEl">10% x5</span>
       </div>
-      <div class="badge-row">
-        <span class="badge turbo" id="turboBadge">🔥 x3: <span id="turboTime">30</span>s</span>
-        <span class="badge prestige" id="prestigeBadge">🏅 0 (+0%)</span>
-      </div>
-      <div class="goal-wrap">
-        <div class="goal-label">
-          <span id="goalLabel">Meta de Tuning</span>
-          <span id="goalPct">0%</span>
+      <div id="prestigePill" class="prestige-pill">0 (+0%)</div>
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span id="tuningLabel">Meta de Tuning</span>
+          <span id="tuningPct">0%</span>
         </div>
-        <div class="bar"><div id="goalBar"></div></div>
+        <div class="progress-bar">
+          <div id="tuningFill" class="progress-fill"></div>
+        </div>
       </div>
+    </section>
+
+    <div id="workshopStage" class="workshop-stage" role="button" tabindex="0" aria-label="Reparar motor">
+      <div id="stageBadge" class="workshop-hud-badge">ETAPA 1 · CHATARRA</div>
+
+      <svg class="workshop-svg" viewBox="0 0 400 275" aria-hidden="true">
+        <defs>
+          <radialGradient id="lampGlow" cx="50%" cy="22%" r="55%">
+            <stop offset="0%" stop-color="#ffd166" stop-opacity="0.38" />
+            <stop offset="100%" stop-color="#0f1116" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="metalDark" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#485263" />
+            <stop offset="100%" stop-color="#222834" />
+          </linearGradient>
+          <linearGradient id="rustGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#9e5a34" />
+            <stop offset="100%" stop-color="#5d331d" />
+          </linearGradient>
+          <linearGradient id="turboGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffd166" />
+            <stop offset="100%" stop-color="#ff9f1c" />
+          </linearGradient>
+        </defs>
+
+        <rect width="400" height="275" fill="#171b24" />
+        <g opacity="0.22" stroke="#8a96ab" stroke-width="1">
+          <line x1="0" y1="45" x2="400" y2="45" />
+          <line x1="0" y1="90" x2="400" y2="90" />
+          <line x1="0" y1="135" x2="400" y2="135" />
+          <line x1="80" y1="0" x2="80" y2="195" />
+          <line x1="160" y1="0" x2="160" y2="195" />
+          <line x1="240" y1="0" x2="240" y2="195" />
+          <line x1="320" y1="0" x2="320" y2="195" />
+        </g>
+
+        <rect x="24" y="54" width="84" height="8" rx="3" fill="#2c3442" />
+        <rect x="34" y="34" width="16" height="20" rx="2" fill="#ff9f1c" opacity="0.85" />
+        <rect x="56" y="38" width="14" height="16" rx="2" fill="#2ec4b6" opacity="0.85" />
+        <rect x="292" y="54" width="84" height="8" rx="3" fill="#2c3442" />
+        <rect x="306" y="36" width="22" height="18" rx="2" fill="#9b5de5" opacity="0.75" />
+
+        <g class="turbo-lamp">
+          <line x1="200" y1="0" x2="200" y2="24" stroke="#6c788e" stroke-width="3" />
+          <path d="M174 36 Q200 18 226 36 Z" fill="#ffd166" />
+          <ellipse cx="200" cy="39" rx="14" ry="4" fill="#fff7d6" />
+        </g>
+        <rect width="400" height="275" fill="url(#lampGlow)" />
+
+        <rect x="18" y="196" width="364" height="62" rx="8" fill="#232936" stroke="#394254" />
+        <rect x="34" y="258" width="16" height="17" fill="#151922" />
+        <rect x="350" y="258" width="16" height="17" fill="#151922" />
+
+        <g class="engine-hit">
+          <rect x="132" y="182" width="136" height="16" rx="4" fill="#1b202b" />
+          <rect id="engineBlock" x="142" y="114" width="116" height="72" rx="12" fill="url(#rustGrad)" stroke="#11141a" stroke-width="3" />
+
+          <g id="stage2Parts" opacity="0">
+            <rect x="148" y="102" width="104" height="18" rx="6" fill="url(#metalDark)" stroke="#11141a" stroke-width="2.5" />
+            <circle cx="164" cy="111" r="3.5" fill="#ffd166" />
+            <circle cx="200" cy="111" r="3.5" fill="#ffd166" />
+            <circle cx="236" cy="111" r="3.5" fill="#ffd166" />
+          </g>
+
+          <g id="stage3Parts" opacity="0">
+            <rect x="156" y="128" width="88" height="36" rx="7" fill="#2ec4b6" fill-opacity="0.22" stroke="#2ec4b6" stroke-width="2" />
+            <path d="M138 148 H114 V178" fill="none" stroke="#ff9f1c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+
+          <g id="stage4Parts" opacity="0">
+            <circle cx="122" cy="154" r="22" fill="url(#turboGrad)" stroke="#11141a" stroke-width="3" />
+            <circle cx="122" cy="154" r="9" fill="#191d26" />
+            <circle cx="278" cy="154" r="22" fill="url(#turboGrad)" stroke="#11141a" stroke-width="3" />
+            <circle cx="278" cy="154" r="9" fill="#191d26" />
+          </g>
+
+          <path d="M256 132 Q284 114 274 176" fill="none" stroke="#ff4d4d" stroke-width="3" stroke-dasharray="5 4" opacity="0.7" />
+        </g>
+
+        <g id="tuningBadge" opacity="0" transform="translate(310, 174)">
+          <rect x="0" y="0" width="66" height="22" rx="6" fill="#2a213b" stroke="#9b5de5" stroke-width="1.5" />
+          <text id="tuningBadgeText" x="33" y="15" text-anchor="middle" fill="#e7d9ff" font-size="10" font-weight="700">T-LVL 0</text>
+        </g>
+      </svg>
+
+      <canvas id="workshopCanvas" class="workshop-canvas"></canvas>
     </div>
 
-    <div class="stage" id="stage">
-      <button id="workBtn" aria-label="Repair">🔧</button>
+    <div class="grid-2">
+      <button id="turboBtn" class="btn-turbo" type="button">Turbo x3 (30s)</button>
+      <button id="boxBtn" class="btn-box" type="button">Caja Sorpresa</button>
+      <button id="tabUpgrades" class="btn-tab active" type="button">Mejoras</button>
+      <button id="tabPrestige" class="btn-tab" type="button">Tuning / Prestigio</button>
     </div>
 
-    <div class="ad-grid">
-      <button class="ad-btn gold" id="adTurboBtn">📺 Turbo x3 (30s)</button>
-      <button class="ad-btn teal" id="adCrateBtn">📺 Caja Sorpresa</button>
-    </div>
+    <section id="upgradesPanel" class="card upgrade-list"></section>
 
-    <div class="tabs">
-      <button class="tab active" id="tabUpgrades">Mejoras</button>
-      <button class="tab" id="tabPrestige">Tuning / Prestigio</button>
-    </div>
-
-    <div class="panel" id="panel"></div>
-
-    <div class="footer">
-      <span id="saveNote">Autoguardado activo</span> • <a href="#" id="resetLink" style="color:#ff6b6b;">Reset</a>
-    </div>
-  </div>
-
-  <div class="modal" id="adModal">
-    <div class="modal-card">
-      <h3 id="adTitle">🎬 Rewarded Ad</h3>
-      <p id="adSub" style="color:var(--muted);font-size:0.86rem;">SDK placeholder (CrazyGames / Poki / AdMob)</p>
-      <div style="font-size:2.3rem;font-weight:900;color:var(--accent);" id="adCount">3</div>
-    </div>
-  </div>
-
-  <div class="modal" id="offlineModal">
-    <div class="modal-card">
-      <h3 id="offTitle">🛠️ ¡Tu taller trabajó!</h3>
-      <p id="offAmount" style="font-size:1.6rem;font-weight:900;color:var(--accent);margin:8px 0;">$0</p>
-      <div class="btn-row">
-        <button class="sub-btn" style="background:var(--panel-2);color:#fff;" id="offClaimBtn">Cobrar</button>
-        <button class="sub-btn" style="background:linear-gradient(135deg,#ffb703,#fb8500);color:#1b1100;" id="offAdBtn">📺 Cobrar x2 (Anuncio)</button>
+    <section id="prestigePanel" class="card hidden">
+      <div id="prestigeDesc" class="upgrade-sub"></div>
+      <div style="margin-top: 10px;">
+        <button id="doPrestigeBtn" class="buy-btn" style="width: 100%;" type="button"></button>
       </div>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <script>
-    const I18N = {
-      es: {
-        perSec: "/ s", perTap: "/ toque", goal: "Meta de Tuning",
-        upgrades: "Mejoras", prestige: "Tuning / Prestigio",
-        adTurbo: "📺 Turbo x3 (30s)", adCrate: "📺 Caja Sorpresa",
-        save: "Autoguardado activo", offTitle: "🛠️ ¡Tu taller trabajó!",
-        claim: "Cobrar", claim2x: "📺 Cobrar x2 (Anuncio)",
-        prestigeTitle: "Reiniciar por Sellos de Taller",
-        prestigeDesc: "+25% permanente a todo por sello",
-        prestigeBtn: "Prestigiar", needMore: "Falta meta",
-        crit: "CRÍTICO!"
-      },
-      en: {
-        perSec: "/ s", perTap: "/ tap", goal: "Tuning Goal",
-        upgrades: "Upgrades", prestige: "Prestige / Tuning",
-        adTurbo: "📺 Turbo x3 (30s)", adCrate: "📺 Mystery Crate",
-        save: "Autosave active", offTitle: "🛠️ Your shop kept working!",
-        claim: "Claim", claim2x: "📺 Claim x2 (Ad)",
-        prestigeTitle: "Reset for Shop Seals",
-        prestigeDesc: "+25% permanent boost per seal",
-        prestigeBtn: "Prestige", needMore: "Need goal",
-        crit: "CRIT!"
-      }
-    };
+    (() => {
+      const SAVE_KEY = "scrapyard_turbo_save_v1";
+      const TUNING_GOAL = 2500;
 
-    const UPGRADES_DEF = [
-      { id: "wrench", es: "Llave de Impacto", en: "Impact Wrench", dEs: "+1 / toque", dEn: "+1 / tap", cost: 15, type: "click", power: 1 },
-      { id: "apprentice", es: "Chalán del Taller", en: "Shop Apprentice", dEs: "+1.2 / s", dEn: "+1.2 / s", cost: 35, type: "auto", power: 1.2 },
-      { id: "scanner", es: "Escáner OBD2", en: "OBD2 Scanner", dEs: "+6.5 / s", dEn: "+6.5 / s", cost: 180, type: "auto", power: 6.5 },
-      { id: "turbo", es: "Banco de Turbo", en: "Turbo Dyno", dEs: "+28 / s", dEn: "+28 / s", cost: 920, type: "auto", power: 28 },
-      { id: "robot", es: "Brazo Soldador AI", en: "AI Welder Arm", dEs: "+125 / s", dEn: "+125 / s", cost: 4600, type: "auto", power: 125 },
-      { id: "crit", es: "Aceite Sintético", en: "Synthetic Oil", dEs: "+4% prob. crítico", dEn: "+4% crit chance", cost: 650, type: "crit", power: 0.04, max: 10 }
-    ];
+      const state = {
+        money: 0,
+        tapLevel: 1,
+        helperLevel: 0,
+        prestige: 0,
+        turboUntil: 0,
+        boxCooldownUntil: 0,
+        lang: "es",
+        sound: true
+      };
 
-    const defaultState = () => ({
-      cash: 0,
-      totalEarned: 0,
-      clickValue: 1,
-      critChance: 0.10,
-      seals: 0,
-      lastSeen: Date.now(),
-      counts: Object.fromEntries(UPGRADES_DEF.map(u => [u.id, 0])),
-      costs: Object.fromEntries(UPGRADES_DEF.map(u => [u.id, u.cost]))
-    });
-
-    let lang = (navigator.language || "es").toLowerCase().startsWith("en") ? "en" : "es";
-    let soundOn = true;
-    let activeTab = "upgrades";
-    let turboSec = 0;
-    let pendingOffline = 0;
-    let state = loadState();
-
-    function loadState() {
-      try {
-        const raw = JSON.parse(localStorage.getItem("scrapyard_v2"));
-        if (!raw) return defaultState();
-        const base = defaultState();
-        return {
-          ...base,
-          ...raw,
-          counts: { ...base.counts, ...(raw.counts || {}) },
-          costs: { ...base.costs, ...(raw.costs || {}) }
-        };
-      } catch { return defaultState(); }
-    }
-
-    function save() {
-      state.lastSeen = Date.now();
-      localStorage.setItem("scrapyard_v2", JSON.stringify(state));
-    }
-
-    let audioCtx;
-    function beep(freq = 440, dur = 0.06, type = "triangle", gainVal = 0.07) {
-      if (!soundOn) return;
-      try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.value = freq;
-        gain.gain.value = gainVal;
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + dur);
-      } catch {}
-    }
-
-    function prestigeMult() { return 1 + state.seals * 0.25; }
-    function turboMult() { return turboSec > 0 ? 3 : 1; }
-    function totalMult() { return prestigeMult() * turboMult(); }
-
-    function getCps() {
-      let sum = 0;
-      for (const u of UPGRADES_DEF) {
-        if (u.type === "auto") sum += (state.counts[u.id] || 0) * u.power;
-      }
-      return sum * totalMult();
-    }
-
-    function prestigeGoal() { return 25000 * Math.pow(3.2, state.seals); }
-
-    function pendingSeals() {
-      const g = prestigeGoal();
-      if (state.totalEarned < g) return 0;
-      return Math.max(1, Math.floor(Math.sqrt(state.totalEarned / g)));
-    }
-
-    function fmt(n) {
-      if (n >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
-      if (n >= 1e6) return "$" + (n / 1e6).toFixed(2) + "M";
-      if (n >= 1e3) return "$" + (n / 1e3).toFixed(1) + "K";
-      return "$" + Math.floor(n).toLocaleString("en-US");
-    }
-
-    const $ = id => document.getElementById(id);
-
-    function spawnFloat(text, crit = false) {
-      const el = document.createElement("div");
-      el.className = "float-text" + (crit ? " crit" : "");
-      el.textContent = text;
-      el.style.left = (28 + Math.random() * 44) + "%";
-      el.style.top = (36 + Math.random() * 14) + "%";
-      $("stage").appendChild(el);
-      setTimeout(() => el.remove(), 720);
-    }
-
-    function spawnRing() {
-      const r = document.createElement("div");
-      r.className = "ring";
-      $("stage").appendChild(r);
-      setTimeout(() => r.remove(), 450);
-    }
-
-    function renderPanel() {
-      const t = I18N[lang];
-      const panel = $("panel");
-      panel.innerHTML = "";
-
-      if (activeTab === "upgrades") {
-        UPGRADES_DEF.forEach((u) => {
-          const cnt = state.counts[u.id] || 0;
-          const maxed = u.max && cnt >= u.max;
-          const cost = state.costs[u.id];
-          const row = document.createElement("div");
-          row.className = "item";
-          row.innerHTML = `
-            <div class="item-info">
-              <b>${u[lang]} <span style="color:var(--accent);">x${cnt}${u.max ? "/" + u.max : ""}</span></b>
-              <span>${lang === "es" ? u.dEs : u.dEn}</span>
-            </div>
-            <button class="buy-btn" ${maxed || state.cash < cost ? "disabled" : ""}>${maxed ? "MAX" : fmt(cost)}</button>
-          `;
-          row.querySelector("button").onclick = () => {
-            if (maxed || state.cash < cost) return;
-            state.cash -= cost;
-            state.counts[u.id] = cnt + 1;
-            state.costs[u.id] = Math.ceil(cost * 1.38);
-            if (u.type === "click") state.clickValue += u.power;
-            if (u.type === "crit") state.critChance = Math.min(0.65, state.critChance + u.power);
-            beep(660, 0.08, "sine", 0.08);
-            save();
-            renderPanel();
-            updateUI();
-          };
-          panel.appendChild(row);
-        });
-      } else {
-        const goal = prestigeGoal();
-        const earnable = pendingSeals();
-        const row = document.createElement("div");
-        row.className = "item";
-        row.innerHTML = `
-          <div class="item-info">
-            <b>${t.prestigeTitle}</b>
-            <span>${t.prestigeDesc} • Meta: ${fmt(goal)}</span>
-          </div>
-          <button class="buy-btn purple" ${earnable <= 0 ? "disabled" : ""}>
-            ${earnable > 0 ? `${t.prestigeBtn} +${earnable}` : t.needMore}
-          </button>
-        `;
-        row.querySelector("button").onclick = () => {
-          if (earnable <= 0) return;
-          const seals = state.seals + earnable;
-          state = defaultState();
-          state.seals = seals;
-          turboSec = 0;
-          beep(880, 0.16, "triangle", 0.1);
-          save();
-          renderPanel();
-          updateUI();
-        };
-        panel.appendChild(row);
-      }
-    }
-
-    function updateUI() {
-      const t = I18N[lang];
-      const cps = getCps();
-      const tapGain = state.clickValue * totalMult();
-      $("cash").textContent = fmt(state.cash);
-      $("cpsTxt").textContent = `${fmt(cps).replace("$","")}${t.perSec}`;
-      $("clickTxt").textContent = `+${fmt(tapGain).replace("$","")}${t.perTap}`;
-      $("critTxt").textContent = `⚡ ${Math.round(state.critChance * 100)}% x5`;
-      $("prestigeBadge").textContent = `🏅 ${state.seals} (+${state.seals * 25}%)`;
-
-      const goal = prestigeGoal();
-      const pct = Math.min(100, Math.round((state.totalEarned / goal) * 100));
-      $("goalLabel").textContent = t.goal;
-      $("goalPct").textContent = `${pct}%`;
-      $("goalBar").style.width = pct + "%";
-
-      $("adTurboBtn").textContent = t.adTurbo;
-      $("adCrateBtn").textContent = t.adCrate;
-      $("tabUpgrades").textContent = t.upgrades;
-      $("tabPrestige").textContent = t.prestige;
-      $("saveNote").textContent = t.save;
-
-      if (turboSec > 0) {
-        $("turboBadge").style.display = "inline-block";
-        $("turboTime").textContent = turboSec;
-        $("adTurboBtn").disabled = true;
-      } else {
-        $("turboBadge").style.display = "none";
-        $("adTurboBtn").disabled = false;
-      }
-
-      if (activeTab === "upgrades") {
-        const btns = $("panel").querySelectorAll(".buy-btn");
-        UPGRADES_DEF.forEach((u, i) => {
-          const btn = btns[i];
-          if (!btn) return;
-          const maxed = u.max && (state.counts[u.id] || 0) >= u.max;
-          btn.disabled = maxed || state.cash < state.costs[u.id];
-        });
-      }
-    }
-
-    function playRewardedAd(onReward) {
-      $("adModal").style.display = "flex";
-      let n = 3;
-      $("adCount").textContent = n;
-      const iv = setInterval(() => {
-        n--;
-        $("adCount").textContent = n;
-        if (n <= 0) {
-          clearInterval(iv);
-          $("adModal").style.display = "none";
-          beep(740, 0.12, "sine", 0.09);
-          onReward();
-          save();
-          renderPanel();
-          updateUI();
+      const i18n = {
+        es: {
+          tap: "toque",
+          tuning: "Meta de Tuning",
+          turbo: "Turbo x3 (30s)",
+          turboActive: (s) => `Turbo x3 (${s}s)`,
+          box: "Caja Sorpresa",
+          upgrades: "Mejoras",
+          prestigeTab: "Tuning / Prestigio",
+          impactName: "Llave de Impacto",
+          impactSub: (v) => `+${v} / toque`,
+          helperName: "Chalán del Taller",
+          helperSub: (v) => `+${v.toFixed(1)} / s`,
+          prestigeDesc: (gain, next) =>
+            `Reinicia tu dinero y mejoras actuales a cambio de +${gain} sello(s) de Tuning (total: ${next}, +${next * 15}% permanente).`,
+          prestigeBtn: (gain) => (gain > 0 ? `Aplicar Tuning (+${gain})` : "Aún no alcanzas la meta"),
+          stages: ["ETAPA 1 · CHATARRA", "ETAPA 2 · ARMADO", "ETAPA 3 · CALLEJERO", "ETAPA 4 · BITURBO"]
+        },
+        en: {
+          tap: "tap",
+          tuning: "Tuning Goal",
+          turbo: "Turbo x3 (30s)",
+          turboActive: (s) => `Turbo x3 (${s}s)`,
+          box: "Mystery Box",
+          upgrades: "Upgrades",
+          prestigeTab: "Tuning / Prestige",
+          impactName: "Impact Wrench",
+          impactSub: (v) => `+${v} / tap`,
+          helperName: "Shop Helper",
+          helperSub: (v) => `+${v.toFixed(1)} / s`,
+          prestigeDesc: (gain, next) =>
+            `Reset money & upgrades for +${gain} Tuning seal(s) (total: ${next}, +${next * 15}% permanent).`,
+          prestigeBtn: (gain) => (gain > 0 ? `Apply Tuning (+${gain})` : "Goal not reached yet"),
+          stages: ["STAGE 1 · SCRAP", "STAGE 2 · BUILT", "STAGE 3 · STREET", "STAGE 4 · TWIN-TURBO"]
         }
-      }, 1000);
-    }
+      };
 
-    $("workBtn").addEventListener("click", () => {
-      const isCrit = Math.random() < state.critChance;
-      const gain = state.clickValue * totalMult() * (isCrit ? 5 : 1);
-      state.cash += gain;
-      state.totalEarned += gain;
-      spawnRing();
-      spawnFloat((isCrit ? `⚡ ${I18N[lang].crit} ` : "+") + fmt(gain), isCrit);
-      beep(isCrit ? 980 : 320 + Math.random() * 120, isCrit ? 0.12 : 0.05, isCrit ? "sawtooth" : "triangle", 0.06);
-      if (navigator.vibrate) navigator.vibrate(isCrit ? [15, 25, 15] : 10);
-      updateUI();
-    });
-
-    $("adTurboBtn").addEventListener("click", () => {
-      playRewardedAd(() => {
-        turboSec = 30;
-        spawnFloat("🔥 x3!");
-      });
-    });
-
-    $("adCrateBtn").addEventListener("click", () => {
-      playRewardedAd(() => {
-        const reward = Math.max(250, getCps() * 60);
-        state.cash += reward;
-        state.totalEarned += reward;
-        spawnFloat(`🎁 +${fmt(reward)}`, true);
-      });
-    });
-
-    $("tabUpgrades").onclick = () => {
-      activeTab = "upgrades";
-      $("tabUpgrades").classList.add("active");
-      $("tabPrestige").classList.remove("active");
-      renderPanel();
-    };
-    $("tabPrestige").onclick = () => {
-      activeTab = "prestige";
-      $("tabPrestige").classList.add("active");
-      $("tabUpgrades").classList.remove("active");
-      renderPanel();
-    };
-
-    $("langBtn").onclick = () => {
-      lang = lang === "es" ? "en" : "es";
-      renderPanel();
-      updateUI();
-    };
-    $("soundBtn").onclick = () => {
-      soundOn = !soundOn;
-      $("soundBtn").textContent = soundOn ? "🔊 ON" : "🔇 OFF";
-    };
-
-    $("resetLink").onclick = (e) => {
-      e.preventDefault();
-      if (confirm(lang === "es" ? "¿Borrar partida?" : "Reset save?")) {
-        localStorage.removeItem("scrapyard_v2");
-        state = defaultState();
-        turboSec = 0;
-        renderPanel();
-        updateUI();
+      function load() {
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (!raw) return;
+          Object.assign(state, JSON.parse(raw));
+        } catch (_) {}
       }
-    };
 
-    const elapsedSec = Math.min(28800, Math.floor((Date.now() - (state.lastSeen || Date.now())) / 1000));
-    const baseCps = getCps() / turboMult();
-    if (elapsedSec > 20 && baseCps > 0.5) {
-      pendingOffline = baseCps * elapsedSec * 0.5;
-      $("offTitle").textContent = I18N[lang].offTitle;
-      $("offAmount").textContent = fmt(pendingOffline);
-      $("offClaimBtn").textContent = I18N[lang].claim;
-      $("offAdBtn").textContent = I18N[lang].claim2x;
-      $("offlineModal").style.display = "flex";
-    }
+      function save() {
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
 
-    $("offClaimBtn").onclick = () => {
-      state.cash += pendingOffline;
-      state.totalEarned += pendingOffline;
-      pendingOffline = 0;
-      $("offlineModal").style.display = "none";
-      save();
-      updateUI();
-    };
-    $("offAdBtn").onclick = () => {
-      $("offlineModal").style.display = "none";
-      playRewardedAd(() => {
-        const gain = pendingOffline * 2;
-        state.cash += gain;
-        state.totalEarned += gain;
-        pendingOffline = 0;
-        spawnFloat("+" + fmt(gain), true);
+      let audioCtx;
+      function beep(freq = 420, dur = 0.05) {
+        if (!state.sound) return;
+        try {
+          audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = freq;
+          gain.gain.value = 0.04;
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur);
+        } catch (_) {}
+      }
+
+      const now = () => Date.now();
+      const isTurbo = () => state.turboUntil > now();
+      const mult = () => (1 + state.prestige * 0.15) * (isTurbo() ? 3 : 1);
+      const tapPower = () => Math.max(1, Math.round(state.tapLevel * mult()));
+      const dpsPower = () => +(state.helperLevel * 1.2 * mult()).toFixed(1);
+      const impactCost = () => Math.round(35 * Math.pow(1.45, state.tapLevel - 1));
+      const helperCost = () => Math.round(50 * Math.pow(1.42, state.helperLevel));
+      const pendingPrestige = () => Math.floor(Math.sqrt(state.money / TUNING_GOAL));
+
+      const stage = document.getElementById("workshopStage");
+      const canvas = document.getElementById("workshopCanvas");
+      const ctx = canvas.getContext("2d");
+      const particles = [];
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnSparks(x, y, count, isCrit) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = (isCrit ? 2.6 : 1.5) + Math.random() * 3.2;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.2,
+            life: 1,
+            decay: 0.03 + Math.random() * 0.035,
+            size: isCrit ? 3.5 : 2.3,
+            color: isCrit ? "#ff4d4d" : (Math.random() > 0.4 ? "#ffd166" : "#ff9f1c"),
+            smoke: false
+          });
+        }
+      }
+
+      function spawnSmoke() {
+        const rect = canvas.getBoundingClientRect();
+        particles.push({
+          x: rect.width * (0.35 + Math.random() * 0.3),
+          y: rect.height * 0.56,
+          vx: (Math.random() - 0.5) * 0.6,
+          vy: -(0.7 + Math.random() * 0.9),
+          life: 0.55,
+          decay: 0.012,
+          size: 8 + Math.random() * 8,
+          color: "#cbd5e1",
+          smoke: true
+        });
+      }
+
+      function spawnFloat(text, isCrit, clientX, clientY) {
+        const rect = stage.getBoundingClientRect();
+        const el = document.createElement("div");
+        el.className = "floating-gain" + (isCrit ? " is-crit" : "");
+        el.textContent = text;
+        el.style.left = `${(clientX ?? rect.left + rect.width * 0.5) - rect.left}px`;
+        el.style.top = `${(clientY ?? rect.top + rect.height * 0.45) - rect.top}px`;
+        stage.appendChild(el);
+        setTimeout(() => el.remove(), 750);
+      }
+
+      function handleTap(e) {
+        const isCrit = Math.random() < 0.1;
+        const gain = tapPower() * (isCrit ? 5 : 1);
+        state.money += gain;
+        beep(isCrit ? 760 : 420, isCrit ? 0.09 : 0.05);
+
+        stage.classList.remove("is-hit");
+        void stage.offsetWidth;
+        stage.classList.add("is-hit");
+        setTimeout(() => stage.classList.remove("is-hit"), 150);
+
+        const rect = canvas.getBoundingClientRect();
+        const px = e && e.clientX ? e.clientX - rect.left : rect.width * 0.5;
+        const py = e && e.clientY ? e.clientY - rect.top : rect.height * 0.58;
+        spawnSparks(px, py, isCrit ? 22 : 10, isCrit);
+        spawnFloat(isCrit ? `+$${gain} x5!` : `+$${gain}`, isCrit, e?.clientX, e?.clientY);
+        render();
+        save();
+      }
+
+      stage.addEventListener("pointerdown", handleTap);
+
+      document.getElementById("turboBtn").addEventListener("click", () => {
+        state.turboUntil = now() + 30000;
+        beep(620, 0.12);
+        render();
+        save();
       });
-    };
 
-    setInterval(() => {
-      const inc = getCps() / 10;
-      state.cash += inc;
-      state.totalEarned += inc;
-      updateUI();
-    }, 100);
+      document.getElementById("boxBtn").addEventListener("click", () => {
+        if (state.boxCooldownUntil > now()) return;
+        const reward = Math.max(60, Math.round(dpsPower() * 25 + tapPower() * 8));
+        state.money += reward;
+        state.boxCooldownUntil = now() + 20000;
+        beep(880, 0.12);
+        spawnFloat(`+$${reward}`, true);
+        render();
+        save();
+      });
 
-    setInterval(() => {
-      if (turboSec > 0) turboSec--;
-      save();
-    }, 1000);
+      const upgradesPanel = document.getElementById("upgradesPanel");
+      const prestigePanel = document.getElementById("prestigePanel");
+      const tabUpgrades = document.getElementById("tabUpgrades");
+      const tabPrestige = document.getElementById("tabPrestige");
 
-    renderPanel();
-    updateUI();
+      tabUpgrades.addEventListener("click", () => {
+        upgradesPanel.classList.remove("hidden");
+        prestigePanel.classList.add("hidden");
+        tabUpgrades.classList.add("active");
+        tabPrestige.classList.remove("active");
+      });
+
+      tabPrestige.addEventListener("click", () => {
+        prestigePanel.classList.remove("hidden");
+        upgradesPanel.classList.add("hidden");
+        tabPrestige.classList.add("active");
+        tabUpgrades.classList.remove("active");
+      });
+
+      document.getElementById("doPrestigeBtn").addEventListener("click", () => {
+        const gain = pendingPrestige();
+        if (gain <= 0) return;
+        state.prestige += gain;
+        state.money = 0;
+        state.tapLevel = 1;
+        state.helperLevel = 0;
+        beep(980, 0.18);
+        render();
+        save();
+      });
+
+      document.getElementById("langBtn").addEventListener("click", () => {
+        state.lang = state.lang === "es" ? "en" : "es";
+        render();
+        save();
+      });
+
+      document.getElementById("soundBtn").addEventListener("click", () => {
+        state.sound = !state.sound;
+        render();
+        save();
+      });
+
+      function render() {
+        const t = i18n[state.lang];
+        const dps = dpsPower();
+        const pct = Math.min(100, Math.round((state.money / TUNING_GOAL) * 100));
+
+        document.getElementById("moneyEl").textContent = `$${Math.floor(state.money)}`;
+        document.getElementById("dpsEl").textContent = `${dps}/s`;
+        document.getElementById("tapEl").textContent = `+${tapPower()}/ ${t.tap}`;
+        document.getElementById("prestigePill").textContent = `${state.prestige} (+${state.prestige * 15}%)`;
+        document.getElementById("tuningLabel").textContent = t.tuning;
+        document.getElementById("tuningPct").textContent = `${pct}%`;
+        document.getElementById("tuningFill").style.width = `${pct}%`;
+        document.getElementById("soundBtn").textContent = state.sound ? "ON" : "OFF";
+        tabUpgrades.textContent = t.upgrades;
+        tabPrestige.textContent = t.prestigeTab;
+
+        const turboLeft = Math.max(0, Math.ceil((state.turboUntil - now()) / 1000));
+        document.getElementById("turboBtn").textContent = turboLeft > 0 ? t.turboActive(turboLeft) : t.turbo;
+
+        const boxLeft = Math.max(0, Math.ceil((state.boxCooldownUntil - now()) / 1000));
+        const boxBtn = document.getElementById("boxBtn");
+        boxBtn.textContent = boxLeft > 0 ? `${t.box} (${boxLeft}s)` : t.box;
+        boxBtn.disabled = boxLeft > 0;
+
+        const c1 = impactCost();
+        const c2 = helperCost();
+        upgradesPanel.innerHTML = `
+          <div class="upgrade-item">
+            <div>
+              <div class="upgrade-title">${t.impactName} x${state.tapLevel}</div>
+              <div class="upgrade-sub">${t.impactSub(tapPower())}</div>
+            </div>
+            <button class="buy-btn" data-buy="tap" ${state.money < c1 ? "disabled" : ""}>$${c1}</button>
+          </div>
+          <div class="upgrade-item">
+            <div>
+              <div class="upgrade-title">${t.helperName} x${state.helperLevel}</div>
+              <div class="upgrade-sub">${t.helperSub(1.2 * mult())}</div>
+            </div>
+            <button class="buy-btn" data-buy="helper" ${state.money < c2 ? "disabled" : ""}>$${c2}</button>
+          </div>
+        `;
+
+        upgradesPanel.querySelectorAll("[data-buy]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (btn.dataset.buy === "tap" && state.money >= c1) {
+              state.money -= c1;
+              state.tapLevel += 1;
+              beep(520, 0.07);
+            } else if (btn.dataset.buy === "helper" && state.money >= c2) {
+              state.money -= c2;
+              state.helperLevel += 1;
+              beep(580, 0.07);
+            }
+            render();
+            save();
+          });
+        });
+
+        const gain = pendingPrestige();
+        document.getElementById("prestigeDesc").textContent = t.prestigeDesc(gain, state.prestige + gain);
+        const doPrestigeBtn = document.getElementById("doPrestigeBtn");
+        doPrestigeBtn.textContent = t.prestigeBtn(gain);
+        doPrestigeBtn.disabled = gain <= 0;
+
+        const score = pct + Math.min(80, dps * 1.4) + state.prestige * 25;
+        let level = 1, fill = "url(#rustGrad)";
+        if (score >= 75) { level = 4; fill = "#334155"; }
+        else if (score >= 40) { level = 3; fill = "#2b3548"; }
+        else if (score >= 15) { level = 2; fill = "#3a4354"; }
+
+        document.getElementById("stageBadge").textContent = t.stages[level - 1];
+        document.getElementById("engineBlock").setAttribute("fill", fill);
+        document.getElementById("stage2Parts").style.opacity = level >= 2 ? "1" : "0";
+        document.getElementById("stage3Parts").style.opacity = level >= 3 ? "1" : "0";
+        document.getElementById("stage4Parts").style.opacity = level >= 4 ? "1" : "0";
+        stage.classList.toggle("is-turbo", isTurbo());
+
+        const tuningBadge = document.getElementById("tuningBadge");
+        if (state.prestige > 0) {
+          tuningBadge.style.opacity = "1";
+          document.getElementById("tuningBadgeText").textContent = `T-LVL ${state.prestige}`;
+        }
+      }
+
+      function loop() {
+        const rect = canvas.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width, rect.height);
+
+        if (dpsPower() > 0 && Math.random() < Math.min(0.28, 0.04 + dpsPower() * 0.004)) {
+          spawnSmoke();
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life -= p.decay;
+          if (p.smoke) p.size += 0.18;
+          if (p.life <= 0) { particles.splice(i, 1); continue; }
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life * (p.smoke ? 0.35 : 1));
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        requestAnimationFrame(loop);
+      }
+
+      load();
+      window.addEventListener("resize", resizeCanvas);
+      resizeCanvas();
+      render();
+
+      setInterval(() => {
+        const dps = dpsPower();
+        if (dps > 0) {
+          state.money += dps / 10;
+          render();
+        }
+      }, 100);
+
+      setInterval(save, 5000);
+    })();
   </script>
 </body>
 </html>
