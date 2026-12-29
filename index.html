@@ -15,6 +15,7 @@
       --green: #22c55e;
       --green-2: #4ade80;
       --danger: #ef4444;
+      --purple: #a855f7;
       --cyan: #38bdf8;
       --text: #f8fafc;
       --muted: #cbd5e1;
@@ -172,21 +173,35 @@
     .streak-badge { left: 50%; transform: translateX(-50%); border: 1px solid rgba(255, 159, 28, 0.5); color: #fed7aa; }
     .cars-badge { right: 10px; border: 1px solid rgba(74, 222, 128, 0.5); color: var(--green-2); }
 
-    .job-swap { animation: jobSwap 780ms cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes jobSwap {
-      0% { transform: translateX(0) scale(1); opacity: 1; }
-      38% { transform: translateX(280px) scale(0.95); opacity: 0; }
-      42% { transform: translateX(-280px) scale(0.95); opacity: 0; }
-      100% { transform: translateX(0) scale(1); opacity: 1; }
+    .swap-curtain {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 950;
+      font-size: 17px;
+      color: #0b0e14;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 209, 102, 0.95) 25%, rgba(74, 222, 128, 0.95) 75%, transparent 100%);
+      transform: translateX(-110%);
+      opacity: 0;
+    }
+    .swap-curtain.play { animation: curtainSlide 760ms ease-in-out forwards; }
+    @keyframes curtainSlide {
+      0% { transform: translateX(-110%); opacity: 1; }
+      45% { transform: translateX(0%); opacity: 1; }
+      100% { transform: translateX(110%); opacity: 0; }
     }
 
-    .engine-idle { transform-origin: 200px 185px; animation: idle 1.1s ease-in-out infinite; }
-    @keyframes idle { 50% { transform: translateY(-2.2px); } }
-    .engine-hit { transform-origin: 200px 185px; transition: transform 95ms ease-out; }
+    .engine-idle { transform-box: fill-box; transform-origin: center; animation: idle 1.1s ease-in-out infinite; }
+    @keyframes idle { 50% { transform: translateY(-2.5px); } }
+    .engine-hit { transform-box: fill-box; transform-origin: center; transition: transform 95ms ease-out; }
     .workshop-stage.is-hit .engine-hit { transform: scale(0.92, 1.07); }
 
-    .tool-strike { transform-origin: 292px 105px; transition: transform 105ms ease-out; }
-    .workshop-stage.is-hit .tool-strike { transform: translate(-40px, 30px) rotate(-36deg); }
+    .tool-strike { transform-box: fill-box; transform-origin: right center; transition: transform 105ms ease-out; }
+    .workshop-stage.is-hit .tool-strike { transform: translate(-38px, 28px) rotate(-36deg); }
 
     .fan-spin { transform-box: fill-box; transform-origin: center; animation: spinFan 1.4s linear infinite; }
     .workshop-stage.is-turbo .fan-spin { animation-duration: 0.32s; }
@@ -203,10 +218,10 @@
 
     .bill-float {
       position: absolute;
-      z-index: 5;
+      z-index: 7;
       pointer-events: none;
       font-weight: 950;
-      font-size: 15px;
+      font-size: 14.5px;
       color: #dcfce7;
       background: linear-gradient(135deg, #15803d, #166534);
       border: 1.5px solid #86efac;
@@ -215,20 +230,11 @@
       transform: translate(-50%, 0);
       animation: billFly 860ms ease-out forwards;
     }
-    .bill-float.bad {
-      background: linear-gradient(135deg, #dc2626, #991b1b);
-      border-color: #fca5a5;
-      color: #fff;
-    }
-    .bill-float.work {
-      background: rgba(15, 23, 42, 0.9);
-      border-color: #38bdf8;
-      color: #bae6fd;
-      font-size: 12.5px;
-    }
+    .bill-float.bad { background: linear-gradient(135deg, #dc2626, #991b1b); border-color: #fca5a5; color: #fff; }
+    .bill-float.work { background: rgba(15, 23, 42, 0.92); border-color: #38bdf8; color: #bae6fd; font-size: 12px; }
     @keyframes billFly {
       0% { opacity: 1; transform: translate(-50%, 0) rotate(-5deg) scale(0.92); }
-      100% { opacity: 0; transform: translate(-50%, -70px) rotate(8deg) scale(1.16); }
+      100% { opacity: 0; transform: translate(-50%, -70px) rotate(8deg) scale(1.15); }
     }
 
     .event-overlay {
@@ -246,10 +252,11 @@
     .ev-bar { width: 85%; height: 12px; background: #090d14; border-radius: 999px; overflow: hidden; }
     .ev-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--danger), var(--accent-2)); }
 
-    .big-actions { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 7px; }
-    .btn-slot { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #0b0e14; font-size: 14px; padding: 13px 8px; border-radius: 15px; }
-    .btn-turbo { background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; font-size: 13px; padding: 13px 8px; border-radius: 15px; }
-    .btn-box { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #07131d; font-size: 13px; padding: 13px 8px; border-radius: 15px; }
+    .big-actions { display: grid; grid-template-columns: 1.15fr 1.15fr 0.9fr 0.9fr; gap: 6px; }
+    .btn-ad { background: linear-gradient(135deg, #a855f7, #6d28d9); color: #fff; font-size: 12.5px; padding: 13px 6px; border-radius: 15px; box-shadow: 0 5px 16px rgba(168,85,247,0.32); }
+    .btn-slot { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #0b0e14; font-size: 12.5px; padding: 13px 6px; border-radius: 15px; }
+    .btn-turbo { background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; font-size: 12px; padding: 13px 6px; border-radius: 15px; }
+    .btn-box { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #07131d; font-size: 12px; padding: 13px 6px; border-radius: 15px; }
 
     .tabs-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
     .tab-btn { padding: 11px 8px; font-size: 13px; border-radius: 13px; }
@@ -298,6 +305,7 @@
     }
     .bet-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
     .bet-btn.active { background: var(--green-2); color: #0b0e14; border-color: var(--green-2); }
+    .ad-choices { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -315,14 +323,14 @@
       <div class="money-row">
         <div id="moneyEl" class="money">$0</div>
         <div class="income-mini">
-          <div id="payoutEl">Pago motor: $120</div>
-          <div id="helperEl">Chalán: 0%/seg</div>
+          <div id="payoutEl">Pago motor: $8</div>
+          <div id="helperEl">Chalán: sin contratar</div>
         </div>
       </div>
 
       <div class="debt-box">
         <div class="debt-head">
-          <span id="debtLabel">DEUDA COCHERA: $12,000</span>
+          <span id="debtLabel">DEUDA COCHERA: $120,000</span>
           <span id="debtPct">0%</span>
         </div>
         <div class="debt-bar"><div id="debtFill" class="debt-fill"></div></div>
@@ -345,6 +353,7 @@
       <div id="stageBadge" class="stage-badge">🏠 Cochera</div>
       <div id="streakBadge" class="streak-badge">🔥 Racha 0</div>
       <div id="carsBadge" class="cars-badge">🚗 1 coche</div>
+      <div id="swapCurtain" class="swap-curtain">🚗 ¡MOTOR ENTREGADO! SIGUIENTE...</div>
 
       <svg class="workshop-svg" viewBox="0 0 400 300" aria-hidden="true">
         <rect id="wallBg" x="0" y="0" width="400" height="225" fill="#1e293b" />
@@ -355,43 +364,38 @@
         <line x1="0" y1="255" x2="400" y2="255" stroke="#1e293b" stroke-width="2" />
         <rect x="0" y="218" width="400" height="10" fill="#64748b" />
 
-        <g id="jobGroup">
-          
-          <g id="carVisual">
-            <polygon id="carBody" points="14,198 26,170 84,170 98,198" fill="#38bdf8" stroke="#0b0e14" stroke-width="2.2" />
-            <polygon points="36,174 74,174 80,186 30,186" fill="#bae6fd" />
-            <circle cx="34" cy="205" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
-            <circle cx="78" cy="205" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
-            <g id="extraCars" opacity="0">
-              <polygon points="304,198 318,168 370,168 386,198" fill="#f97316" stroke="#0b0e14" stroke-width="2.2" />
-              <circle cx="322" cy="205" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
-              <circle cx="368" cy="205" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
-            </g>
-          </g>
-
-          
-          <g class="engine-idle">
-            <g id="engineHit" class="engine-hit">
-              <polygon points="140,124 200,110 260,124 254,204 146,204" fill="#c26d3b" stroke="#0b0e14" stroke-width="3" />
-              <polygon points="200,110 260,124 254,204 200,204" fill="#7c4121" />
-              <line x1="152" y1="142" x2="194" y2="142" stroke="#451a03" stroke-width="3" />
-              <line x1="152" y1="156" x2="194" y2="156" stroke="#451a03" stroke-width="3" />
-              <line x1="152" y1="170" x2="194" y2="170" stroke="#451a03" stroke-width="3" />
-              <rect x="146" y="94" width="108" height="30" rx="6" fill="#94a3b8" stroke="#0b0e14" stroke-width="2.5" />
-              <rect x="182" y="100" width="36" height="18" rx="4" fill="#ffd166" stroke="#0b0e14" stroke-width="2" />
-              <circle cx="156" cy="109" r="3.5" fill="#334155" />
-              <circle cx="244" cy="109" r="3.5" fill="#334155" />
-              <g class="fan-spin">
-                <circle cx="172" cy="166" r="23" fill="#334155" stroke="#e2e8f0" stroke-width="3" />
-                <rect x="169" y="146" width="6" height="40" fill="#94a3b8" />
-                <rect x="152" y="163" width="40" height="6" fill="#94a3b8" />
-              </g>
-              <circle cx="172" cy="166" r="8" fill="#ffd166" />
-            </g>
+        <g id="carVisual">
+          <polygon id="carBody" points="14,198 26,170 84,170 98,198" fill="#38bdf8" stroke="#0b0e14" stroke-width="2.2" />
+          <polygon points="36,174 74,174 80,186 30,186" fill="#bae6fd" />
+          <circle cx="34" cy="205" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
+          <circle cx="78" cy="205" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
+          <g id="extraCars" opacity="0">
+            <polygon points="304,198 318,168 370,168 386,198" fill="#f97316" stroke="#0b0e14" stroke-width="2.2" />
+            <circle cx="322" cy="205" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
+            <circle cx="368" cy="205" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="2" />
           </g>
         </g>
 
-        
+        <g class="engine-idle">
+          <g id="engineHit" class="engine-hit">
+            <polygon points="140,124 200,110 260,124 254,204 146,204" fill="#c26d3b" stroke="#0b0e14" stroke-width="3" />
+            <polygon points="200,110 260,124 254,204 200,204" fill="#7c4121" />
+            <line x1="152" y1="142" x2="194" y2="142" stroke="#451a03" stroke-width="3" />
+            <line x1="152" y1="156" x2="194" y2="156" stroke="#451a03" stroke-width="3" />
+            <line x1="152" y1="170" x2="194" y2="170" stroke="#451a03" stroke-width="3" />
+            <rect x="146" y="94" width="108" height="30" rx="6" fill="#94a3b8" stroke="#0b0e14" stroke-width="2.5" />
+            <rect x="182" y="100" width="36" height="18" rx="4" fill="#ffd166" stroke="#0b0e14" stroke-width="2" />
+            <circle cx="156" cy="109" r="3.5" fill="#334155" />
+            <circle cx="244" cy="109" r="3.5" fill="#334155" />
+            <g class="fan-spin">
+              <circle cx="172" cy="166" r="23" fill="#334155" stroke="#e2e8f0" stroke-width="3" />
+              <rect x="169" y="146" width="6" height="40" fill="#94a3b8" />
+              <rect x="152" y="163" width="40" height="6" fill="#94a3b8" />
+            </g>
+            <circle cx="172" cy="166" r="8" fill="#ffd166" />
+          </g>
+        </g>
+
         <g id="visTank" opacity="0">
           <rect x="14" y="152" width="30" height="66" rx="8" fill="#dc2626" stroke="#0b0e14" stroke-width="2.2" />
           <rect x="18" y="160" width="8" height="48" rx="3" fill="#f87171" opacity="0.65" />
@@ -449,9 +453,10 @@
     </div>
 
     <div class="big-actions">
-      <button id="openSlotBtn" class="btn-slot" type="button">🎰 Palanca 777</button>
-      <button id="turboBtn" class="btn-turbo" type="button">⚡ Turbo x2</button>
-      <button id="boxBtn" class="btn-box" type="button">🚨 Reto Ya</button>
+      <button id="openAdBtn" class="btn-ad" type="button">📺 Anuncio</button>
+      <button id="openSlotBtn" class="btn-slot" type="button">🎰 777</button>
+      <button id="turboBtn" class="btn-turbo" type="button">⚡ Turbo</button>
+      <button id="boxBtn" class="btn-box" type="button">🚨 Reto</button>
     </div>
 
     <div class="tabs-3">
@@ -465,6 +470,22 @@
     <section id="questsPanel" class="card list-stack hidden"></section>
   </main>
 
+  
+  <div id="adModal" class="modal-bg hidden">
+    <div class="modal-card">
+      <div style="font-size:18px;font-weight:950;color:#e9d5ff;">📺 PATROCINADOR DEL TALLER</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px;">Sin anuncio tardarás muchísimo en pagar la deuda.</div>
+      <div class="ad-choices">
+        <button class="btn-ad" type="button" data-ad="debt">💳 Abonar 15% de la deuda (5s)</button>
+        <button class="btn-turbo" type="button" data-ad="cash">💵 Paquete de efectivo (5s)</button>
+        <button class="btn-slot" type="button" data-ad="turbo">⚡ Súper Turbo x3 por 35s (5s)</button>
+      </div>
+      <div id="adCountdown" style="font-size:24px;font-weight:950;color:var(--accent-2);margin:6px 0;"></div>
+      <button id="closeAdBtn" style="width:100%;" type="button">Cerrar</button>
+    </div>
+  </div>
+
+  
   <div id="slotModal" class="modal-bg hidden">
     <div class="modal-card">
       <div style="font-size:18px;font-weight:950;color:var(--accent-2);">🎰 TRAGAPERRAS DEL TALLER</div>
@@ -492,37 +513,38 @@
 
   <script>
     (() => {
-      const SAVE_KEY = "scrapyard_turbo_save_v3";
+      const SAVE_KEY = "scrapyard_turbo_save_v6";
+      const TAP_COOLDOWN_MS = 115;
 
       const UPGRADES = [
-        { id: "wrench", title: "Llave Grande", sub: "Cambia el martillo · +avance/toque y +pago", base: 140, mult: 1.72, work: 4.5, pay: 28 },
-        { id: "helper", title: "Chalán del Taller", sub: "ÚNICO que avanza la barra solo (%/seg)", base: 260, mult: 1.70, work: 0, pay: 15, auto: 2.2 },
-        { id: "gun", title: "Pistola de Aire", sub: "Herramienta azul · +avance/toque y +pago", base: 1600, mult: 1.78, work: 8, pay: 145 },
-        { id: "tank", title: "Tanque Rojo", sub: "Presión extra · +pago y +racha", base: 3400, mult: 1.75, work: 2, pay: 320 },
-        { id: "screen", title: "Pantalla Turbo", sub: "Diagnóstico · +avance/toque y +pago", base: 14500, mult: 1.82, work: 12, pay: 950 },
-        { id: "robot", title: "Brazo Robot", sub: "Apoyo mecánico · +pago y +auto chalán", base: 32000, mult: 1.80, work: 3, pay: 2100, auto: 1.4 }
+        { id: "wrench", title: "Llave Grande", sub: "Cambia el martillo · +avance/toque y +$1 pago", base: 120, mult: 1.88, work: 3.0, pay: 1 },
+        { id: "helper", title: "Chalán del Taller", sub: "ÚNICO que avanza la barra solo (%/seg) · +$1 pago", base: 240, mult: 1.85, work: 0, pay: 1, auto: 0.9 },
+        { id: "gun", title: "Pistola de Aire", sub: "Herramienta azul · +avance/toque y +$5 pago", base: 1500, mult: 1.95, work: 5.0, pay: 5 },
+        { id: "tank", title: "Tanque Rojo", sub: "Presión extra · +$12 pago y +racha", base: 3600, mult: 1.92, work: 1.4, pay: 12 },
+        { id: "screen", title: "Pantalla Turbo", sub: "Diagnóstico · +avance/toque y +$38 pago", base: 16500, mult: 2.0, work: 7.5, pay: 38 },
+        { id: "robot", title: "Brazo Robot", sub: "Apoyo mecánico · +$90 pago y +auto chalán", base: 39000, mult: 1.98, work: 1.8, pay: 90, auto: 0.6 }
       ];
 
       const SHOPS = [
-        { id: "cochera", name: "🏠 Cochera", cars: "1 coche", cost: 0, debt: 14000, basePay: 140, wall: "#1e293b", carColor: "#38bdf8" },
-        { id: "barrio", name: "🏪 Taller de Barrio", cars: "3 coches", cost: 9500, debt: 78000, basePay: 760, wall: "#1d3557", carColor: "#4ade80" },
-        { id: "turbo", name: "🏎️ Garaje Turbo", cars: "6 coches", cost: 52000, debt: 360000, basePay: 3400, wall: "#3b1d5e", carColor: "#facc15" },
-        { id: "mega", name: "👑 Mega Taller", cars: "10 coches", cost: 240000, debt: 1650000, basePay: 15500, wall: "#134e4a", carColor: "#fb7185" }
+        { id: "cochera", name: "🏠 Cochera", cars: "1 coche", cost: 0, debt: 120000, basePay: 8, wall: "#1e293b", carColor: "#38bdf8" },
+        { id: "barrio", name: "🏪 Taller de Barrio", cars: "3 coches", cost: 45000, debt: 850000, basePay: 48, wall: "#1d3557", carColor: "#4ade80" },
+        { id: "turbo", name: "🏎️ Garaje Turbo", cars: "6 coches", cost: 320000, debt: 4900000, basePay: 210, wall: "#3b1d5e", carColor: "#facc15" },
+        { id: "mega", name: "👑 Mega Taller", cars: "10 coches", cost: 1600000, debt: 25000000, basePay: 950, wall: "#134e4a", carColor: "#fb7185" }
       ];
 
       const QUESTS = [
-        { id: "q1", title: "Entrega 5 motores completos", metric: "carsRepaired", target: 5, reward: 650 },
-        { id: "q2", title: "Consigue racha de 4 entregas", metric: "bestStreak", target: 4, reward: 1200 },
-        { id: "q3", title: "Pasa 3 emergencias sin fallar", metric: "eventsOk", target: 3, reward: 1800 },
-        { id: "q4", title: "Abre el Taller de Barrio", metric: "shopsCount", target: 2, reward: 6500 },
-        { id: "q5", title: "Entrega 20 motores completos", metric: "carsRepaired", target: 20, reward: 22000 },
-        { id: "q6", title: "Abre el Garaje Turbo", metric: "shopsCount", target: 3, reward: 42000 },
-        { id: "q7", title: "Gira la tragaperras 12 veces", metric: "spins", target: 12, reward: 75000 },
-        { id: "q8", title: "Abre el Mega Taller", metric: "shopsCount", target: 4, reward: 180000 }
+        { id: "q1", title: "Entrega 12 motores completos", metric: "carsRepaired", target: 12, reward: 95 },
+        { id: "q2", title: "Consigue racha de 6 entregas", metric: "bestStreak", target: 6, reward: 180 },
+        { id: "q3", title: "Pasa 5 emergencias sin fallar", metric: "eventsOk", target: 5, reward: 320 },
+        { id: "q4", title: "Abre el Taller de Barrio", metric: "shopsCount", target: 2, reward: 4500 },
+        { id: "q5", title: "Entrega 40 motores completos", metric: "carsRepaired", target: 40, reward: 12000 },
+        { id: "q6", title: "Abre el Garaje Turbo", metric: "shopsCount", target: 3, reward: 48000 },
+        { id: "q7", title: "Gira la tragaperras 20 veces", metric: "spins", target: 20, reward: 95000 },
+        { id: "q8", title: "Abre el Mega Taller", metric: "shopsCount", target: 4, reward: 320000 }
       ];
 
       const state = {
-        money: 120,
+        money: 25,
         shopDebtPaid: { cochera: 0, barrio: 0, turbo: 0, mega: 0 },
         activeShop: "cochera",
         ownedShops: ["cochera"],
@@ -535,6 +557,7 @@
         spins: 0,
         claimedQuests: [],
         turboUntil: 0,
+        superTurboUntil: 0,
         sound: true
       };
 
@@ -581,27 +604,27 @@
       }
 
       const isTurbo = () => state.turboUntil > now();
+      const isSuperTurbo = () => state.superTurboUntil > now();
 
       function tapWork() {
-        let w = 8;
+        let w = 5.5;
         for (const u of UPGRADES) w += (state.levels[u.id] || 0) * (u.work || 0);
-        return w * (isTurbo() ? 1.5 : 1);
+        return w * (isSuperTurbo() ? 2.2 : (isTurbo() ? 1.35 : 1));
       }
 
       function autoWorkPerSec() {
         let a = 0;
         for (const u of UPGRADES) a += (state.levels[u.id] || 0) * (u.auto || 0);
-        return +(a * (isTurbo() ? 1.4 : 1)).toFixed(1);
+        return +(a * (isSuperTurbo() ? 2.0 : (isTurbo() ? 1.3 : 1))).toFixed(1);
       }
 
       function jobPayout() {
         const s = currentShop();
         let p = s.basePay;
         for (const u of UPGRADES) p += (state.levels[u.id] || 0) * u.pay;
-        // Suma un pequeño % por otros talleres ya comprados
         const extraShops = state.ownedShops.filter(id => id !== s.id).length;
-        const streakBonus = 1 + Math.min(1.0, state.streak * 0.1);
-        return Math.round(p * (1 + extraShops * 0.18) * streakBonus * (isTurbo() ? 1.4 : 1));
+        const streakBonus = 1 + Math.min(0.75, state.streak * 0.07);
+        return Math.max(1, Math.round(p * (1 + extraShops * 0.12) * streakBonus * (isSuperTurbo() ? 2.4 : (isTurbo() ? 1.25 : 1))));
       }
 
       function costOf(u) { return Math.round(u.base * Math.pow(u.mult, state.levels[u.id] || 0)); }
@@ -633,11 +656,14 @@
         setTimeout(() => el.remove(), 860);
       }
 
+      let curtainTimer = null;
       function triggerJobSwapAnim() {
-        const grp = document.getElementById("jobGroup");
-        grp.classList.remove("job-swap");
-        void grp.offsetWidth;
-        grp.classList.add("job-swap");
+        const c = document.getElementById("swapCurtain");
+        c.classList.remove("play");
+        void c.offsetWidth;
+        c.classList.add("play");
+        clearTimeout(curtainTimer);
+        curtainTimer = setTimeout(() => c.classList.remove("play"), 780);
       }
 
       function advanceRepair(amount, clientX, clientY) {
@@ -649,13 +675,12 @@
           state.bestStreak = Math.max(state.bestStreak, state.streak);
           const pay = jobPayout();
           state.money += pay;
-          spawnBill(`💵 ENTREGADO +$${pay}`, "ok", clientX, clientY);
+          spawnBill(`💵 +$${pay}`, "ok", clientX, clientY);
           triggerJobSwapAnim();
           beep(700, 0.038, 0.22);
         }
       }
 
-      // Emergencias con penalización real
       let evActive = null, evProg = 0, evDeadline = 0, lastAngle = null;
       function startEvent(type) {
         if (evActive) return;
@@ -672,13 +697,13 @@
         document.getElementById("eventOverlay").classList.add("hidden");
         if (ok) {
           state.eventsOk += 1;
-          const reward = Math.round(jobPayout() * 0.65);
+          const reward = Math.max(6, Math.round(jobPayout() * 0.5));
           state.money += reward;
           spawnBill(`✅ +$${reward}`, "ok");
           beep(760, 0.035, 0.2);
         } else {
           state.streak = 0;
-          const fine = Math.min(state.money, Math.max(150, Math.round(state.money * 0.25)));
+          const fine = Math.min(state.money, Math.max(10, Math.round(state.money * 0.30)));
           state.money = Math.max(0, state.money - fine);
           spawnBill(`❌ -$${fine}`, "bad");
           beep(155, 0.045, 0.26);
@@ -703,8 +728,23 @@
       evDial.addEventListener("pointerdown", () => { if (evActive === "leak") { evProg = Math.min(100, evProg + 20); evDial.textContent = `${Math.round(evProg)}%`; if (evProg >= 100) endEvent(true); } });
       document.getElementById("evFailBtn").addEventListener("click", () => endEvent(false));
 
+      // Bloqueo multitouch + enfriamiento
+      let activeTapPointerId = null;
+      let lastTapAcceptedAt = 0;
+      const releaseTapPointer = (e) => { if (e.pointerId === activeTapPointerId) activeTapPointerId = null; };
+      stage.addEventListener("pointerup", releaseTapPointer);
+      stage.addEventListener("pointercancel", releaseTapPointer);
+      stage.addEventListener("pointerleave", releaseTapPointer);
+
       stage.addEventListener("pointerdown", (e) => {
         if (evActive) return;
+        if (!e.isPrimary) return;
+        if (activeTapPointerId !== null && activeTapPointerId !== e.pointerId) return;
+        const tNow = now();
+        if (tNow - lastTapAcceptedAt < TAP_COOLDOWN_MS) return;
+        activeTapPointerId = e.pointerId;
+        lastTapAcceptedAt = tNow;
+
         const w = tapWork();
         const before = state.carsRepaired;
         advanceRepair(w, e.clientX, e.clientY);
@@ -715,7 +755,6 @@
         render(); save();
       });
 
-      // Abono manual de deuda
       function payDebt(amount) {
         const s = currentShop();
         const rem = shopDebtRemaining(s);
@@ -729,7 +768,47 @@
       document.getElementById("payPartBtn").addEventListener("click", () => payDebt(Math.ceil(currentShop().debt * 0.25)));
       document.getElementById("payAllBtn").addEventListener("click", () => payDebt(shopDebtRemaining(currentShop())));
 
-      // Tragaperras con palanca
+      // Anuncios simulados
+      const adModal = document.getElementById("adModal");
+      let adBusy = false;
+      document.getElementById("openAdBtn").addEventListener("click", () => { document.getElementById("adCountdown").textContent = ""; adModal.classList.remove("hidden"); });
+      document.getElementById("closeAdBtn").addEventListener("click", () => { if (!adBusy) adModal.classList.add("hidden"); });
+      adModal.querySelectorAll("[data-ad]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (adBusy) return;
+          adBusy = true;
+          const kind = btn.dataset.ad;
+          let left = 5;
+          const cd = document.getElementById("adCountdown");
+          cd.textContent = `Viendo anuncio... ${left}s`;
+          const iv = setInterval(() => {
+            left -= 1;
+            cd.textContent = `Viendo anuncio... ${Math.max(0, left)}s`;
+            if (left <= 0) {
+              clearInterval(iv);
+              const s = currentShop();
+              if (kind === "debt") {
+                const cut = Math.ceil(shopDebtRemaining(s) * 0.15);
+                state.shopDebtPaid[s.id] = (state.shopDebtPaid[s.id] || 0) + cut;
+                spawnBill(`💳 -${cut.toLocaleString()} deuda`, "ok");
+              } else if (kind === "cash") {
+                const cash = Math.max(120, Math.round(s.debt * 0.06));
+                state.money += cash;
+                spawnBill(`💵 +$${cash.toLocaleString()}`, "ok");
+              } else {
+                state.superTurboUntil = now() + 35000;
+                spawnBill("⚡ SÚPER TURBO x3", "ok");
+              }
+              beep(780, 0.04, 0.24);
+              adBusy = false;
+              adModal.classList.add("hidden");
+              render(); save();
+            }
+          }, 1000);
+        });
+      });
+
+      // Tragaperras
       let selectedBet = 100, spinning = false, dragStartY = null;
       const slotModal = document.getElementById("slotModal");
       const leverKnob = document.getElementById("leverKnob");
@@ -767,11 +846,11 @@
             clearInterval(iv);
             const roll = Math.random();
             let r1, r2, r3, multWin = 0, msg = "";
-            if (roll < 0.12) {
-              r1 = r2 = r3 = "777"; multWin = 6; msg = `🎉 ¡777 PREMIO MAYOR! +$${(selectedBet * 6).toLocaleString()}`;
-            } else if (roll < 0.40) {
+            if (roll < 0.09) {
+              r1 = r2 = r3 = "777"; multWin = 4.5; msg = `🎉 ¡777 PREMIO MAYOR! +$${(selectedBet * 4.5).toLocaleString()}`;
+            } else if (roll < 0.34) {
               const sym = SYMBOLS[Math.floor(Math.random() * 3)];
-              r1 = r2 = r3 = sym; multWin = 2.2; msg = `✅ ¡Triple ${sym}! +$${Math.round(selectedBet * 2.2).toLocaleString()}`;
+              r1 = r2 = r3 = sym; multWin = 1.8; msg = `✅ ¡Triple ${sym}! +$${Math.round(selectedBet * 1.8).toLocaleString()}`;
             } else {
               r1 = "🔧"; r2 = "⚡"; r3 = "🚗"; multWin = 0; msg = `💀 ¡Perdiste $${selectedBet.toLocaleString()}!`;
             }
@@ -806,7 +885,7 @@
 
       document.getElementById("openSlotBtn").addEventListener("click", () => slotModal.classList.remove("hidden"));
       document.getElementById("closeSlotBtn").addEventListener("click", () => slotModal.classList.add("hidden"));
-      document.getElementById("turboBtn").addEventListener("click", () => { state.turboUntil = now() + 18000; beep(520, 0.03, 0.16); render(); save(); });
+      document.getElementById("turboBtn").addEventListener("click", () => { state.turboUntil = now() + 14000; beep(520, 0.03, 0.16); render(); save(); });
       document.getElementById("boxBtn").addEventListener("click", () => startEvent(Math.random() < 0.55 ? "bolt" : "leak"));
 
       const panels = { up: document.getElementById("upgradesPanel"), sh: document.getElementById("shopsPanel"), q: document.getElementById("questsPanel") };
@@ -906,7 +985,7 @@
         document.getElementById("carsBadge").textContent = `🚗 ${s.cars}`;
         document.getElementById("extraCars").style.opacity = state.ownedShops.length > 1 ? "1" : "0";
         document.getElementById("soundBtn").textContent = state.sound ? "🔊 ON" : "🔇 OFF";
-        stage.classList.toggle("is-turbo", isTurbo());
+        stage.classList.toggle("is-turbo", isTurbo() || isSuperTurbo());
 
         const hasWrench = state.levels.wrench > 0;
         document.getElementById("toolHammer").style.opacity = hasWrench ? "0" : "1";
@@ -918,7 +997,7 @@
         document.getElementById("visRobot").style.opacity = state.levels.robot > 0 ? "1" : "0";
 
         const tBtn = document.getElementById("turboBtn");
-        tBtn.textContent = isTurbo() ? `⚡ ${Math.ceil((state.turboUntil - now()) / 1000)}s` : "⚡ Turbo";
+        tBtn.textContent = isSuperTurbo() ? `⚡x3 ${Math.ceil((state.superTurboUntil - now()) / 1000)}s` : (isTurbo() ? `⚡ ${Math.ceil((state.turboUntil - now()) / 1000)}s` : "⚡ Turbo");
 
         renderLists();
       }
